@@ -1,8 +1,8 @@
 [
  {
   "title": "Salam",
-  "keywords": "halo, hai, hallo, assalamualaikum, selamat pagi, selamat siang, selamat sore, selamat malam, permisi, hello, hi, tes, test",
-  "answer": "Halo. Saya Asisten PCS. Silakan tanyakan layanan, unit, lokasi, atau hal lain tentang PCS.",
+  "keywords": "halo, halopcs, halo pcs, hai, hallo, assalamualaikum, selamat pagi, selamat siang, selamat sore, selamat malam, permisi, hello, hi, tes, test",
+  "answer": "Halo. Saya HaloPCS. Silakan tanyakan layanan, unit, lokasi, atau hal lain tentang PCS.",
   "link_label": null,
   "link_url": null,
   "action": "jawab",
@@ -20,9 +20,9 @@
   "sort": 2
  },
  {
-  "title": "Tentang asisten",
+  "title": "Tentang HaloPCS",
   "keywords": "kamu siapa, siapa kamu, ini bot, robot, chatbot, apakah manusia, siapa anda",
-  "answer": "Saya Asisten PCS, asisten otomatis. Jawaban saya diambil dari isi website PCS. Kalau perlu bicara dengan orang, saya sambungkan ke tim yang tepat.",
+  "answer": "Saya HaloPCS, asisten otomatis. Jawaban saya diambil dari isi website PCS. Kalau perlu bicara dengan orang, saya sambungkan ke tim yang tepat.",
   "link_label": null,
   "link_url": null,
   "action": "jawab",

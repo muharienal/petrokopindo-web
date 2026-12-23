@@ -2,5 +2,5 @@
 @section('title', 'Terlalu banyak permintaan')
 @section('noindex', '1')
 @section('content')
-@include('partials.top', ['title' => 'Terlalu banyak permintaan', 'summary' => 'Tunggu sebentar, lalu coba lagi.', 'image' => null, 'slot' => '<div class="btns"><a class="btn btn-white" href="/">Beranda</a><a class="btn btn-glass" href="/layanan-pcs">Layanan</a><a class="btn btn-glass" href="/hubungi-pcs">Tanya PCS</a></div>'])
+@include('partials.top', ['title' => 'Terlalu banyak permintaan', 'summary' => 'Tunggu sebentar, lalu coba lagi.', 'image' => null, 'slot' => '<div class="btns"><a class="btn btn-white" href="/">Beranda</a><a class="btn btn-glass" href="/layanan-pcs">Layanan</a><a class="btn btn-glass" href="/hubungi-pcs">HaloPCS</a></div>'])
 @endsection

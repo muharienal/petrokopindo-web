@@ -27,8 +27,8 @@
     @endif
     <div class="contact-box">
       <h2>Ada pertanyaan?</h2>
-      <p>Asisten PCS menjawab langsung dan menghubungkan Anda dengan tim yang tepat.</p>
-      <a class="btn btn-sm" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 19) }}Tanya PCS</a>
+      <p>HaloPCS menjawab langsung dan menghubungkan Anda dengan tim yang tepat.</p>
+      <a class="btn btn-sm" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 19) }}HaloPCS</a>
     </div>
   </aside>
 </div>

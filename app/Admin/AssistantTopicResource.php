@@ -10,7 +10,7 @@ class AssistantTopicResource extends Resource
 {
     public string $key = 'asisten';
 
-    public string $label = 'Jawaban asisten';
+    public string $label = 'Jawaban HaloPCS';
 
     public string $singular = 'jawaban';
 
@@ -18,7 +18,7 @@ class AssistantTopicResource extends Resource
 
     public array $search = ['title', 'keywords', 'answer'];
 
-    public ?string $intro = 'Asisten PCS sudah bisa menjawab dari isi halaman, katalog, dan artikel. Tambahkan jawaban di sini untuk hal yang belum ada di website.';
+    public ?string $intro = 'HaloPCS sudah bisa menjawab dari isi halaman, katalog, dan artikel. Tambahkan jawaban di sini untuk hal yang belum ada di website.';
 
     public function ordered(Builder $query): Builder
     {

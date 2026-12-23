@@ -76,7 +76,7 @@ if (! function_exists('icon')) {
 }
 
 if (! function_exists('ask_url')) {
-    /** Tautan yang membuka Asisten PCS dengan pertanyaan yang sudah terisi. */
+    /** Tautan yang membuka HaloPCS dengan pertanyaan yang sudah terisi. */
     function ask_url(?string $question = null): string
     {
         return '/hubungi-pcs'.(trim((string) $question) !== '' ? '?tanya='.rawurlencode(mb_substr(trim($question), 0, 200)) : '');

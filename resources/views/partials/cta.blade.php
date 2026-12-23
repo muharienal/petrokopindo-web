@@ -17,7 +17,7 @@
     <p>{{ $ctaText }}</p>
     <div class="btns">
       <a class="btn btn-white" href="{{ ask_url('Minta penawaran '.($service ?? '')) }}">Minta penawaran</a>
-      <a class="btn btn-glass" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 20) }}Tanya asisten</a>
+      <a class="btn btn-glass" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 20) }}Tanya HaloPCS</a>
     </div>
   </div>
 </section>

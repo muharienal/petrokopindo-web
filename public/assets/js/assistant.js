@@ -4,7 +4,7 @@
   const $ = (s) => chat.querySelector(s);
   const log = $('.chat-log'), input = $('textarea'), send = $('[data-send]'), launcher = document.querySelector('.ask');
   const home = document.querySelector('[data-chat-home]');
-  const KEY = 'asisten-pcs', LIMIT = 40;
+  const KEY = 'halopcs', LIMIT = 40;
   let state = { log: [], context: null, open: false }, flow = null, busy = false, last = null;
 
   // Penyimpanan bisa ditolak browser. Percakapan tetap jalan, hanya tidak berlanjut di halaman berikutnya.
@@ -19,7 +19,7 @@
   };
   const svg = (d) => {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    Object.entries({ viewBox: '0 0 24 24', width: 22, height: 22, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }).forEach(([k, v]) => s.setAttribute(k, v));
+    Object.entries({ viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }).forEach(([k, v]) => s.setAttribute(k, v));
     p.setAttribute('d', d);
     s.append(p);
     return s;
@@ -215,7 +215,7 @@
 
   // ------------------------------------------------------------ Buka, tutup, tulis
   const phone = matchMedia('(max-width:600px)');
-  const greet = () => { if (!log.children.length) say('Halo. Saya Asisten PCS. Apa yang ingin Anda ketahui?', { suggestions: starters }); };
+  const greet = () => { if (!log.children.length) say('Halo. Saya HaloPCS. Apa yang ingin Anda ketahui?', { suggestions: starters }); };
   const open = (focus = true) => {
     chat.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
@@ -238,7 +238,7 @@
     if (home) chat.scrollIntoView({ block: 'center', behavior: 'smooth' });
     if (q) { if (flow) stop(); submit(q); }
   };
-  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 130) + 'px'; };
+  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 110) + 'px'; };
 
   launcher.addEventListener('click', () => open());
   $('[data-close]').addEventListener('click', close);

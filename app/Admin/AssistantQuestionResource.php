@@ -20,7 +20,7 @@ class AssistantQuestionResource extends Resource
 
     public bool $canCreate = false;
 
-    public ?string $intro = 'Pertanyaan pengunjung yang belum bisa dijawab asisten. Tambahkan jawabannya di menu Jawaban asisten, lalu hapus dari daftar ini.';
+    public ?string $intro = 'Pertanyaan pengunjung yang belum bisa dijawab HaloPCS. Tambahkan jawabannya di menu Jawaban HaloPCS, lalu hapus dari daftar ini.';
 
     public function title(Model $record): string
     {

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-/** Jawaban khusus Asisten PCS yang ditulis lewat CMS. */
+/** Jawaban khusus HaloPCS yang ditulis lewat CMS. */
 class AssistantTopic extends Model
 {
     public const ACTIONS = [

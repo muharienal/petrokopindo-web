@@ -29,7 +29,7 @@ class SettingController extends Controller
                 Field::make('text', 'phone', 'Telepon')->required(),
                 Field::make('text', 'fax', 'Faksimili'),
                 Field::make('email', 'email', 'Email')->required(),
-                Field::make('repeater', 'whatsapp', 'Kontak WhatsApp')->help('Tidak tampil di halaman. Asisten PCS memberikannya saat pengunjung membutuhkan. Isi Bidang supaya kontak hanya muncul untuk topik itu, misalnya: bengkel, servis. Kosongkan untuk kontak umum.')->children([Field::make('text', 'name', 'Nama'), Field::make('text', 'number', 'Nomor'), Field::make('text', 'role', 'Bagian'), Field::make('text', 'topics', 'Bidang (kata kunci)')]),
+                Field::make('repeater', 'whatsapp', 'Kontak WhatsApp')->help('Tidak tampil di halaman. HaloPCS memberikannya saat pengunjung membutuhkan. Isi Bidang supaya kontak hanya muncul untuk topik itu, misalnya: bengkel, servis. Kosongkan untuk kontak umum.')->children([Field::make('text', 'name', 'Nama'), Field::make('text', 'number', 'Nomor'), Field::make('text', 'role', 'Bagian'), Field::make('text', 'topics', 'Bidang (kata kunci)')]),
                 Field::make('repeater', 'hours', 'Jam operasional')->help('Kosongkan kalau tidak ingin ditampilkan.')->children([Field::make('text', 'day', 'Hari'), Field::make('text', 'time', 'Jam')]),
                 Field::make('textarea', 'map_embed', 'URL sematan Google Maps')->rules('regex:~^https://www\.google\.com/maps/embed~'),
                 Field::make('url', 'map_link', 'Tautan Google Maps'),

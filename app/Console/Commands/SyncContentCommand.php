@@ -44,6 +44,10 @@ class SyncContentCommand extends Command
         if (AssistantTopic::doesntExist()) {
             $seeder->assistant();
         }
+        // Nama lama asisten di jawaban yang sudah tersimpan
+        foreach (AssistantTopic::where('answer', 'like', '%Asisten PCS%')->orWhere('title', 'Tentang asisten')->get() as $topic) {
+            $topic->update(['title' => str_replace('asisten', 'HaloPCS', $topic->title), 'answer' => str_replace('Asisten PCS', 'HaloPCS', $topic->answer)]);
+        }
         $contacts = setting('whatsapp') ?: [];
         if (! collect($contacts)->contains(fn ($c) => filled($c['topics'] ?? null))) {
             Setting::put(['whatsapp' => [...$contacts, DatabaseSeeder::WORKSHOP]]);

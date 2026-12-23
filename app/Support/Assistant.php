@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * Asisten PCS. Urutannya: unit alat berat yang disebut, topik khusus dari CMS, lalu isi website.
+ * HaloPCS. Urutannya: unit alat berat yang disebut, topik khusus dari CMS, lalu isi website.
  * Kontak hanya diberikan saat pengunjung membutuhkannya. Kalau tidak yakin, asisten mengatakannya terus terang.
  */
 class Assistant

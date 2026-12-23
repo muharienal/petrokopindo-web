@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-/** Pertanyaan yang belum bisa dijawab asisten, supaya jawabannya bisa ditambahkan di CMS. */
+/** Pertanyaan yang belum bisa dijawab HaloPCS, supaya jawabannya bisa ditambahkan di CMS. */
 class AssistantQuestion extends Model
 {
     private const LIMIT = 2000;

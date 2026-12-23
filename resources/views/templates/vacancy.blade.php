@@ -11,7 +11,7 @@
   </div>
   <aside class="contact-box">
     <h2>Tertarik dengan posisi ini?</h2>
-    <p>Asisten PCS menjelaskan cara melamar dan berkas yang perlu dikirim.</p>
+    <p>HaloPCS menjelaskan cara melamar dan berkas yang perlu dikirim.</p>
     <a class="btn btn-sm" href="{{ ask_url('Cara melamar posisi '.$vacancy->title) }}">Cara melamar</a>
   </aside>
 </div>

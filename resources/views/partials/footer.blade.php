@@ -28,7 +28,7 @@
     <address>
       <h2>Kontak</h2>
       <p>{!! nl2br(e(setting('address'))) !!}</p>
-      <p><a href="{{ ask_url() }}" data-ask>Tanya PCS</a></p>
+      <p><a href="{{ ask_url() }}" data-ask>HaloPCS</a></p>
       <p>
         @foreach (['instagram' => 'Instagram', 'youtube' => 'YouTube', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn'] as $key => $label)
           @if (setting($key))<a href="{{ setting($key) }}" target="_blank" rel="noopener">{{ $label }}</a>&ensp;@endif

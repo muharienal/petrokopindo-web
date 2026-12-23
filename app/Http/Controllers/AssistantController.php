@@ -8,7 +8,7 @@ use App\Support\Notifier;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/** Satu pintu untuk pengunjung: bertanya, meminta penawaran, dan melapor lewat Asisten PCS. */
+/** Satu pintu untuk pengunjung: bertanya, meminta penawaran, dan melapor lewat HaloPCS. */
 class AssistantController extends Controller
 {
     public function ask(Request $request, Assistant $assistant)
