@@ -1,0 +1,50 @@
+@php
+    $siteName = setting('site_name');
+    $metaTitle = trim($__env->yieldContent('title'));
+    $metaDesc = trim($__env->yieldContent('description')) ?: setting('footer_text');
+    $ogImage = trim($__env->yieldContent('image')) ?: media(setting('og_image'));
+@endphp
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{!! $metaTitle ? $metaTitle.' | '.e('PCS Petrokopindo') : e($siteName) !!}</title>
+<meta name="description" content="{!! $metaDesc !!}">
+<link rel="canonical" href="{{ url()->current() }}">
+@hasSection('noindex')<meta name="robots" content="noindex">@endif
+<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="@yield('og_type', 'website')">
+<meta property="og:title" content="{!! $metaTitle ?: e($siteName) !!}">
+<meta property="og:description" content="{!! $metaDesc !!}">
+<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:image" content="{{ url($ogImage) }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04341c">
+@if (setting('google_verification'))<meta name="google-site-verification" content="{{ setting('google_verification') }}">@endif
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
+@stack('head')
+@if (setting('ga_id') && app()->isProduction())
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('ga_id') }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',@json(setting('ga_id')));</script>
+@endif
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+@if (setting('announcement_on') && setting('announcement_text'))
+<div class="notice">@if (setting('announcement_url'))<a href="{{ setting('announcement_url') }}">{{ setting('announcement_text') }}</a>@else{{ setting('announcement_text') }}@endif</div>
+@endif
+@include('partials.header')
+<main id="isi">
+@yield('content')
+</main>
+@include('partials.footer')
+<div id="gt" hidden></div>
+<script src="{{ asset_v('assets/js/site.js') }}" defer></script>
+</body>
+</html>

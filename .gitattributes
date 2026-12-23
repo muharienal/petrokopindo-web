@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.php diff=php
+*.webp binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.pdf binary
+*.woff2 binary

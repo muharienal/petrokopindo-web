@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\MenuItem;
+use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        Paginator::defaultView('partials.pagination');
+
+        if ($this->app->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
+        Gate::define('content', fn (User $u) => in_array($u->role, ['admin', 'editor'], true));
+        Gate::define('manage', fn (User $u) => $u->role === 'admin');
+        // Sengaja tidak termasuk admin: laporan pelanggaran hanya untuk auditor internal.
+        Gate::define('wbs', fn (User $u) => $u->role === 'auditor');
+
+        RateLimiter::for('forms', fn (Request $r) => [
+            Limit::perMinute(5)->by($r->ip()),
+            Limit::perDay(40)->by($r->ip()),
+        ]);
+
+        View::composer('partials.header', fn ($view) => $view->with('menu', MenuItem::tree()));
+    }
+}
