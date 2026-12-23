@@ -15,7 +15,7 @@
           <img {!! pic($f['page']->image, '(max-width:900px) 92vw, 620px') !!} alt="{{ $f['page']->title }}" loading="lazy">
           <div class="pick-info">
             <h3>{{ preg_replace('/^Sewa /', '', $f['page']->title) }}</h3>
-            <div class="btns"><a class="btn btn-sm" href="/minta-penawaran?layanan={{ rawurlencode($f['page']->title) }}">Minta penawaran</a><a class="btn btn-line btn-sm" href="{{ $f['page']->url }}">Lihat detail</a></div>
+            <div class="btns"><a class="btn btn-sm" href="{{ ask_url('Minta penawaran '.$f['page']->title) }}">Minta penawaran</a><a class="btn btn-line btn-sm" href="{{ $f['page']->url }}">Lihat detail</a></div>
           </div>
         </article>
       @endforeach

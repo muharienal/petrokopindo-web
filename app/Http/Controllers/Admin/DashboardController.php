@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Inquiry;
-use App\Models\JobApplication;
+use App\Models\AssistantQuestion;
+use App\Models\AssistantTopic;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Vacancy;
@@ -20,13 +20,13 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'counts' => [
-                'inquiries' => Inquiry::where('status', 'baru')->count(),
-                'applications' => JobApplication::where('status', 'baru')->count(),
+                'questions' => AssistantQuestion::count(),
+                'topics' => AssistantTopic::published()->count(),
                 'posts' => Post::published()->count(),
                 'pages' => Page::published()->count(),
                 'vacancies' => Vacancy::open()->count(),
             ],
-            'inquiries' => Inquiry::latest()->limit(6)->get(),
+            'questions' => AssistantQuestion::orderByDesc('hits')->latest('updated_at')->limit(6)->get(),
             'popular' => Post::published()->orderByDesc('views')->limit(6)->get(),
         ]);
     }

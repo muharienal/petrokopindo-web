@@ -58,7 +58,7 @@ Administrator sengaja tidak bisa membuka laporan WBS. Isi laporan dienkripsi den
 |---|---|
 | `app/Admin` | Definisi tiap menu CMS: isian, kolom, aturan |
 | `app/Admin/Sections.php` | Jenis bagian halaman yang bisa disusun |
-| `app/Http/Controllers` | Situs publik (`SiteController`), formulir (`FormController`), CMS (`Admin/`) |
+| `app/Http/Controllers` | Situs publik (`SiteController`), HaloPCS (`AssistantController`), CMS (`Admin/`) |
 | `resources/views` | Tampilan: `templates`, `sections`, `partials`, `admin` |
 | `public/assets/css/site.css` | Gaya situs, warna merek di bagian `:root` |
 | `public/media`, `public/documents` | Gambar dan dokumen |
@@ -73,7 +73,7 @@ Semua gerak ada di `public/assets/js/site.js` (bagian "Gerak") tanpa pustaka lua
 
 ### Gambar dan ikon
 
-Setiap gambar punya versi kecil (480 dan 960 px) di `public/media/_w` yang dibuat otomatis saat diunggah, saat `app:setup`, dan saat `app:sync-content`. Buat ulang kapan saja dengan `php artisan app:thumbs`. Ikon memakai Phosphor dua nada (lisensi MIT) ditambah ikon kendaraan buatan sendiri, semuanya di `resources/icons`.
+Font: Poppins untuk judul (sama dengan unggahan Instagram) dan Manrope untuk teks (lisensi OFL) di `public/assets/fonts`. Setiap gambar punya versi kecil (480 dan 960 px) di `public/media/_w` yang dibuat otomatis saat diunggah, saat `app:setup`, dan saat `app:sync-content`. Buat ulang kapan saja dengan `php artisan app:thumbs`. Ikon memakai Phosphor dua nada (lisensi MIT) ditambah ikon kendaraan buatan sendiri, semuanya di `resources/icons`.
 
 ## Pengujian
 
@@ -100,3 +100,12 @@ location ~ ^/(media|documents)/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
 ## Versi Laravel
 
 `composer.lock` mengunci Laravel 12 agar jalan di PHP 8.2. Kode ini juga mendukung Laravel 13 (PHP 8.3+): hapus `config.platform` di `composer.json`, lalu jalankan `composer update -W` dan `php artisan test`. Lakukan sebelum Februari 2027, saat dukungan keamanan Laravel 12 berakhir.
+
+## HaloPCS
+
+Pengunjung masuk lewat satu pintu: asisten chat. Tidak ada formulir atau nomor kontak di halaman publik.
+
+- Jawaban diambil dari isi halaman, katalog, artikel, dan dokumen (`app/Support/Knowledge.php`), tanpa layanan luar atau biaya per pesan.
+- Jawaban khusus ditulis di CMS: **Jawaban HaloPCS**. Pertanyaan yang belum terjawab tercatat di **Belum terjawab**, dengan email dan nomor telepon disamarkan.
+- Kontak WhatsApp diatur di **Pengaturan > Kontak**. Isi kolom *Bidang* supaya kontak hanya muncul untuk topik tertentu.
+- Tautan apa pun ke `/hubungi-pcs?tanya=Pertanyaan` membuka asisten dengan pertanyaan itu.

@@ -18,6 +18,8 @@ class Registry
             new CategoryResource,
             new DocumentResource,
             new ClientResource,
+            new AssistantTopicResource,
+            new AssistantQuestionResource,
             new VacancyResource,
             new MenuResource,
             new RedirectResource,

@@ -29,7 +29,7 @@ class SettingController extends Controller
                 Field::make('text', 'phone', 'Telepon')->required(),
                 Field::make('text', 'fax', 'Faksimili'),
                 Field::make('email', 'email', 'Email')->required(),
-                Field::make('repeater', 'whatsapp', 'Kontak WhatsApp')->help('Kontak pertama dipakai tombol WhatsApp melayang.')->children([Field::make('text', 'name', 'Nama'), Field::make('text', 'number', 'Nomor'), Field::make('text', 'role', 'Bagian')]),
+                Field::make('repeater', 'whatsapp', 'Kontak WhatsApp')->help('Tidak tampil di halaman. HaloPCS memberikannya saat pengunjung membutuhkan. Isi Bidang supaya kontak hanya muncul untuk topik itu, misalnya: bengkel, servis. Kosongkan untuk kontak umum.')->children([Field::make('text', 'name', 'Nama'), Field::make('text', 'number', 'Nomor'), Field::make('text', 'role', 'Bagian'), Field::make('text', 'topics', 'Bidang (kata kunci)')]),
                 Field::make('repeater', 'hours', 'Jam operasional')->help('Kosongkan kalau tidak ingin ditampilkan.')->children([Field::make('text', 'day', 'Hari'), Field::make('text', 'time', 'Jam')]),
                 Field::make('textarea', 'map_embed', 'URL sematan Google Maps')->rules('regex:~^https://www\.google\.com/maps/embed~'),
                 Field::make('url', 'map_link', 'Tautan Google Maps'),
@@ -50,8 +50,6 @@ class SettingController extends Controller
                 Field::make('url', 'announcement_url', 'Tautan'),
             ],
             'Notifikasi & pelacakan' => [
-                Field::make('email', 'notify_inquiry', 'Email penerima pesan dan penawaran'),
-                Field::make('email', 'notify_career', 'Email penerima lamaran'),
                 Field::make('email', 'notify_wbs', 'Email pemberitahuan laporan WBS')->help('Email hanya berisi pemberitahuan ada laporan baru, tanpa isinya.'),
                 Field::make('text', 'ga_id', 'ID Google Analytics')->help('Contoh: G-XXXXXXXXXX')->rules('regex:/^G-[A-Z0-9]+$/'),
                 Field::make('text', 'google_verification', 'Kode verifikasi Google Search Console')->rules('regex:/^[\w-]+$/'),

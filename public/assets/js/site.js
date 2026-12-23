@@ -7,6 +7,7 @@
   burger?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     burger.setAttribute('aria-expanded', open);
+    $('.site-head').classList.toggle('menu', open);
     document.body.style.overflow = open ? 'hidden' : '';
   });
   const closeSubs = (except) => $$('.nav li.open').forEach((li) => {
@@ -24,8 +25,6 @@
     if (e.key !== 'Escape') return;
     closeSubs();
     if (nav?.classList.contains('open')) burger.click();
-    const wa = $('.wa-list:not([hidden])');
-    if (wa) $('.wa>button').click();
   });
 
   // Gambar di menu berganti mengikuti pilihan
@@ -39,6 +38,16 @@
     if (box.children.length > 3) box.firstElementChild.remove();
   })));
 
+  // Perubahan kecil di halaman dibuat mengalir. Browser lama langsung menampilkan hasilnya.
+  const flow = (fn) => {
+    if (!document.startViewTransition || !document.documentElement.classList.contains('motion')) return fn();
+    const mark = document.documentElement.classList;
+    mark.add('flowing');
+    const t = document.startViewTransition(fn);
+    t.finished.catch(() => {}).then(() => mark.remove('flowing'));
+    [t.ready, t.finished].forEach((x) => x.catch(() => {}));
+  };
+
   // Filter katalog
   const chips = $$('[data-filter]');
   const filter = (value) => {
@@ -48,15 +57,29 @@
     const count = $('#unit-count');
     if (count) count.textContent = n + ' unit';
   };
-  chips.forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter)));
+  if (chips.length) $$('.units .unit').forEach((u, i) => { u.style.viewTransitionName = 'unit-' + i; });
+  chips.forEach((c) => c.addEventListener('click', () => flow(() => filter(c.dataset.filter))));
 
   // Foto produk
   $$('.thumbs button').forEach((b) => b.addEventListener('click', () => {
-    const main = $('.main-img');
-    main.src = b.dataset.src;
-    main.alt = b.dataset.alt;
-    main.classList.toggle('photo', b.dataset.photo === '1');
-    $$('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const next = new Image();
+    next.src = b.dataset.src;
+    // Tunggu foto siap dulu, supaya tidak sempat kosong
+    next.decode().catch(() => {}).then(() => flow(() => {
+      const main = $('.main-img');
+      main.src = b.dataset.src;
+      main.alt = b.dataset.alt;
+      main.classList.toggle('photo', b.dataset.photo === '1');
+      $$('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    }));
+  }));
+
+  // Foto kartu yang diklik berubah menjadi foto utama halaman berikutnya
+  $$('.unit a[href*="/persewaan-alat-berat/"],.post a').forEach((a) => a.addEventListener('click', () => {
+    const img = $('img', a.closest('.unit,.post'));
+    if (!img) return;
+    $$('.main-img').forEach((m) => { m.style.viewTransitionName = 'none'; });
+    img.style.viewTransitionName = 'utama';
   }));
 
   // Galeri
@@ -66,15 +89,7 @@
     $('img', box).alt = $('p', box).textContent = b.dataset.alt;
     box.showModal();
   }));
-  box?.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-
-  // WhatsApp
-  const wa = $('.wa>button');
-  wa?.addEventListener('click', () => {
-    const list = $('.wa-list');
-    list.hidden = !list.hidden;
-    wa.setAttribute('aria-expanded', !list.hidden);
-  });
+  box?.addEventListener('click', (e) => { if (e.target === box || e.target.closest('button')) box.close(); });
 
   // Salin tautan / kode
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
@@ -82,13 +97,11 @@
     catch { window.prompt('Salin teks ini:', b.dataset.copy); }
   }));
 
-  // Cegah kirim ganda
-  $$('form[data-once]').forEach((f) => f.addEventListener('submit', () => {
-    const b = $('[type=submit]', f);
-    b.disabled = true;
-    b.textContent = 'Mengirim...';
-  }));
-  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    $$('.unit img,.post img').forEach((i) => { i.style.viewTransitionName = ''; });
+    $$('.main-img').forEach((m) => { m.style.viewTransitionName = ''; });
+  });
 
   // Bahasa Inggris lewat Google Translate. Skrip Google baru dimuat setelah diminta.
   const cookie = 'googtrans=/id/en';
@@ -112,27 +125,126 @@
   const motion = root.classList.contains('motion');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  // Warna tombol tumbuh dari titik kursor
-  $$('.btn').forEach((b) => ['pointerenter', 'pointerleave'].forEach((ev) => b.addEventListener(ev, (e) => {
-    const r = b.getBoundingClientRect();
-    b.style.setProperty('--x', e.clientX - r.left + 'px');
-    b.style.setProperty('--y', e.clientY - r.top + 'px');
-  })));
+  // Judul dipecah per kata, tiap kata naik dari balik garis
+  const split = (el, wrap) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.replaceChildren(...words.flatMap((w, i) => {
+      const o = document.createElement('span');
+      o.style.setProperty('--i', i);
+      if (wrap) { const n = document.createElement('span'); n.textContent = w; o.className = 'w'; o.append(n); } else o.textContent = w;
+      return [o, ' '];
+    }));
+  };
+  if (motion) $$('[data-words]').forEach((el) => split(el, true));
 
-  // Bisnis kami: usaha yang disorot menentukan foto di panggung
-  $$('.stage').forEach((box) => {
-    const items = $$('li', box);
-    const open = (li) => items.forEach((x) => x.classList.toggle('on', x === li));
-    items.forEach((li) => {
-      const a = $('a', li);
-      let tap = false;
-      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(li); });
-      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) open(li); });
-      // Layar sentuh lebar: ketukan pertama menampilkan foto, ketukan kedua membuka halaman.
-      a.addEventListener('pointerdown', (e) => { tap = e.pointerType !== 'mouse' && innerWidth > 900 && !li.classList.contains('on'); });
-      a.addEventListener('click', (e) => { if (tap) { e.preventDefault(); tap = false; open(li); } });
+  // Pembuka beranda: enam usaha bergantian. Garis emas di bawah nama usaha sekaligus menjadi penghitung waktunya.
+  $$('[data-hero]').forEach((box) => {
+    const slides = $$('.slide', box), texts = $$('.hero-text>div', box), rail = $('.rail', box), tabs = $$('.rail>button:not(.hold-btn)', box);
+    const hold = $('.hold-btn', box), tick = $('.tick', box);
+    let now = 0, ask = 0;
+    const load = (n) => {
+      const img = $('img', slides[n]);
+      if (img?.dataset.src) {
+        if (img.dataset.set) img.srcset = img.dataset.set;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      return img ? img.decode().catch(() => {}) : Promise.resolve();
+    };
+    const go = async (n) => {
+      if (n === now && ask === 0) return;
+      const id = ++ask;
+      await load(n);
+      if (id !== ask) return;
+      ask = 0;
+      if (n === now) return;
+      slides.forEach((s, i) => { s.classList.toggle('was', i === now); s.classList.toggle('on', i === n); s.classList.toggle('in', i === n); });
+      texts.forEach((t, i) => t.classList.toggle('on', i === n));
+      box.style.setProperty('--wait', '.35s');
+      tabs.forEach((t, i) => { if (i === n - 1) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      tick.hidden = n !== 0;
+      now = n;
+      const tab = tabs[n - 1];
+      if (tab && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: tab.offsetLeft - rail.firstElementChild.offsetLeft, behavior: 'smooth' });
+      load((n + 1) % slides.length);
+    };
+    const next = () => go((now + 1) % slides.length);
+    box.addEventListener('animationend', (e) => { if (e.animationName === 'isi') next(); });
+    let over;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => go(i + 1));
+      t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(over); over = setTimeout(() => go(i + 1), 140); } });
+      t.addEventListener('pointerleave', () => clearTimeout(over));
     });
+    let stop = false, inside = false, seen = true;
+    const sync = () => box.classList.toggle('hold', stop || inside || !seen);
+    hold.addEventListener('click', () => { stop = !stop; hold.setAttribute('aria-pressed', stop); hold.setAttribute('aria-label', stop ? 'Jalankan pergantian foto' : 'Hentikan pergantian foto'); sync(); });
+    rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { inside = true; sync(); } });
+    rail.addEventListener('pointerleave', () => { inside = false; sync(); });
+    box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { inside = true; sync(); } });
+    box.addEventListener('focusout', () => { inside = false; sync(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(box);
+    // Geser dengan jari
+    let x0 = null;
+    const main = $('.hero-text', box);
+    main.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    main.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 60) go((now + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
+    }, { passive: true });
+    const ready = () => setTimeout(() => load(1), 800);
+    if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
   });
+
+  // Solusi industri: panel yang disorot terbuka, panel sesudahnya bergeser
+  $$('[data-panels]').forEach((box) => {
+    const items = $$('.panel', box);
+    const open = (n) => items.forEach((p, i) => {
+      p.classList.toggle('on', i === n);
+      p.classList.toggle('next', i > n);
+      $('button', p).setAttribute('aria-expanded', i === n);
+    });
+    items.forEach((p, i) => {
+      const b = $('button', p);
+      let wait;
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wait = setTimeout(() => open(i), 90); });
+      b.addEventListener('pointerleave', () => clearTimeout(wait));
+    });
+    const size = () => box.style.setProperty('--cpx', Math.min(box.clientWidth * .094, 118) + 'px');
+    size();
+    new ResizeObserver(size).observe(box);
+  });
+
+  // Penunjuk "Lihat" di atas foto
+  if (motion && matchMedia('(hover:hover) and (pointer:fine)').matches && $('[data-peek]')) {
+    const dot = document.createElement('div'), label = document.createElement('b');
+    dot.className = 'peek';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.append(label);
+    document.body.append(dot);
+    let x = 0, y = 0, cx = 0, cy = 0, run = false, on = null;
+    const move = () => {
+      cx += (x - cx) * .2; cy += (y - cy) * .2;
+      dot.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if (on || Math.abs(x - cx) > .5) requestAnimationFrame(move); else run = false;
+    };
+    const spot = (el) => {
+      if (el === on) return;
+      if (el && !on) { cx = x; cy = y; }
+      on = el;
+      if (el) label.textContent = el.dataset.peek || 'Lihat';
+      dot.classList.toggle('on', !!el);
+      if (el && !run) { run = true; requestAnimationFrame(move); }
+    };
+    document.addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY;
+      const el = e.target.closest?.('[data-peek]');
+      spot(el && e.target.closest('img,.tile,button') ? el : null);
+    }, { passive: true });
+    document.addEventListener('scroll', () => spot(null), { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => spot(null));
+  }
 
   // Pemilih forklift: unit terkecil yang beban amannya mencukupi
   $$('[data-picker]').forEach((box) => {
@@ -159,33 +271,22 @@
   const head = $('.site-head');
   let lastY = scrollY, stuck = null, away = null;
   const header = (y) => {
-    if (stuck !== y > 40) head?.classList.toggle('stuck', stuck = y > 40);
-    if (Math.abs(y - lastY) < 6) return;
-    const hide = y > lastY && y > 500 && !nav?.classList.contains('open');
+    const on = stuck ? y > 8 : y > 28;
+    if (stuck !== on) head?.classList.toggle('stuck', stuck = on);
+    if (Math.abs(y - lastY) < 10) return;
+    const hide = y > lastY && y > 220 && !nav?.classList.contains('open') && !$('.nav li.open');
     if (away !== hide) head?.classList.toggle('away', away = hide);
     lastY = y;
   };
 
   // Ukuran dibaca sekali saat tata letak berubah. Saat menggulir, tidak ada yang diukur, hanya transform yang ditulis.
   const layouts = [], scrubs = [];
-  const hero = $('.hero-photo');
   layouts.push(() => {
     const vw = root.clientWidth;
     root.style.setProperty('--vw', vw + 'px');
-    if (hero) hero.style.setProperty('--grow', ((vw - 24) / hero.offsetWidth).toFixed(4));
   });
 
   if (motion) {
-    const split = (el, wrap) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.replaceChildren(...words.flatMap((w, i) => {
-        const o = document.createElement('span');
-        o.style.setProperty('--i', i);
-        if (wrap) { const n = document.createElement('span'); n.textContent = w; o.className = 'w'; o.append(n); } else o.textContent = w;
-        return [o, ' '];
-      }));
-    };
-    $$('[data-lines]').forEach((el) => split(el, true));
     $$('[data-fill]').forEach((el) => split(el, false));
 
     $$('[data-route]').forEach((box) => {
@@ -199,7 +300,7 @@
         table.push(pt.y);
       }
       const yAt = (x) => { const f = clamp((x - X0) / STEP, 0, table.length - 1.001), i = Math.floor(f); return table[i] + (table[i + 1] - table[i]) * (f - i); };
-      let top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
+      let cur = null, drawn = false, top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
       layouts.push(() => {
         narrow = innerWidth <= 860;
         const y = scrollY;
@@ -211,21 +312,22 @@
           top = r.top + y; span = r.height - innerHeight; k = map.clientWidth / 1200;
           side = Math.ceil((root.clientWidth - map.clientWidth) / 2);
           map.style.setProperty('--side', side + 'px');
+          drawn = false;
         }
       });
       const light = (i, on) => { if (lit[i] !== on) stops[i].classList.toggle('on', lit[i] = on); };
-      let cur = null;
       scrubs.push((y) => {
         const goal = narrow ? clamp((y + innerHeight * .62 - olTop) / olH) : clamp((y - top + innerHeight * .25) / (span + innerHeight * .2));
         if (cur === null) cur = goal;
-        if (Math.abs(goal - cur) < .0004) { if (cur === goal) return false; cur = goal; } else cur += (goal - cur) * .16;
+        if (Math.abs(goal - cur) < .0004) { if (cur === goal && drawn) return false; cur = goal; } else cur += (goal - cur) * .16;
+        drawn = true;
         if (narrow) {
           map.style.setProperty('--p', cur.toFixed(4));
           truck.style.transform = `translate3d(0,${(cur * (olH - 80)).toFixed(1)}px,0)`;
           stops.forEach((_, i) => light(i, tops[i] < cur * olH - 6));
         } else {
           const w = 1200 * k, px = -side - 40 + (w + 2 * side + 80) * cur, x = px / k;
-          const yy = yAt(x), dy = yAt(x + 12) - yy, off = px - (w + side);
+          const yy = yAt(x), dy = yAt(x + 12) - yy, off = Math.min(0, px - (w + side));
           clip.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
           inner.style.transform = `translate3d(${(-off).toFixed(1)}px,0,0)`;
           truck.style.transform = `translate3d(${px.toFixed(1)}px,${(yy * k).toFixed(1)}px,0) rotate(${(dy * 1.4).toFixed(1)}deg)`;
@@ -253,25 +355,35 @@
   let wait;
   new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(measure, 120); }).observe(document.body);
 
-  // Animasi latar dan logo hanya berjalan saat bagiannya terlihat
+  // Daftar isi untuk halaman panjang, bagian yang sedang dibaca ikut disorot
+  const aside = $('.body-grid .aside'), parts = $$('.body-grid .flow>section').filter((x) => $('h2', x));
+  if (aside && parts.length > 3) {
+    const box = document.createElement('nav'), ul = document.createElement('ul'), h = document.createElement('h2');
+    box.className = 'toc';
+    box.setAttribute('aria-label', 'Isi halaman');
+    h.textContent = 'Di halaman ini';
+    const links = parts.map((x, i) => {
+      x.id ||= 'bagian-' + (i + 1);
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + x.id;
+      a.textContent = $('h2', x).textContent;
+      li.append(a);
+      ul.append(li);
+      return a;
+    });
+    box.append(h, ul);
+    aside.append(box);
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const n = parts.indexOf(e.target);
+      links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }), { rootMargin: '-20% 0px -70% 0px' });
+    parts.forEach((x) => seen.observe(x));
+  }
+
+  // Logo klien hanya berjalan saat bagiannya terlihat
   const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
   $$('.clients').forEach((el) => live.observe(el));
-  $$('.mesh').forEach((m) => {
-    const box = m.parentElement;
-    live.observe(box);
-    if (!motion || !matchMedia('(hover:hover)').matches) return;
-    let queued = false;
-    box.addEventListener('pointermove', (e) => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-        m.firstElementChild.style.translate = `${(x * 220).toFixed()}px ${(y * 160).toFixed()}px`;
-        m.lastElementChild.style.translate = `${(x * -170).toFixed()}px ${(y * -130).toFixed()}px`;
-      });
-    }, { passive: true });
-  });
 
   if (motion && 'IntersectionObserver' in window) {
     // Kartu dan foto muncul bergantian
@@ -281,16 +393,17 @@
         e.target.style.setProperty('--d', Math.min(i++, 5) * 80 + 'ms');
         e.target.classList.add('in');
         show.unobserve(e.target);
-        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'unveil', 'in'), 2000);
+        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'curtain', 'in'), 2000);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     const later = (sel, cls) => $$(sel).forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
+      if (cls === 'curtain' && el.closest('.air,.news')) el.style.setProperty('--cover', '#f2f7f0');
       el.classList.add(cls);
       show.observe(el);
     });
-    later('.head:not(.center),.tile,.post,.points>li,.unit,.doc,.steps>li,.timeline>li,.people li,.numbers div,.figures div,.group>div,.fold,.cta-text,.gallery button,.callout,.big-quote', 'rise');
-    later('.photo img,.cta-photo img,.about-photo', 'unveil');
+    later('.head:not(.center),.points>li,.unit,.doc,.steps>li,.timeline>li,.people li,.numbers div,.figures div,.group>div,.cta-text,.go-cards li,.callout,.post>a>div,.panels', 'rise');
+    later('.photo,.about-photo,.tile,.gallery button,.big-quote', 'curtain');
     $$('[data-fill]').forEach((el) => show.observe(el));
 
     // Angka menghitung naik; teks aslinya selalu dikembalikan di akhir

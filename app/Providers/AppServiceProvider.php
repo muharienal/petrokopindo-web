@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\MenuItem;
 use App\Models\User;
+use App\Support\Knowledge;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -32,6 +33,14 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by($r->ip()),
             Limit::perDay(40)->by($r->ip()),
         ]);
+
+        RateLimiter::for('assistant', fn (Request $r) => Limit::perMinute(40)->by($r->ip()));
+
+        // Asisten selalu memakai isi website yang terbaru
+        foreach ([\App\Models\Page::class, \App\Models\Post::class, \App\Models\Document::class, \App\Models\Client::class] as $model) {
+            $model::saved(fn () => Knowledge::forget());
+            $model::deleted(fn () => Knowledge::forget());
+        }
 
         View::composer('partials.header', fn ($view) => $view->with([
             'menu' => MenuItem::tree(),

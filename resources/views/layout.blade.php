@@ -8,7 +8,7 @@
 <html lang="id" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className = matchMedia("(prefers-reduced-motion:reduce)").matches ? "js" : "js motion"</script>
+<script>document.documentElement.className = matchMedia("(prefers-reduced-motion:reduce)").matches ? "js" : "js motion";["pageswap","pagereveal"].forEach(n=>addEventListener(n,e=>{const t=e.viewTransition;t&&[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}))}))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{!! $metaTitle ? $metaTitle.' | '.e('PCS Petrokopindo') : e($siteName) !!}</title>
 <meta name="description" content="{!! $metaDesc !!}">
@@ -22,12 +22,13 @@
 <meta property="og:url" content="{{ url()->current() }}">
 <meta property="og:image" content="{{ url($ogImage) }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef8e8">
+<meta name="theme-color" content="#062b2a">
 @if (setting('google_verification'))<meta name="google-site-verification" content="{{ setting('google_verification') }}">@endif
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
 @stack('head')
 @if (setting('ga_id') && app()->isProduction())
@@ -47,5 +48,6 @@
 @include('partials.footer')
 <div id="gt" hidden></div>
 <script src="{{ asset_v('assets/js/site.js') }}" defer></script>
+<script src="{{ asset_v('assets/js/assistant.js') }}" defer></script>
 </body>
 </html>

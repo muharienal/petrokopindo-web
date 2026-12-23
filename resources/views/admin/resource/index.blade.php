@@ -1,12 +1,12 @@
 @extends('admin.layout')
 @section('title', (string) ($resource->label))
 @section('content')
-<div class="title"><div><h1>{{ $resource->label }}</h1>@if ($resource->intro)<p>{{ $resource->intro }}</p>@endif</div><a class="btn" href="{{ route('admin.resource.create', $resource->key) }}">{{ icon('plus', 18) }}Tambah {{ $resource->singular }}</a></div>
+<div class="title"><div><h1>{{ $resource->label }}</h1>@if ($resource->intro)<p>{{ $resource->intro }}</p>@endif</div>@if ($resource->canCreate)<a class="btn" href="{{ route('admin.resource.create', $resource->key) }}">{{ icon('plus', 18) }}Tambah {{ $resource->singular }}</a>@endif</div>
 @if ($records->total() > 10 || $q !== '')<form class="search"><input type="search" name="q" value="{{ $q }}" placeholder="Cari" aria-label="Cari"><button class="btn alt">Cari</button></form>@endif
 <div class="tablewrap">
 @if ($records->isEmpty())<div class="empty">{{ $q !== '' ? 'Tidak ada yang cocok dengan “'.$q.'”.' : 'Belum ada '.$resource->singular.'.' }}</div>
 @else
-<table><thead><tr>@foreach (array_keys($resource->columns()) as $c)<th scope="col">{{ $c }}</th>@endforeach<th></th></tr></thead><tbody>
+<table><thead><tr>@foreach (array_keys($resource->columns()) as $c)<th scope="col">{{ $c }}</th>@endforeach<th scope="col" aria-label="Tindakan"></th></tr></thead><tbody>
 @foreach ($records as $r)<tr>
   @foreach ($resource->columns() as $name => $col)
     @php $v = is_callable($col) && !is_string($col) ? $col($r) : $r->{$col}; @endphp

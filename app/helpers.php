@@ -46,7 +46,7 @@ if (! function_exists('pic')) {
             $set[] = $src.' '.(@getimagesize(public_path('media/'.$path))[0] ?: 1800).'w';
         }
 
-        return new HtmlString('src="'.e($src).'" decoding="async"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
+        return new HtmlString('src="'.e($src).'"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
     }
 }
 
@@ -72,6 +72,14 @@ if (! function_exists('icon')) {
         }
 
         return new HtmlString(str_replace('<svg', '<svg aria-hidden="true" width="'.$size.'" height="'.$size.'"', $cache[$name]));
+    }
+}
+
+if (! function_exists('ask_url')) {
+    /** Tautan yang membuka HaloPCS dengan pertanyaan yang sudah terisi. */
+    function ask_url(?string $question = null): string
+    {
+        return '/hubungi-pcs'.(trim((string) $question) !== '' ? '?tanya='.rawurlencode(mb_substr(trim($question), 0, 200)) : '');
     }
 }
 

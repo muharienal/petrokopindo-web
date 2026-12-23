@@ -27,12 +27,11 @@
           </li>
         @endforeach
       </ul>
-      <div class="nav-cta"><a class="btn" href="/minta-penawaran">Minta penawaran</a></div>
+      <div class="nav-cta"><a class="btn btn-white" href="{{ ask_url() }}" data-ask>HaloPCS</a></div>
     </nav>
     <div class="tools">
       <button class="tool notranslate" type="button" id="lang" aria-label="Read in English">EN</button>
-      <a class="tool" href="/cari" aria-label="Cari">{{ icon('search', 21) }}</a>
-      <a class="btn btn-sm" href="/minta-penawaran">Minta penawaran</a>
+      <a class="btn btn-white btn-sm" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 19) }}HaloPCS</a>
       <button class="tool burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">{{ icon('menu', 26) }}</button>
     </div>
   </div>

@@ -4,11 +4,15 @@
     $here = request()->route('key');
     $groups = [
         'Isi situs' => ['halaman' => 'file-text', 'layanan' => 'boxes', 'solusi' => 'target', 'alat-berat' => 'forklift', 'artikel' => 'newspaper', 'kategori' => 'tags', 'dokumen' => 'folder', 'klien' => 'handshake'],
+        'HaloPCS' => ['asisten' => 'message-circle', 'pertanyaan' => 'circle-help'],
         'Karier' => ['lowongan' => 'briefcase'],
         'Sistem' => ['menu' => 'list', 'pengalihan' => 'shuffle', 'pengguna' => 'user-cog'],
     ];
     $newInquiries = Gate::allows('content') ? \App\Models\Inquiry::where('status', 'baru')->count() : 0;
     $newApplications = Gate::allows('manage') ? \App\Models\JobApplication::where('status', 'baru')->count() : 0;
+    // Data dari formulir lama tetap bisa dibuka selama masih ada
+    $hasInquiries = \App\Models\Inquiry::exists();
+    $hasApplications = \App\Models\JobApplication::exists();
     $nav = fn ($url, $label, $icon, $active, $badge = 0) => '<a href="'.e($url).'"'.($active ? ' aria-current="page"' : '').'>'.icon($icon, 19).e($label).($badge ? '<b>'.$badge.'</b>' : '').'</a>';
 @endphp
 <!doctype html>
@@ -29,24 +33,24 @@
       {!! $nav(route('admin.wbs.index'), 'Laporan pelanggaran', 'shield-check', request()->routeIs('admin.wbs.*')) !!}
     @else
       {!! $nav(route('admin.dashboard'), 'Ringkasan', 'layout-dashboard', request()->routeIs('admin.dashboard')) !!}
-      {!! $nav(route('admin.inquiries.index'), 'Pesan masuk', 'inbox', request()->routeIs('admin.inquiries.*'), $newInquiries) !!}
+      @if ($hasInquiries){!! $nav(route('admin.inquiries.index'), 'Pesan masuk', 'inbox', request()->routeIs('admin.inquiries.*'), $newInquiries) !!}@endif
       @foreach ($groups as $label => $keys)
         @php $visible = collect($keys)->filter(fn ($i, $k) => Gate::allows($registry[$k]->ability)); @endphp
         @if ($visible->isNotEmpty())<h2>{{ $label }}</h2>
           @foreach ($visible as $k => $i){!! $nav(route('admin.resource.index', $k), $registry[$k]->label, $i, $here === $k) !!}@endforeach
           @if ($label === 'Isi situs'){!! $nav(route('admin.media.index'), 'Gambar', 'image', request()->routeIs('admin.media.*')) !!}@endif
-          @if ($label === 'Karier')@can('manage'){!! $nav(route('admin.applications.index'), 'Lamaran masuk', 'users', request()->routeIs('admin.applications.*'), $newApplications) !!}@endcan @endif
+          @if ($label === 'Karier' && $hasApplications)@can('manage'){!! $nav(route('admin.applications.index'), 'Lamaran masuk', 'users', request()->routeIs('admin.applications.*'), $newApplications) !!}@endcan @endif
           @if ($label === 'Sistem'){!! $nav(route('admin.settings'), 'Pengaturan', 'settings', request()->routeIs('admin.settings')) !!}@endif
         @endif
       @endforeach
     @endcan
   </nav>
   <div>
-    <div class="topbar">
+    <header class="topbar">
       <button class="btn alt sm menu-btn" type="button">{{ icon('menu', 18) }}Menu</button>
       <a href="/" target="_blank">Lihat situs</a><a href="{{ route('admin.profile') }}">{{ $user->name }}</a>
       <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="link">Keluar</button></form>
-    </div>
+    </header>
     <main class="main">
       @if (session('ok'))<div class="flash" role="status">{{ session('ok') }}</div>@endif
       @if ($errors->any())<div class="flash bad" role="alert"><strong>Belum tersimpan.</strong><ul>@foreach ($errors->all() as $m)<li>{{ $m }}</li>@endforeach</ul></div>@endif

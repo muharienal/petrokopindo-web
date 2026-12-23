@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AssistantTopic;
 use App\Models\Category;
 use App\Models\Client;
 use App\Models\Document;
@@ -17,6 +18,8 @@ use Illuminate\Support\Str;
 /** Mengisi website dengan konten yang dipindahkan dari petrokopindo.com (WordPress). */
 class DatabaseSeeder extends Seeder
 {
+    public const WORKSHOP = ['name' => 'Halo Bengkel PCS', 'number' => '08113142422', 'role' => 'Bengkel, bisa dihubungi kapan saja', 'topics' => 'bengkel, servis, mogok, darurat'];
+
     public function run(): void
     {
         $this->media();
@@ -38,6 +41,7 @@ class DatabaseSeeder extends Seeder
             Client::create($client + ['sort' => $i + 1]);
         }
 
+        $this->assistant();
         $this->documents();
         $this->menu();
         $this->redirects();
@@ -57,6 +61,13 @@ class DatabaseSeeder extends Seeder
                 'alt' => Str::headline(preg_replace('/-?petrokopindo.*$/', '', pathinfo($file, PATHINFO_FILENAME))) ?: 'PCS',
                 'width' => $width, 'height' => $height, 'size' => filesize($file),
             ]);
+        }
+    }
+
+    public function assistant(): void
+    {
+        foreach ($this->json('assistant') as $topic) {
+            AssistantTopic::updateOrCreate(['title' => $topic['title']], $topic);
         }
     }
 
@@ -174,6 +185,7 @@ class DatabaseSeeder extends Seeder
             'whatsapp' => [
                 ['name' => 'Reza', 'number' => '082143219864', 'role' => 'Layanan & penawaran'],
                 ['name' => 'Firman', 'number' => '085790268660', 'role' => 'Layanan & penawaran'],
+                self::WORKSHOP,
             ],
             'map_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.8490988387907!2d112.62650141462373!3d-7.143442172055946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd8015f2392daad%3A0xf53115b61b1c04c5!2sPCS%20Building!5e0!3m2!1sid!2sid!4v1640155223326!5m2!1sid!2sid',
             'map_link' => 'https://www.google.com/maps/search/?api=1&query=PCS+Building+Roomo+Manyar+Gresik',

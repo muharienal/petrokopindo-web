@@ -2,15 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Inquiry;
+use App\Models\AssistantQuestion;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Redirect;
 use App\Models\Vacancy;
 use App\Models\WbsReport;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicSiteTest extends TestCase
@@ -49,65 +47,115 @@ class PublicSiteTest extends TestCase
         $this->actingAs($this->user('editor'))->get('/sejarah-pcs')->assertOk();
     }
 
-    public function test_formulir_penawaran(): void
+    public function test_tidak_ada_formulir_dan_nomor_kontak_di_halaman_publik(): void
     {
-        $data = ['name' => 'Budi', 'company' => 'PT Contoh', 'phone' => '0812 3456 7890', 'service' => 'Sewa Forklift 5 Ton', 'location' => 'Gresik', 'message' => 'Bongkar palet'];
-        $this->from('/minta-penawaran')->post('/minta-penawaran', $data)->assertRedirect()->assertSessionHas('sent');
-        $this->assertDatabaseHas('inquiries', ['kind' => 'penawaran', 'name' => 'Budi']);
+        Vacancy::create(['title' => 'Operator Forklift', 'slug' => 'operator-forklift', 'body' => '<p>SIO</p>', 'is_published' => true]);
+        $urls = Page::all()->pluck('url')->concat(Post::all()->pluck('url'))->push('/karir/operator-forklift');
+        $numbers = collect(setting('whatsapp'))->pluck('number')->map(fn ($n) => substr($n, 1));
 
-        $this->post('/minta-penawaran', ['website' => 'http://spam'] + $data)->assertSessionHas('sent');
-        $this->assertSame(1, Inquiry::count());
-
-        $this->post('/minta-penawaran', [])->assertSessionHasErrors(['name', 'phone', 'service']);
+        foreach ($urls as $url) {
+            $html = preg_replace('~<noscript>.*?</noscript>~s', '', $this->get($url)->assertOk()->getContent());
+            $this->assertStringNotContainsString('<form', $html, $url);
+            $this->assertDoesNotMatchRegularExpression('~wa\.me/\d~', $html, $url);
+            $this->assertDoesNotMatchRegularExpression('~\bReza\b|\bFirman\b|href="(?:tel|mailto):~', $html, $url);
+            foreach ($numbers as $number) {
+                $this->assertStringNotContainsString($number, preg_replace('/[\s-]/', '', $html), $url);
+            }
+        }
     }
 
-    public function test_pencarian_menampilkan_kata_kunci_dengan_aman(): void
+    public function test_alamat_formulir_lama_membuka_asisten(): void
     {
-        $this->get('/cari?q=forklift')->assertOk()->assertSee('Sewa Forklift 3 Ton');
-        $this->get('/cari?q='.urlencode('"><script>alert(1)</script>'))->assertOk()->assertDontSee('<script>alert(1)', false);
-        $this->get('/berita-petrokopindo?q='.urlencode('<script>alert(1)</script>'))->assertOk()->assertDontSee('<script>alert(1)', false);
+        $this->get('/minta-penawaran?layanan=Sewa%20Forklift%205%20Ton')->assertRedirect('/hubungi-pcs?tanya=Minta%20penawaran%20Sewa%20Forklift%205%20Ton');
+        $this->get('/cari?q=forklift')->assertRedirect('/hubungi-pcs?tanya=forklift');
+        $this->post('/hubungi-pcs', [])->assertStatus(405);
     }
 
-    public function test_lamaran_hanya_untuk_lowongan_terbuka_dan_cv_tersimpan_privat(): void
+    private function ask(string $question, ?string $context = null): array
     {
-        Storage::fake('local');
-        $vacancy = Vacancy::create(['title' => 'Operator Forklift', 'slug' => 'operator-forklift', 'body' => '<p>SIO</p>', 'is_published' => true, 'deadline' => today()]);
-        $data = ['name' => 'Sari', 'email' => 'sari@example.test', 'phone' => '081234567890'];
+        return $this->postJson('/asisten', compact('question', 'context'))->assertOk()->json();
+    }
 
-        $this->get('/karir')->assertSee('Operator Forklift');
-        $this->post($vacancy->url, $data + ['cv' => UploadedFile::fake()->create('cv.exe', 10)])->assertSessionHasErrors('cv');
-        $this->post($vacancy->url, $data + ['cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf')])->assertSessionHas('sent');
-        $this->assertCount(1, Storage::disk('local')->files('cv'));
+    public function test_asisten_menjawab_dari_isi_website(): void
+    {
+        $this->assertStringContainsString('Waluyo Sirdjo', $this->ask('siapa direktur utama')['text']);
+        $this->assertStringContainsString('8120010060792', $this->ask('NIB perusahaan')['text']);
+        $this->assertStringContainsString('18 April 1990', $this->ask('kapan pcs berdiri?')['text']);
+        $this->assertStringContainsString('22.000 ton', $this->ask('gudang lampung')['text']);
+        $this->assertSame('/layanan-pcs/persewaan-alat-berat/sewa-forklift-3-ton', $this->ask('folklift 3 ton')['links'][0]['url']);
 
-        $vacancy->update(['deadline' => today()->subDay()]);
-        $this->get($vacancy->url)->assertNotFound();
+        // Isi yang baru diubah di CMS langsung dipakai
+        Page::where('path', 'sejarah-pcs')->first()->update(['sections' => [['type' => 'faq', 'items' => [['q' => 'Apa warna seragam zamrud?', 'a' => '<p>Hijau zamrud.</p>']]]]]);
+        $this->assertSame('Hijau zamrud.', $this->ask('warna seragam zamrud')['text']);
+    }
+
+    public function test_asisten_memilih_forklift_dengan_beban_aman(): void
+    {
+        $this->assertSame('Sewa Forklift 5 Ton', $this->ask('muatan 4 ton pakai forklift apa')['context']);
+        $this->assertSame('Sewa Forklift 7 Ton', $this->ask('beban saya 5 ton cocoknya apa')['context']);
+        $this->assertStringContainsString('melebihi', $this->ask('beban 13 ton bisa?')['text']);
+        $this->assertStringContainsString('Minimal sewa', $this->ask('ketentuannya apa', 'Sewa Forklift 5 Ton')['text']);
+        $this->assertStringContainsString('Waluyo', $this->ask('siapa direksi PCS', 'Sewa Forklift 5 Ton')['text']);
+    }
+
+    public function test_kontak_hanya_muncul_sesuai_kebutuhan(): void
+    {
+        $this->assertSame([], $this->ask('layanan apa saja')['contacts']);
+        $this->assertSame(['Reza', 'Firman'], array_column($this->ask('bicara dengan tim PCS')['contacts'], 'name'));
+        $this->assertSame(['Halo Bengkel PCS'], array_column($this->ask('truk saya mogok')['contacts'], 'name'));
+        $this->assertSame(['Telepon kantor', 'Email'], array_column($this->ask('telepon kantor')['contacts'], 'name'));
+
+        $quote = $this->postJson('/asisten/penawaran', ['service' => 'Sewa Forklift 5 Ton', 'location' => 'Gresik', 'schedule' => '10 hari'])->assertOk()->json();
+        $this->assertStringContainsString('Lokasi: Gresik', $quote['text']);
+        $this->assertStringContainsString(rawurlencode('Lokasi: Gresik'), $quote['contacts'][0]['url']);
+        $this->postJson('/asisten/penawaran', [])->assertStatus(422);
+    }
+
+    public function test_pertanyaan_yang_belum_terjawab_dicatat_tanpa_data_pribadi(): void
+    {
+        $this->assertStringContainsString('belum punya jawaban', $this->ask('resep nasi goreng, kirim ke budi@contoh.test atau 0812-3456-7890')['text']);
+        $this->ask('resep nasi goreng, kirim ke budi@contoh.test atau 0812-3456-7890');
+        $row = AssistantQuestion::sole();
+        $this->assertSame(2, $row->hits);
+        $this->assertStringNotContainsString('budi@', $row->question);
+        $this->assertStringNotContainsString('3456', $row->question);
+        $this->postJson('/asisten', ['question' => str_repeat('a', 301)])->assertStatus(422);
     }
 
     public function test_laporan_pelanggaran_terenkripsi_dan_bisa_dilacak(): void
     {
-        Storage::fake('local');
-        $this->post('/pelaporan-pelanggaran', [
+        $this->assertSame('lapor', $this->ask('saya mau lapor korupsi')['action']['type']);
+        $code = $this->postJson('/asisten/lapor', [
             'category' => 'Kecurangan (fraud)', 'what' => 'Isi rahasia', 'who' => 'Seseorang', 'when' => 'Kemarin', 'where' => 'Gudang', 'how' => 'Kronologi',
-            'files' => [UploadedFile::fake()->create('nama-pelapor.pdf', 10, 'application/pdf')],
-        ])->assertSessionHasNoErrors()->assertSessionHas('wbs_code');
-        $code = session('wbs_code');
+        ])->assertOk()->json('code');
 
         $row = DB::table('wbs_reports')->first();
         $this->assertStringNotContainsString('Isi rahasia', $row->what);
-        $this->assertStringNotContainsString('nama-pelapor', $row->files);
         $this->assertStringNotContainsString(str_replace('-', '', $code), json_encode($row));
 
         WbsReport::first()->update(['status' => 'investigasi', 'response' => 'Sedang kami periksa']);
-        $this->post('/pelaporan-pelanggaran/lacak', ['code' => strtolower($code)])->assertSessionHas('wbs_track', fn ($t) => $t['status'] === 'Investigasi' && $t['response'] === 'Sedang kami periksa');
-        $this->post('/pelaporan-pelanggaran/lacak', ['code' => 'SALAH'])->assertSessionHas('wbs_track', false);
+        $this->postJson('/asisten/lacak', ['code' => strtolower($code)])->assertJson(['found' => true, 'status' => 'Investigasi', 'response' => 'Sedang kami periksa']);
+        $this->postJson('/asisten/lacak', ['code' => 'SALAH'])->assertJson(['found' => false]);
+        $this->postJson('/asisten/lapor', [])->assertStatus(422);
     }
 
-    public function test_formulir_dibatasi_jumlah_kirimannya(): void
+    public function test_asisten_dibatasi_jumlah_pesannya(): void
     {
-        for ($i = 0; $i < 5; $i++) {
-            $this->post('/hubungi-pcs', []);
+        for ($i = 0; $i < 40; $i++) {
+            $this->postJson('/asisten', ['question' => 'halo']);
         }
-        $this->post('/hubungi-pcs', [])->assertStatus(429);
+        $this->postJson('/asisten', ['question' => 'halo'])->assertStatus(429);
+    }
+
+    public function test_lowongan_tertutup_setelah_batas_lamaran(): void
+    {
+        $vacancy = Vacancy::create(['title' => 'Operator Forklift', 'slug' => 'operator-forklift', 'body' => '<p>SIO</p>', 'is_published' => true, 'deadline' => today()]);
+        $this->get('/karir')->assertSee('Operator Forklift');
+        $this->assertStringContainsString('Operator Forklift', $this->ask('ada lowongan?')['text']);
+
+        $vacancy->update(['deadline' => today()->subDay()]);
+        $this->get($vacancy->url)->assertNotFound();
+        $this->assertStringContainsString('belum ada lowongan', $this->ask('ada lowongan?')['text']);
     }
 
     public function test_data_terstruktur_untuk_google_valid(): void

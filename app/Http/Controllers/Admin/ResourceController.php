@@ -42,6 +42,7 @@ class ResourceController extends Controller
     public function create(string $key)
     {
         $resource = $this->resource($key);
+        abort_unless($resource->canCreate, 404);
 
         return $this->form($resource, $resource->newRecord());
     }
@@ -63,6 +64,7 @@ class ResourceController extends Controller
     public function store(Request $request, string $key)
     {
         $resource = $this->resource($key);
+        abort_unless($resource->canCreate, 404);
 
         return $this->save($request, $resource, $resource->newRecord());
     }

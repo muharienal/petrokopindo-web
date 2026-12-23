@@ -13,6 +13,13 @@ class WbsReport extends Model
 {
     public const STATUSES = ['diterima' => 'Diterima', 'ditelaah' => 'Sedang ditelaah', 'investigasi' => 'Investigasi', 'selesai' => 'Selesai', 'ditutup' => 'Ditutup'];
 
+    public const CATEGORIES = [
+        'Korupsi, kolusi, dan nepotisme (KKN)', 'Suap dan gratifikasi', 'Penyalahgunaan wewenang atau jabatan',
+        'Kecurangan (fraud)', 'Penggelapan atau penyalahgunaan aset', 'Benturan kepentingan', 'Pelanggaran peraturan perusahaan',
+        'Pelanggaran kode etik', 'Pelanggaran K3, keamanan, atau lingkungan', 'Pemalsuan dokumen atau data',
+        'Pelecehan, intimidasi, atau diskriminasi', 'Pelanggaran hukum lainnya',
+    ];
+
     protected $guarded = ['id'];
 
     protected $casts = [

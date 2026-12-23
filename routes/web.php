@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin;
-use App\Http\Controllers\FormController;
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\SiteController;
 use App\Http\Middleware\EnsureActive;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /* CMS */
@@ -64,19 +65,20 @@ Route::prefix('admin')->group(function () {
 
 /* Situs publik */
 Route::get('/', [SiteController::class, 'home'])->name('home');
-Route::get('cari', [SiteController::class, 'search'])->name('search');
-Route::get('minta-penawaran', [FormController::class, 'quote'])->name('quote');
+// Alamat lama yang dulu berisi formulir, sekarang dibuka oleh HaloPCS
+Route::get('cari', fn (Request $r) => redirect(ask_url((string) $r->query('q'))))->name('search');
+Route::get('minta-penawaran', fn (Request $r) => redirect(ask_url(trim('Minta penawaran '.$r->query('layanan')))))->name('quote');
 Route::get('unduh/{document}', [SiteController::class, 'download'])->name('download');
 Route::get('karir/{slug}', [SiteController::class, 'vacancy'])->name('vacancy');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
 Route::get('robots.txt', [SiteController::class, 'robots']);
 
-Route::middleware('throttle:forms')->group(function () {
-    Route::post('minta-penawaran', [FormController::class, 'storeQuote']);
-    Route::post('hubungi-pcs', [FormController::class, 'storeContact'])->name('contact');
-    Route::post('karir/{slug}', [FormController::class, 'apply'])->name('apply');
-    Route::post('pelaporan-pelanggaran', [FormController::class, 'storeWbs'])->name('wbs');
-    Route::post('pelaporan-pelanggaran/lacak', [FormController::class, 'trackWbs'])->name('wbs.track');
+/* HaloPCS */
+Route::prefix('asisten')->controller(AssistantController::class)->group(function () {
+    Route::post('/', 'ask')->middleware('throttle:assistant')->name('assistant');
+    Route::post('penawaran', 'quote')->middleware('throttle:assistant');
+    Route::post('lapor', 'report')->middleware('throttle:forms');
+    Route::post('lacak', 'track')->middleware('throttle:forms');
 });
 
 Route::get('{path}', [SiteController::class, 'show'])->where('path', '.*');
