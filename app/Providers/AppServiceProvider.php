@@ -33,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
             Limit::perDay(40)->by($r->ip()),
         ]);
 
-        View::composer('partials.header', fn ($view) => $view->with('menu', MenuItem::tree()));
+        View::composer('partials.header', fn ($view) => $view->with([
+            'menu' => MenuItem::tree(),
+            'menuImages' => \App\Models\Page::published()->whereIn('type', ['service', 'solution'])->whereNotNull('card_image')->get(['path', 'card_image'])->pluck('card_image', 'url'),
+        ]));
     }
 }

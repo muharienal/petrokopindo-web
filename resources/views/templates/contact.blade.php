@@ -3,8 +3,8 @@
 @section('description', (string) ($page->meta_description))
 @section('content')
 @include('partials.top', ['title' => $page->title, 'summary' => $page->summary, 'image' => $page->hero_image])
-<div class="wrap section two-col">
-  <div id="formulir">
+<div class="air"><div class="wrap section two-col">
+  <div id="formulir" class="form-card">
     <h2 style="font-size:1.7rem;margin-bottom:22px">Kirim pesan</h2>
     @if (session('sent'))<div class="ok" role="status">{{ session('sent') }}</div>@else
     @include('partials.errors')
@@ -22,7 +22,7 @@
     <div>{{ icon('mail', 26) }}<p><strong>Email</strong><a href="mailto:{{ setting('email') }}">{{ setting('email') }}</a></p></div>
     @if (setting('hours'))<div>{{ icon('clock', 26) }}<p><strong>Jam operasional</strong>@foreach (setting('hours') as $h){{ $h['day'] }}, {{ $h['time'] }}<br>@endforeach</p></div>@endif
   </div>
-</div>
-@if (setting('map_embed'))<iframe class="map" src="{{ setting('map_embed') }}" title="Peta lokasi PCS Building" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
-<div class="wrap section" style="max-width:920px">@include('partials.sections', ['sections' => $page->sections])</div>
+</div></div>
+@if (setting('map_embed'))<iframe class="map" style="margin-top:12px" src="{{ setting('map_embed') }}" title="Peta lokasi PCS Building" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
+<div class="wrap section">@include('partials.sections', ['sections' => $page->sections])</div>
 @endsection

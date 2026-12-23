@@ -3,7 +3,7 @@
 @section('description', (string) ($page->meta_description))
 @php $track = session('wbs_track'); @endphp
 @section('content')
-@include('partials.top', ['title' => $page->title, 'summary' => $page->summary, 'image' => null, 'crumbs' => [['Perusahaan', '/profil-pcs']], 'slot' => '<div class="btns"><a class="btn" href="#formulir">Buat laporan</a><a class="btn btn-line" href="#lacak">Lacak laporan</a></div>'])
+@include('partials.top', ['title' => $page->title, 'summary' => $page->summary, 'image' => $page->hero_image, 'crumbs' => [['Perusahaan', '/profil-pcs']], 'slot' => '<div class="btns"><a class="btn btn-white" href="#formulir">Buat laporan</a><a class="btn btn-glass" href="#lacak">Lacak laporan</a></div>'])
 <div class="wrap section two-col">
   <div>@include('partials.sections', ['sections' => $page->sections])</div>
   <aside class="aside">
@@ -16,7 +16,7 @@
     <div class="prose" style="font-size:1rem"><p>Bisa juga lewat email ke <a href="mailto:audit.internal.pcs@gmail.com">audit.internal.pcs@gmail.com</a>. Perlu diingat, email memperlihatkan alamat pengirim.</p></div>
   </aside>
 </div>
-<div class="mist" id="formulir"><div class="wrap section" style="max-width:920px">
+<div class="air" id="formulir"><div class="wrap section narrow"><div class="form-card">
   @if ($code = session('wbs_code'))
     <div class="ok" role="status" style="background:#fff"><h2 style="font-size:1.5rem">Laporan diterima</h2><p style="margin-top:12px">Simpan kode ini untuk melihat status laporan. Demi kerahasiaan, kode tidak bisa ditampilkan lagi atau dikirim ulang.</p><span class="code notranslate">{{ $code }}</span><button class="btn btn-line btn-sm" type="button" data-copy="{{ $code }}">{{ icon('copy', 18) }}<span>Salin kode</span></button></div>
   @else
@@ -35,5 +35,5 @@
       <div><button class="btn" type="submit">Kirim laporan</button></div>
     </form>
   @endif
-</div></div>
+</div></div></div>
 @endsection

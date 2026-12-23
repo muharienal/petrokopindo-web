@@ -20,6 +20,6 @@
     </div>
   </article>
 </div>
-@if ($related->isNotEmpty())<section class="section mist"><div class="wrap"><div class="head"><h2>Artikel terkait</h2></div><div class="posts">@foreach ($related as $post)@include('partials.post')@endforeach</div></div></section>@endif
+@if ($related->isNotEmpty())<section class="section air"><div class="wrap"><div class="head"><h2>Artikel terkait</h2></div><div class="posts">@foreach ($related as $post)@include('partials.post')@endforeach</div></div></section>@endif
 @include('partials.cta', ['cta' => null])
 @endsection

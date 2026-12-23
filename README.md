@@ -30,6 +30,7 @@ php artisan serve
 | Port 8000 terpakai | `php artisan serve --port=8001` |
 | Lupa password | `php artisan app:password admin@petrokopindo.com` |
 | Mulai dari awal | `php artisan app:setup --fresh` (menghapus semua data) |
+| Menerapkan isi dan gambar halaman terbaru setelah `git pull` | `php artisan app:sync-content` (mengganti isi halaman; akun, artikel, dan pesan tidak berubah) |
 | Unggahan besar gagal | Naikkan `upload_max_filesize` dan `post_max_size` di php.ini |
 
 ### Memakai MySQL
@@ -65,6 +66,10 @@ Administrator sengaja tidak bisa membuka laporan WBS. Isi laporan dienkripsi den
 | `referensi/` | Arsip gambar WordPress, tidak dipakai aplikasi |
 
 Menambah jenis bagian baru: tambahkan definisinya di `Sections.php`, lalu buat `resources/views/sections/<nama>.blade.php`.
+
+### Animasi
+
+Semua gerak ada di `public/assets/js/site.js` (bagian "Gerak") tanpa pustaka luar. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya melihat versi diam. Unit di pemilih forklift beranda diambil dari isian **Beban aman untuk pemilih unit** di Katalog alat berat.
 
 ## Pengujian
 

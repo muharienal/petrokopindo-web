@@ -202,4 +202,32 @@ class CmsTest extends TestCase
         $this->assertStringContainsString("'=HYPERLINK", $csv);
         $this->assertStringContainsString("'+62812", $csv);
     }
+
+    public function test_sinkronisasi_isi_tidak_menghapus_data_lain(): void
+    {
+        $user = $this->user('editor');
+        $posts = \App\Models\Post::count();
+        \App\Models\Setting::put(['phone' => '0800']);
+        $page = Page::where('path', 'profil-pcs')->first();
+        $title = $page->title;
+        $page->update(['title' => 'Lama', 'hero_image' => 'lama.webp']);
+
+        $this->artisan('app:sync-content', ['--force' => true])->assertSuccessful();
+
+        $this->assertSame($title, $page->fresh()->title);
+        $this->assertNotSame('lama.webp', $page->fresh()->hero_image);
+        $this->assertSame('0800', setting('phone'));
+        $this->assertSame($posts, \App\Models\Post::count());
+        $this->assertModelExists($user);
+        $this->assertSame(37, Page::count());
+    }
+
+    public function test_semua_gambar_halaman_tersedia(): void
+    {
+        preg_match_all('/"([\w\-.\/]+\.(?:webp|png|jpe?g))"/i', file_get_contents(database_path('seeders/data/pages.json')), $m);
+        $this->assertNotEmpty($m[1]);
+        foreach (array_unique($m[1]) as $file) {
+            $this->assertFileExists(public_path('media/'.$file));
+        }
+    }
 }

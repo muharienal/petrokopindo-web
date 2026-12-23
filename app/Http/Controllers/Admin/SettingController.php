@@ -19,6 +19,8 @@ class SettingController extends Controller
                 Field::make('text', 'tagline', 'Tagline'),
                 Field::make('image', 'logo', 'Logo (latar terang)')->required(),
                 Field::make('image', 'logo_light', 'Logo (latar gelap)')->required(),
+                Field::make('image', 'header_image', 'Foto judul bawaan')->help('Dipakai halaman yang tidak punya gambar judul sendiri, termasuk artikel.'),
+                Field::make('image', 'footer_image', 'Foto latar footer'),
                 Field::make('image', 'og_image', 'Gambar saat tautan dibagikan'),
                 Field::make('textarea', 'footer_text', 'Teks footer'),
             ],

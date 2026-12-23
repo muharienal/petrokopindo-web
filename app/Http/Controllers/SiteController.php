@@ -52,6 +52,9 @@ class SiteController extends Controller
                 'posts' => Post::published()->with('categories')->latest('published_at')->limit(3)->get(),
                 'clients' => Client::published()->get(),
                 'certificates' => Document::published()->where('category', 'Sertifikat')->get(),
+                'forklifts' => Page::published()->ofType('product')->get()
+                    ->map(fn ($p) => ['page' => $p, 'load' => (float) str_replace(',', '.', $p->data['max_load'] ?? '')])
+                    ->filter(fn ($f) => $f['load'] > 0)->sortBy('load')->values(),
             ],
             'services' => ['items' => Page::published()->ofType('service')->get()],
             'solutions' => ['items' => Page::published()->ofType('solution')->get()],

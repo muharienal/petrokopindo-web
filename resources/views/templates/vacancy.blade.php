@@ -9,7 +9,7 @@
     <div class="prose" style="margin-top:32px">{!! $vacancy->body !!}</div>
     <p class="callout" style="margin-top:36px">PCS tidak memungut biaya apa pun dalam proses rekrutmen. Waspadai pihak yang mengatasnamakan perusahaan.</p>
   </div>
-  <div id="formulir">
+  <div id="formulir" class="form-card">
     <h2 style="font-size:1.6rem;margin-bottom:22px">Kirim lamaran</h2>
     @if (session('sent'))<div class="ok" role="status">{{ session('sent') }}</div>@else
     @include('partials.errors')
