@@ -46,7 +46,7 @@ if (! function_exists('pic')) {
             $set[] = $src.' '.(@getimagesize(public_path('media/'.$path))[0] ?: 1800).'w';
         }
 
-        return new HtmlString('src="'.e($src).'" decoding="async"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
+        return new HtmlString('src="'.e($src).'"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
     }
 }
 

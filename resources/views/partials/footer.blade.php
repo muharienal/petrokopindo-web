@@ -43,7 +43,7 @@
 </footer>
 @if ($wa)
 <div class="wa">
-  <button type="button" aria-expanded="false" aria-label="Hubungi lewat WhatsApp">{{ icon('message-circle', 24) }}<span>WhatsApp</span></button>
+  <button type="button" aria-expanded="false" aria-label="Hubungi lewat WhatsApp">{{ icon('message-circle', 24) }}<span><b>WhatsApp</b></span></button>
   <div class="wa-list" hidden>
     <p>Pilih kontak PCS</p>
     @foreach ($wa as $c)<a href="{{ wa_link($c['number'], $waText) }}" target="_blank" rel="noopener">{{ $c['name'] }}<small>{{ $c['role'] ?? '' }}</small></a>@endforeach

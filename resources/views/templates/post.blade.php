@@ -10,7 +10,7 @@
 @section('content')
 @include('partials.top', ['title' => $post->title, 'summary' => null, 'image' => null, 'crumbs' => [['Berita', '/berita-petrokopindo']], 'slot' => '<div class="meta" style="margin-top:20px"><time>'.e($post->published_at?->translatedFormat('j F Y')).'</time><span>'.e($post->categories->pluck('name')->join(', ')).'</span><span>'.$post->reading_minutes.' menit baca</span></div>'])
 <div class="wrap section" style="padding-top:44px">
-  @if ($post->image)<img class="article-img" {!! pic($post->image, '(max-width:1320px) 92vw, 1320px') !!} alt="" style="margin-bottom:44px">@endif
+  @if ($post->image)<img class="article-img" {!! pic($post->image, '(max-width:1320px) 92vw, 1320px') !!} alt="" style="margin-bottom:36px;view-transition-name:utama">@endif
   <article class="article">
     <div class="prose">{!! $post->body !!}</div>
     <div class="share">

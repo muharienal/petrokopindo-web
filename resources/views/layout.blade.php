@@ -8,7 +8,7 @@
 <html lang="id" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className = matchMedia("(prefers-reduced-motion:reduce)").matches ? "js" : "js motion"</script>
+<script>document.documentElement.className = matchMedia("(prefers-reduced-motion:reduce)").matches ? "js" : "js motion";["pageswap","pagereveal"].forEach(n=>addEventListener(n,e=>{const t=e.viewTransition;t&&[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}))}))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{!! $metaTitle ? $metaTitle.' | '.e('PCS Petrokopindo') : e($siteName) !!}</title>
 <meta name="description" content="{!! $metaDesc !!}">
@@ -27,7 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/rounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
 @stack('head')
 @if (setting('ga_id') && app()->isProduction())

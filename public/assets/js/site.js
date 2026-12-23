@@ -39,6 +39,17 @@
     if (box.children.length > 3) box.firstElementChild.remove();
   })));
 
+  // Perubahan kecil di halaman dibuat mengalir. Browser lama langsung menampilkan hasilnya.
+  const flow = (fn) => {
+    if (!document.startViewTransition || !document.documentElement.classList.contains('motion')) return fn();
+    const t = document.startViewTransition(fn);
+    [t.ready, t.finished].forEach((x) => x.catch(() => {}));
+  };
+
+  // Formulir yang ditolak: langsung antar ke pesan kesalahannya
+  const fault = $('.bad');
+  if (fault) { fault.tabIndex = -1; requestAnimationFrame(() => { fault.scrollIntoView({ block: 'center', behavior: 'instant' }); fault.focus({ preventScroll: true }); }); }
+
   // Filter katalog
   const chips = $$('[data-filter]');
   const filter = (value) => {
@@ -48,15 +59,29 @@
     const count = $('#unit-count');
     if (count) count.textContent = n + ' unit';
   };
-  chips.forEach((c) => c.addEventListener('click', () => filter(c.dataset.filter)));
+  if (chips.length) $$('.units .unit').forEach((u, i) => { u.style.viewTransitionName = 'unit-' + i; });
+  chips.forEach((c) => c.addEventListener('click', () => flow(() => filter(c.dataset.filter))));
 
   // Foto produk
   $$('.thumbs button').forEach((b) => b.addEventListener('click', () => {
-    const main = $('.main-img');
-    main.src = b.dataset.src;
-    main.alt = b.dataset.alt;
-    main.classList.toggle('photo', b.dataset.photo === '1');
-    $$('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const next = new Image();
+    next.src = b.dataset.src;
+    // Tunggu foto siap dulu, supaya tidak sempat kosong
+    next.decode().catch(() => {}).then(() => flow(() => {
+      const main = $('.main-img');
+      main.src = b.dataset.src;
+      main.alt = b.dataset.alt;
+      main.classList.toggle('photo', b.dataset.photo === '1');
+      $$('.thumbs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    }));
+  }));
+
+  // Foto kartu yang diklik berubah menjadi foto utama halaman berikutnya
+  $$('.unit a[href*="/persewaan-alat-berat/"],.post a').forEach((a) => a.addEventListener('click', () => {
+    const img = $('img', a.closest('.unit,.post'));
+    if (!img) return;
+    $$('.main-img').forEach((m) => { m.style.viewTransitionName = 'none'; });
+    img.style.viewTransitionName = 'utama';
   }));
 
   // Galeri
@@ -85,10 +110,17 @@
   // Cegah kirim ganda
   $$('form[data-once]').forEach((f) => f.addEventListener('submit', () => {
     const b = $('[type=submit]', f);
+    b.dataset.text = b.textContent;
     b.disabled = true;
     b.textContent = 'Mengirim...';
   }));
-  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    // Kembali lewat tombol Back: pulihkan tombol kirim tanpa memuat ulang halaman
+    $$('form[data-once] [type=submit][data-text]').forEach((b) => { b.disabled = false; b.textContent = b.dataset.text; });
+    $$('.unit img,.post img').forEach((i) => { i.style.viewTransitionName = ''; });
+    $$('.main-img').forEach((m) => { m.style.viewTransitionName = ''; });
+  });
 
   // Bahasa Inggris lewat Google Translate. Skrip Google baru dimuat setelah diminta.
   const cookie = 'googtrans=/id/en';
@@ -159,9 +191,10 @@
   const head = $('.site-head');
   let lastY = scrollY, stuck = null, away = null;
   const header = (y) => {
-    if (stuck !== y > 40) head?.classList.toggle('stuck', stuck = y > 40);
-    if (Math.abs(y - lastY) < 6) return;
-    const hide = y > lastY && y > 500 && !nav?.classList.contains('open');
+    const on = stuck ? y > 8 : y > 28;
+    if (stuck !== on) head?.classList.toggle('stuck', stuck = on);
+    if (Math.abs(y - lastY) < 10) return;
+    const hide = y > lastY && y > 220 && !nav?.classList.contains('open') && !$('.nav li.open');
     if (away !== hide) head?.classList.toggle('away', away = hide);
     lastY = y;
   };
@@ -225,7 +258,7 @@
           stops.forEach((_, i) => light(i, tops[i] < cur * olH - 6));
         } else {
           const w = 1200 * k, px = -side - 40 + (w + 2 * side + 80) * cur, x = px / k;
-          const yy = yAt(x), dy = yAt(x + 12) - yy, off = px - (w + side);
+          const yy = yAt(x), dy = yAt(x + 12) - yy, off = Math.min(0, px - (w + side));
           clip.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
           inner.style.transform = `translate3d(${(-off).toFixed(1)}px,0,0)`;
           truck.style.transform = `translate3d(${px.toFixed(1)}px,${(yy * k).toFixed(1)}px,0) rotate(${(dy * 1.4).toFixed(1)}deg)`;
@@ -252,6 +285,32 @@
   addEventListener('scroll', tick, { passive: true });
   let wait;
   new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(measure, 120); }).observe(document.body);
+
+  // Daftar isi untuk halaman panjang, bagian yang sedang dibaca ikut disorot
+  const aside = $('.body-grid .aside'), parts = $$('.body-grid .flow>section').filter((x) => $('h2', x));
+  if (aside && parts.length > 3) {
+    const box = document.createElement('nav'), ul = document.createElement('ul'), h = document.createElement('h2');
+    box.className = 'toc';
+    box.setAttribute('aria-label', 'Isi halaman');
+    h.textContent = 'Di halaman ini';
+    const links = parts.map((x, i) => {
+      x.id ||= 'bagian-' + (i + 1);
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + x.id;
+      a.textContent = $('h2', x).textContent;
+      li.append(a);
+      ul.append(li);
+      return a;
+    });
+    box.append(h, ul);
+    aside.append(box);
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const n = parts.indexOf(e.target);
+      links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }), { rootMargin: '-20% 0px -70% 0px' });
+    parts.forEach((x) => seen.observe(x));
+  }
 
   // Animasi latar dan logo hanya berjalan saat bagiannya terlihat
   const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));

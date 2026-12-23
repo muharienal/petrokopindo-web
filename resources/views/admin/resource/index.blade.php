@@ -6,7 +6,7 @@
 <div class="tablewrap">
 @if ($records->isEmpty())<div class="empty">{{ $q !== '' ? 'Tidak ada yang cocok dengan “'.$q.'”.' : 'Belum ada '.$resource->singular.'.' }}</div>
 @else
-<table><thead><tr>@foreach (array_keys($resource->columns()) as $c)<th scope="col">{{ $c }}</th>@endforeach<th></th></tr></thead><tbody>
+<table><thead><tr>@foreach (array_keys($resource->columns()) as $c)<th scope="col">{{ $c }}</th>@endforeach<th scope="col" aria-label="Tindakan"></th></tr></thead><tbody>
 @foreach ($records as $r)<tr>
   @foreach ($resource->columns() as $name => $col)
     @php $v = is_callable($col) && !is_string($col) ? $col($r) : $r->{$col}; @endphp

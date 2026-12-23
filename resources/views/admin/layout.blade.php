@@ -42,11 +42,11 @@
     @endcan
   </nav>
   <div>
-    <div class="topbar">
+    <header class="topbar">
       <button class="btn alt sm menu-btn" type="button">{{ icon('menu', 18) }}Menu</button>
       <a href="/" target="_blank">Lihat situs</a><a href="{{ route('admin.profile') }}">{{ $user->name }}</a>
       <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="link">Keluar</button></form>
-    </div>
+    </header>
     <main class="main">
       @if (session('ok'))<div class="flash" role="status">{{ session('ok') }}</div>@endif
       @if ($errors->any())<div class="flash bad" role="alert"><strong>Belum tersimpan.</strong><ul>@foreach ($errors->all() as $m)<li>{{ $m }}</li>@endforeach</ul></div>@endif
