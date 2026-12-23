@@ -189,6 +189,7 @@
 
   // Header mengecil, lalu menyingkir saat menggulir ke bawah. Kelas hanya diubah saat keadaannya berganti.
   const head = $('.site-head');
+  if ($('.hero')) head?.classList.add('on-photo');
   let lastY = scrollY, stuck = null, away = null;
   const header = (y) => {
     const on = stuck ? y > 8 : y > 28;
@@ -201,11 +202,9 @@
 
   // Ukuran dibaca sekali saat tata letak berubah. Saat menggulir, tidak ada yang diukur, hanya transform yang ditulis.
   const layouts = [], scrubs = [];
-  const hero = $('.hero-photo');
   layouts.push(() => {
     const vw = root.clientWidth;
     root.style.setProperty('--vw', vw + 'px');
-    if (hero) hero.style.setProperty('--grow', ((vw - 24) / hero.offsetWidth).toFixed(4));
   });
 
   if (motion) {
@@ -218,7 +217,6 @@
         return [o, ' '];
       }));
     };
-    $$('[data-lines]').forEach((el) => split(el, true));
     $$('[data-fill]').forEach((el) => split(el, false));
 
     $$('[data-route]').forEach((box) => {
@@ -232,7 +230,7 @@
         table.push(pt.y);
       }
       const yAt = (x) => { const f = clamp((x - X0) / STEP, 0, table.length - 1.001), i = Math.floor(f); return table[i] + (table[i + 1] - table[i]) * (f - i); };
-      let top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
+      let cur = null, drawn = false, top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
       layouts.push(() => {
         narrow = innerWidth <= 860;
         const y = scrollY;
@@ -244,14 +242,15 @@
           top = r.top + y; span = r.height - innerHeight; k = map.clientWidth / 1200;
           side = Math.ceil((root.clientWidth - map.clientWidth) / 2);
           map.style.setProperty('--side', side + 'px');
+          drawn = false;
         }
       });
       const light = (i, on) => { if (lit[i] !== on) stops[i].classList.toggle('on', lit[i] = on); };
-      let cur = null;
       scrubs.push((y) => {
         const goal = narrow ? clamp((y + innerHeight * .62 - olTop) / olH) : clamp((y - top + innerHeight * .25) / (span + innerHeight * .2));
         if (cur === null) cur = goal;
-        if (Math.abs(goal - cur) < .0004) { if (cur === goal) return false; cur = goal; } else cur += (goal - cur) * .16;
+        if (Math.abs(goal - cur) < .0004) { if (cur === goal && drawn) return false; cur = goal; } else cur += (goal - cur) * .16;
+        drawn = true;
         if (narrow) {
           map.style.setProperty('--p', cur.toFixed(4));
           truck.style.transform = `translate3d(0,${(cur * (olH - 80)).toFixed(1)}px,0)`;

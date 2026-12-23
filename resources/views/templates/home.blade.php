@@ -7,18 +7,15 @@
 @endpush
 @section('content')
 <section class="hero">
-  <div class="mesh light" aria-hidden="true"><i></i><i></i></div>
-  <div class="wrap hero-text">
-    <h1 data-lines>{{ $d['hero_title'] ?? $page->title }}</h1>
-    <div class="hero-row">
-      <p>{{ $d['hero_text'] ?? '' }}</p>
-      <div class="btns">
-        @if (!empty($d['cta1_label']))<a class="btn" href="{{ $d['cta1_url'] ?: '/layanan-pcs' }}">{{ $d['cta1_label'] }}</a>@endif
-        @if (!empty($d['cta2_label']))<a class="btn btn-line" href="{{ $d['cta2_url'] ?: '/hubungi-pcs' }}">{{ $d['cta2_label'] }}</a>@endif
-      </div>
+  @if (!empty($d['hero_image']))<img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high">@endif
+  <div class="hero-card">
+    <h1>{{ $d['hero_title'] ?? $page->title }}</h1>
+    <p>{{ $d['hero_text'] ?? '' }}</p>
+    <div class="btns">
+      @if (!empty($d['cta1_label']))<a class="btn" href="{{ $d['cta1_url'] ?: '/layanan-pcs' }}">{{ $d['cta1_label'] }}</a>@endif
+      @if (!empty($d['cta2_label']))<a class="btn btn-line" href="{{ $d['cta2_url'] ?: '/hubungi-pcs' }}">{{ $d['cta2_label'] }}</a>@endif
     </div>
   </div>
-  @if (!empty($d['hero_image']))<div class="hero-photo" data-expand><img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high"></div>@endif
 </section>
 
 <section class="section">

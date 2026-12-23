@@ -76,6 +76,10 @@ class Sections
                 $items([Field::make('text', 'name', 'Nama'), Field::make('text', 'role', 'Jabatan'), Field::make('image', 'image', 'Foto')], 'Orang'),
             ]],
             'quote' => ['label' => 'Pernyataan', 'fields' => [$heading(), Field::make('richtext', 'body', 'Isi'), $image()]],
+            'links' => ['label' => 'Kartu tautan', 'fields' => [
+                $heading(), $intro(),
+                $items([Field::make('text', 'title', 'Judul'), Field::make('text', 'text', 'Keterangan'), Field::make('url', 'url', 'Tujuan'), Field::make('icon', 'icon', 'Ikon')], 'Kartu'),
+            ]],
             'callout' => ['label' => 'Sorotan dengan tombol', 'fields' => [
                 $heading(), Field::make('image', 'image', 'Logo'),
                 Field::make('richtext', 'body', 'Isi'),
