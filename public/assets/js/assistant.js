@@ -217,6 +217,8 @@
   const phone = matchMedia('(max-width:600px)');
   const greet = () => { if (!log.children.length) say(T('Halo. Saya HaloPCS. Apa yang ingin Anda ketahui?'), { suggestions: starters }); };
   const open = (focus = true) => {
+    // Animasi buka hanya saat tombolnya ditekan, tidak diulang di setiap halaman
+    if (chat.hidden && focus) chat.classList.add('opening');
     chat.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
     if (!home) { state.open = true; save(); if (phone.matches) document.body.style.overflow = 'hidden'; }
@@ -227,6 +229,7 @@
   const close = () => {
     if (home) return;
     chat.hidden = true;
+    chat.classList.remove('opening');
     launcher.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     state.open = false;
@@ -269,6 +272,7 @@
   if (home) {
     home.append(chat);
     chat.classList.add('inline');
+    document.body.classList.add('chat-page');
     open(false);
   } else if (state.open && !phone.matches) open(false);
   const q = new URLSearchParams(location.search).get('tanya');

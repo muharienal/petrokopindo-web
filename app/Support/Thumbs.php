@@ -2,10 +2,48 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Facades\Cache;
+
 /** Versi kecil dari gambar, supaya kartu dan layar HP tidak memuat foto ukuran penuh. */
 class Thumbs
 {
     public const WIDTHS = [480, 960];
+
+    private static ?array $known = null;
+
+    private static bool $changed = false;
+
+    /** Ukuran yang tersedia: [[lebar kecil, ...], lebar asli]. Diingat supaya berkas tidak diperiksa di setiap halaman. */
+    public static function sizes(string $file): array
+    {
+        self::$known ??= Cache::get('media.sizes', []);
+        if (! isset(self::$known[$file])) {
+            $info = @getimagesize(public_path('media/'.$file));
+            $found = [array_values(array_filter(self::WIDTHS, fn ($w) => is_file(public_path('media/'.self::path($file, $w))))), $info[0] ?? 1800];
+            if (! $info) {
+                return $found;
+            }
+            self::$known[$file] = $found;
+            if (! self::$changed) {
+                self::$changed = true;
+                app()->terminating(function () {
+                    if (self::$changed) {
+                        Cache::forever('media.sizes', self::$known);
+                    }
+                    self::$changed = false;
+                });
+            }
+        }
+
+        return self::$known[$file];
+    }
+
+    public static function forget(): void
+    {
+        self::$known = null;
+        self::$changed = false;
+        Cache::forget('media.sizes');
+    }
 
     public static function path(string $file, int $width): string
     {
@@ -15,6 +53,7 @@ class Thumbs
     /** Membuat versi yang belum ada atau lebih tua dari aslinya. Mengembalikan jumlah file baru. */
     public static function make(string $file): int
     {
+        self::forget();
         $source = public_path('media/'.$file);
         $info = @getimagesize($source);
         if (! $info || ! function_exists('imagewebp') || $info[0] * $info[1] > 40_000_000) {
@@ -47,6 +86,7 @@ class Thumbs
 
     public static function delete(string $file): void
     {
+        self::forget();
         foreach (self::WIDTHS as $width) {
             @unlink(public_path('media/'.self::path($file, $width)));
         }

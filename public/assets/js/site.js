@@ -35,18 +35,19 @@
     if (!box || last.getAttribute('src') === a.dataset.preview) return;
     const img = new Image();
     img.alt = '';
+    img.decoding = 'async';
     img.src = a.dataset.preview;
     box.append(img);
     if (box.children.length > 3) box.firstElementChild.remove();
   })));
 
   // Perubahan kecil di halaman dibuat mengalir. Browser lama langsung menampilkan hasilnya.
-  const flow = (fn) => {
-    if (!document.startViewTransition || !document.documentElement.classList.contains('motion')) return fn();
+  const flow = (fn, done) => {
+    if (!document.startViewTransition || !document.documentElement.classList.contains('motion')) { fn(); return done?.(); }
     const mark = document.documentElement.classList;
     mark.add('flowing');
     const t = document.startViewTransition(fn);
-    t.finished.catch(() => {}).then(() => mark.remove('flowing'));
+    t.finished.catch(() => {}).then(() => { mark.remove('flowing'); done?.(); });
     [t.ready, t.finished].forEach((x) => x.catch(() => {}));
   };
 
@@ -59,8 +60,13 @@
     const count = $('#unit-count');
     if (count) count.textContent = T('{1} unit').replace('{1}', n);
   };
-  if (chips.length) $$('.units .unit').forEach((u, i) => { u.style.viewTransitionName = 'unit-' + i; });
-  chips.forEach((c) => c.addEventListener('click', () => flow(() => filter(c.dataset.filter))));
+  // Hanya kartu yang tampak di layar yang ikut bergerak, dan hanya selama pergantian
+  const units = chips.length ? $$('.units .unit') : [];
+  const name = (on) => {
+    const seen = units.map((u) => { const r = u.getBoundingClientRect(); return on && r.height > 0 && r.bottom > 0 && r.top < innerHeight; });
+    units.forEach((u, i) => { u.style.viewTransitionName = seen[i] ? 'unit-' + i : ''; });
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { name(true); flow(() => { filter(c.dataset.filter); name(true); }, () => name(false)); }));
 
   // Foto produk
   $$('.thumbs button').forEach((b) => b.addEventListener('click', () => {
@@ -385,10 +391,10 @@
     const show = new IntersectionObserver((list) => {
       let i = 0;
       list.filter((e) => e.isIntersecting).forEach((e) => {
-        e.target.style.setProperty('--d', Math.min(i++, 5) * 80 + 'ms');
+        e.target.style.setProperty('--d', Math.min(i++, 5) * 45 + 'ms');
         e.target.classList.add('in');
         show.unobserve(e.target);
-        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'curtain', 'in'), 2000);
+        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'curtain', 'in'), 1300);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     const later = (sel, cls) => $$(sel).forEach((el) => {

@@ -12,7 +12,7 @@
   <div>
     <nav class="crumbs dark" aria-label="Jejak halaman"><ol><li><a href="/">Beranda</a></li><li><a href="/layanan-pcs/persewaan-alat-berat">Persewaan alat berat</a></li><li><a href="/katalog-sewa-alat-berat">Katalog</a></li></ol></nav>
     <img class="main-img {{ $isCut($photos[0]['image'] ?? '') ? '' : 'photo' }}" src="{{ media($photos[0]['image'] ?? '') }}" alt="{{ $page->title }}">
-    @if ($photos->count() > 1)<div class="thumbs">@foreach ($photos as $p)<button type="button" data-src="{{ media($p['image']) }}" data-alt="{{ $p['alt'] ?? '' }}" data-photo="{{ $isCut($p['image']) ? 0 : 1 }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-label="Foto {{ $loop->iteration }}"><img src="{{ media($p['image']) }}" alt="" loading="lazy"></button>@endforeach</div>@endif
+    @if ($photos->count() > 1)<div class="thumbs">@foreach ($photos as $p)<button type="button" data-src="{{ media($p['image']) }}" data-alt="{{ $p['alt'] ?? '' }}" data-photo="{{ $isCut($p['image']) ? 0 : 1 }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-label="Foto {{ $loop->iteration }}"><img src="{{ thumb($p['image']) }}" alt="" loading="lazy" decoding="async"></button>@endforeach</div>@endif
   </div>
   <div style="padding-top:8px">
     <h1>{{ $page->title }}</h1>

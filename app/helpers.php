@@ -25,6 +25,14 @@ if (! function_exists('media')) {
     }
 }
 
+if (! function_exists('thumb')) {
+    /** Alamat versi kecil sebuah gambar, atau aslinya kalau versi itu tidak ada. */
+    function thumb(?string $path, int $width = 480): ?string
+    {
+        return $path && ! preg_match('~^(https?:)?/~', $path) && in_array($width, Thumbs::sizes($path)[0], true) ? '/media/'.Thumbs::path($path, $width) : media($path);
+    }
+}
+
 if (! function_exists('pic')) {
     /** Atribut src, srcset, dan sizes untuk <img>, memakai versi kecil kalau sudah dibuat. */
     function pic(?string $path, string $sizes = '100vw'): HtmlString
@@ -34,19 +42,13 @@ if (! function_exists('pic')) {
             return new HtmlString('src="data:,"');
         }
 
-        $set = [];
-        if (! preg_match('~^(https?:)?/~', $path)) {
-            foreach (Thumbs::WIDTHS as $width) {
-                if (is_file(public_path('media/'.$small = Thumbs::path($path, $width)))) {
-                    $set[] = '/media/'.$small." {$width}w";
-                }
-            }
-        }
+        [$widths, $full] = preg_match('~^(https?:)?/~', $path) ? [[], 0] : Thumbs::sizes($path);
+        $set = array_map(fn ($w) => '/media/'.Thumbs::path($path, $w)." {$w}w", $widths);
         if ($set) {
-            $set[] = $src.' '.(@getimagesize(public_path('media/'.$path))[0] ?: 1800).'w';
+            $set[] = $src.' '.$full.'w';
         }
 
-        return new HtmlString('src="'.e($src).'"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
+        return new HtmlString('src="'.e($src).'" decoding="async"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
     }
 }
 

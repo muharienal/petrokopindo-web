@@ -18,9 +18,9 @@
             @if ($item->children->isNotEmpty())
               @php $preview = $item->children->map(fn ($c) => $menuImages[$c->url] ?? null)->filter()->first(); @endphp
               <ul class="sub {{ $preview ? 'has-preview' : '' }}">
-                @if ($preview)<li class="preview" aria-hidden="true"><img src="{{ media($preview) }}" alt="" loading="lazy"></li>@endif
+                @if ($preview)<li class="preview" aria-hidden="true"><img src="{{ thumb($preview, 960) }}" alt="" loading="lazy" decoding="async"></li>@endif
                 @foreach ($item->children as $child)
-                  <li><a href="{{ $child->url }}" @if ($img = $menuImages[$child->url] ?? null) data-preview="{{ media($img) }}" @endif>{{ $child->label }}@if ($child->description)<small>{{ $child->description }}</small>@endif</a></li>
+                  <li><a href="{{ $child->url }}" @if ($img = $menuImages[$child->url] ?? null) data-preview="{{ thumb($img, 960) }}" @endif>{{ $child->label }}@if ($child->description)<small>{{ $child->description }}</small>@endif</a></li>
                 @endforeach
               </ul>
             @endif

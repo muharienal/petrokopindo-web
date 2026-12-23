@@ -104,7 +104,8 @@ class SiteController extends Controller
 
     private function post(Post $post)
     {
-        if ($post->isLive() && ! auth()->check()) {
+        // Halaman yang baru disiapkan browser belum dihitung sebagai kunjungan
+        if ($post->isLive() && ! auth()->check() && ! str_contains((string) request()->header('Sec-Purpose'), 'prefetch')) {
             Post::withoutTimestamps(fn () => $post->increment('views'));
         }
 

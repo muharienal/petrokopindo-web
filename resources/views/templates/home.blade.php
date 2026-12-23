@@ -88,7 +88,7 @@
       <ol>
         @foreach ($stages as $st)
           <li style="--x:{{ round($px($loop->index) / 12, 3) }}%;--y:{{ round($py($loop->index) / 3.4, 3) }}%" data-x="{{ round($px($loop->index), 1) }}">
-            <span class="stop">@if (!empty($st['image']))<img src="{{ media($st['image']) }}" alt="" loading="lazy">@else{{ icon($st['icon'] ?? null, 60) }}@endif</span>
+            <span class="stop">@if (!empty($st['image']))<img src="{{ thumb($st['image']) }}" alt="" loading="lazy" decoding="async">@else{{ icon($st['icon'] ?? null, 60) }}@endif</span>
             <h3>{{ $st['title'] }}</h3>
           </li>
         @endforeach
@@ -114,14 +114,14 @@
   @foreach ($clients->split(2) as $row)
     <div class="belt {{ $loop->even ? 'back' : '' }}" style="--n:{{ $row->count() }}">
       @foreach ([false, true] as $copy)
-        <ul @if ($copy) aria-hidden="true" @endif>@foreach ($row as $c)<li><img src="{{ media($c->logo) }}" alt="{{ $copy ? '' : $c->name }}" loading="lazy"></li>@endforeach</ul>
+        <ul @if ($copy) aria-hidden="true" @endif>@foreach ($row as $c)<li><img src="{{ thumb($c->logo) }}" decoding="async" alt="{{ $copy ? '' : $c->name }}" loading="lazy"></li>@endforeach</ul>
       @endforeach
     </div>
   @endforeach
   @if (!empty($d['group']))
     <div class="wrap">
       <h3 class="group-title">{{ $d['group_title'] ?? '' }}</h3>
-      <div class="group">@foreach ($d['group'] as $g)<div>@if (!empty($g['image']))<img src="{{ media($g['image']) }}" alt="" loading="lazy">@endif<p><strong>{{ $g['name'] }}</strong><span>{{ $g['role'] }}</span></p></div>@endforeach</div>
+      <div class="group">@foreach ($d['group'] as $g)<div>@if (!empty($g['image']))<img src="{{ thumb($g['image']) }}" alt="" loading="lazy" decoding="async">@endif<p><strong>{{ $g['name'] }}</strong><span>{{ $g['role'] }}</span></p></div>@endforeach</div>
     </div>
   @endif
 </section>

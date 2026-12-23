@@ -177,6 +177,22 @@ class PublicSiteTest extends TestCase
         $this->assertSame('Kecurangan (fraud)', WbsReport::sole()->category);
     }
 
+    public function test_prapemuatan_tidak_dihitung_dan_ukuran_gambar_diingat(): void
+    {
+        $post = \App\Models\Post::published()->firstOrFail();
+        $views = $post->views;
+        $this->get($post->url, ['Sec-Purpose' => 'prefetch'])->assertOk()->assertSee('speculationrules', false);
+        $this->assertSame($views, $post->fresh()->views);
+        $this->get($post->url)->assertOk();
+        $this->assertSame($views + 1, $post->fresh()->views);
+
+        $first = (string) pic('pcs-building-solusi-sarana-logistik-petrokopindo.webp');
+        $this->assertStringContainsString('/_w/480/', $first);
+        \App\Support\Thumbs::forget();
+        $this->assertSame($first, (string) pic('pcs-building-solusi-sarana-logistik-petrokopindo.webp'));
+        $this->assertSame('src="/media/tidak-ada.webp" decoding="async"', (string) pic('tidak-ada.webp'));
+    }
+
     public function test_lowongan_tertutup_setelah_batas_lamaran(): void
     {
         $vacancy = Vacancy::create(['title' => 'Operator Forklift', 'slug' => 'operator-forklift', 'body' => '<p>SIO</p>', 'is_published' => true, 'deadline' => today()]);

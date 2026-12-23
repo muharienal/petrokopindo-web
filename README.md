@@ -27,6 +27,7 @@ php artisan serve
 | `php: command not found` | Tambahkan PHP ke PATH. Laragon: buka lewat tombol Terminal. XAMPP: `export PATH="/c/xampp/php:$PATH"` |
 | `ext-gd * is missing` atau `could not find driver` | Jalankan `php --ini`, buka php.ini itu, hapus `;` di depan `extension=gd`, `extension=fileinfo`, `extension=pdo_sqlite`, simpan, ulangi |
 | `requires php ^8.2` | Versi PHP terlalu lama, cek dengan `php -v` |
+| Halaman terasa lambat di laptop | Selalu jalankan lewat `php artisan serve`. Perintah ini menyalakan OPcache dan cache berkas sendiri. Kalau muncul peringatan OPcache tidak ditemukan, pasang ulang PHP dengan `php_opcache.dll` di folder `ext` |
 | Port 8000 terpakai | `php artisan serve --port=8001` |
 | Lupa password | `php artisan app:password admin@petrokopindo.com` |
 | Mulai dari awal | `php artisan app:setup --fresh` (menghapus semua data) |
@@ -95,12 +96,14 @@ php artisan test
 3. Di `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://petrokopindo.com`, `SESSION_SECURE_COOKIE=true`, data MySQL, dan SMTP.
 4. `php artisan key:generate && php artisan app:setup`
 5. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+   Aktifkan juga OPcache di php.ini server (`opcache.enable=1`). Tanpa itu halaman bisa beberapa kali lebih lambat. Di Apache, nyalakan `mod_headers` dan `mod_deflate` supaya aturan cache di `public/.htaccess` berlaku.
 6. Pastikan `storage`, `bootstrap/cache`, `public/media`, dan `public/documents` bisa ditulis.
 7. Cadangkan rutin: database, `.env`, `storage/app/private`, `public/media`, `public/documents`.
 
-Untuk Nginx, tolak eksekusi PHP di folder unggahan:
+Untuk Nginx, tolak eksekusi PHP di folder unggahan dan simpan berkas di browser:
 
 ```nginx
+location /assets/ { add_header Cache-Control "public, max-age=604800"; }
 location ~ ^/(media|documents)/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
 ```
 

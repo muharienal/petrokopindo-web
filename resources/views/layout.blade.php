@@ -37,13 +37,14 @@
 <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin*","/unduh/*","/en/unduh/*","/zh/unduh/*","/documents/*","/media/*"]}},{"not":{"selector_matches":"[target=_blank],[data-ask],[href*='tanya=']"}}]},"eagerness":"moderate"}]}</script>
 @stack('head')
 @if (setting('ga_id') && app()->isProduction())
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('ga_id') }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',@json(setting('ga_id')));</script>
 @endif
 </head>
-<body>
+<body @if (($page->template ?? null) === 'home')class="home"@endif>
 <a class="skip" href="#isi">Langsung ke isi</a>
 @if (setting('announcement_on') && setting('announcement_text'))
 <div class="notice">@if (setting('announcement_url'))<a href="{{ setting('announcement_url') }}">{{ setting('announcement_text') }}</a>@else{{ setting('announcement_text') }}@endif</div>
