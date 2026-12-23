@@ -75,6 +75,21 @@ if (! function_exists('icon')) {
     }
 }
 
+if (! function_exists('page_path')) {
+    /** Alamat halaman tanpa awalan bahasa. */
+    function page_path(): string
+    {
+        return '/'.trim(preg_replace('~^(en|zh)(/|$)~', '', request()->path()), '/');
+    }
+}
+
+if (! function_exists('tanggal')) {
+    function tanggal(?\DateTimeInterface $date): string
+    {
+        return $date ? \Illuminate\Support\Carbon::instance($date)->locale(app()->getLocale())->isoFormat(\App\Support\Tr::lang() === 'zh' ? 'YYYY年M月D日' : 'D MMMM YYYY') : '';
+    }
+}
+
 if (! function_exists('ask_url')) {
     /** Tautan yang membuka HaloPCS dengan pertanyaan yang sudah terisi. */
     function ask_url(?string $question = null): string

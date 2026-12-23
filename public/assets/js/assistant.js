@@ -4,7 +4,7 @@
   const $ = (s) => chat.querySelector(s);
   const log = $('.chat-log'), input = $('textarea'), send = $('[data-send]'), launcher = document.querySelector('.ask');
   const home = document.querySelector('[data-chat-home]');
-  const KEY = 'halopcs', LIMIT = 40;
+  const API = chat.dataset.api, KEY = 'halopcs' + API.replace(/\W|asisten/g, '-'), LIMIT = 40;
   let state = { log: [], context: null, open: false }, flow = null, busy = false, last = null;
 
   // Penyimpanan bisa ditolak browser. Percakapan tetap jalan, hanya tidak berlanjut di halaman berikutnya.
@@ -73,7 +73,7 @@
           if (c.type === 'wa') { a.target = '_blank'; a.rel = 'noopener'; }
           icon.append(svg(ICON[c.type] || ICON.tel));
           text.append(el('b', '', c.name), el('small', '', [c.role, c.label].filter(Boolean).join(', ')));
-          a.append(icon, text, el('i', '', { wa: 'Chat', tel: 'Telepon', mail: 'Tulis' }[c.type] || 'Buka'));
+          a.append(icon, text, el('i', '', { wa: T('Chat'), tel: T('Telepon'), mail: T('Tulis') }[c.type] || T('Buka')));
           wrap.append(a);
         });
         box.append(wrap);
@@ -122,30 +122,30 @@
       return out;
     } catch (e) {
       wait.remove();
-      say(e.status === 429 ? 'Pesannya terlalu cepat. Tunggu sebentar, lalu coba lagi.' : 'Jawaban belum bisa dimuat. Periksa koneksi internet Anda, lalu coba lagi.', { suggestions: last ? ['Coba lagi'] : [] });
+      say(e.status === 429 ? T('Pesannya terlalu cepat. Tunggu sebentar, lalu coba lagi.') : T('Jawaban belum bisa dimuat. Periksa koneksi internet Anda, lalu coba lagi.'), { suggestions: last ? [T('Coba lagi')] : [] });
       return null;
     } finally { busy = false; send.disabled = false; }
   };
 
   // ------------------------------------------------------------ Percakapan bertahap
-  const SKIP = 'Lewati';
+  const SKIP = T('Lewati');
   const steps = {
     penawaran: (a) => [
-      { key: 'service', ask: 'Layanan atau unit apa yang Anda butuhkan?', options: a.options, value: a.service },
-      { key: 'location', ask: 'Di mana lokasi pekerjaannya? Untuk angkutan, tulis titik muat dan tujuannya.' },
-      { key: 'schedule', ask: 'Kapan dan berapa lama? Contoh: 10 hari mulai 5 Januari.', options: ['Belum pasti'] },
-      { key: 'detail', ask: 'Ceritakan singkat pekerjaannya, misalnya jenis dan berat muatan.', optional: true },
+      { key: 'service', ask: T('Layanan atau unit apa yang Anda butuhkan?'), options: a.options, value: a.service },
+      { key: 'location', ask: T('Di mana lokasi pekerjaannya? Untuk angkutan, tulis titik muat dan tujuannya.') },
+      { key: 'schedule', ask: T('Kapan dan berapa lama? Contoh: 10 hari mulai 5 Januari.'), options: [T('Belum pasti')] },
+      { key: 'detail', ask: T('Ceritakan singkat pekerjaannya, misalnya jenis dan berat muatan.'), optional: true },
     ],
     lapor: (a) => [
-      { key: 'category', ask: 'Apa jenis pelanggarannya?', options: a.options, strict: true },
-      { key: 'what', ask: 'Apa yang terjadi?' },
-      { key: 'who', ask: 'Siapa yang diduga terlibat?' },
-      { key: 'when', ask: 'Kapan kejadiannya?' },
-      { key: 'where', ask: 'Di mana kejadiannya?' },
-      { key: 'how', ask: 'Bagaimana urutan kejadiannya? Tulis selengkap mungkin.' },
-      { key: 'reporter', ask: 'Nama Anda, jika bersedia disebutkan.', optional: true },
-      { key: 'contact', ask: 'Kontak yang bisa dihubungi auditor, jika bersedia.', optional: true },
-      { key: 'sure', ask: 'Laporan siap dikirim ke auditor internal. Kirim sekarang?', options: ['Kirim laporan'], strict: true },
+      { key: 'category', ask: T('Apa jenis pelanggarannya?'), options: a.options, strict: true },
+      { key: 'what', ask: T('Apa yang terjadi?') },
+      { key: 'who', ask: T('Siapa yang diduga terlibat?') },
+      { key: 'when', ask: T('Kapan kejadiannya?') },
+      { key: 'where', ask: T('Di mana kejadiannya?') },
+      { key: 'how', ask: T('Bagaimana urutan kejadiannya? Tulis selengkap mungkin.') },
+      { key: 'reporter', ask: T('Nama Anda, jika bersedia disebutkan.'), optional: true },
+      { key: 'contact', ask: T('Kontak yang bisa dihubungi auditor, jika bersedia.'), optional: true },
+      { key: 'sure', ask: T('Laporan siap dikirim ke auditor internal. Kirim sekarang?'), options: [T('Kirim laporan')], strict: true },
     ],
     lacak: () => [{ key: 'code', silent: true }],
   };
@@ -154,7 +154,7 @@
     const step = flow.list[flow.at];
     if (!step) return finish();
     input.maxLength = flow.secret ? 5000 : 300;
-    if (!step.silent) say(step.ask, { suggestions: [...(step.options || []), ...(step.optional ? [SKIP] : []), 'Batal'] });
+    if (!step.silent) say(step.ask, { suggestions: [...(step.options || []), ...(step.optional ? [SKIP] : []), T('Batal')] });
   };
   const start = (a) => {
     if (!steps[a.type]) return;
@@ -165,30 +165,30 @@
   const finish = async () => {
     const { type, data } = flow;
     if (type === 'penawaran') {
-      const r = await work(() => post('/asisten/penawaran', data));
+      const r = await work(() => post(API + '/penawaran', data));
       stop();
       if (r) { state.context = r.context; add({ who: 'bot', ...r }); }
       return;
     }
     if (type === 'lapor') {
       delete data.sure;
-      const r = await work(() => post('/asisten/lapor', data));
-      if (!r) { flow.at--; return say('Laporan belum terkirim. Isinya masih ada di sini, coba kirim lagi.', { suggestions: ['Kirim laporan', 'Batal'] }); }
-      say('Laporan diterima.\nSimpan kode ini untuk melihat statusnya: ' + r.code + '\nDemi kerahasiaan, kode tidak bisa ditampilkan lagi.\nBukti berupa berkas bisa dikirim ke audit.internal.pcs@gmail.com. Sertakan kode laporan, dan ingat bahwa email memperlihatkan alamat pengirim.', { title: 'Terima kasih' });
+      const r = await work(() => post(API + '/lapor', data));
+      if (!r) { flow.at--; return say(T('Laporan belum terkirim. Isinya masih ada di sini, coba kirim lagi.'), { suggestions: [T('Kirim laporan'), T('Batal')] }); }
+      say([T('Laporan diterima.'), T('Simpan kode ini untuk melihat statusnya:') + ' ' + r.code, T('Demi kerahasiaan, kode tidak bisa ditampilkan lagi.'), T('Bukti berupa berkas bisa dikirim ke audit.internal.pcs@gmail.com. Sertakan kode laporan, dan ingat bahwa email memperlihatkan alamat pengirim.')].join('\n'), { title: T('Terima kasih') });
       return stop();
     }
-    const r = await work(() => post('/asisten/lacak', data));
-    if (r) say(r.found ? `Status: ${r.status}\nDiterima ${r.date}, diperbarui ${r.updated}.` + (r.response ? '\n' + r.response : '') : 'Kode tidak ditemukan. Periksa lagi 16 karakter kode Anda.', { title: r.found ? 'Laporan Anda' : undefined, suggestions: r.found ? [] : ['Lacak laporan'] });
+    const r = await work(() => post(API + '/lacak', data));
+    if (r) say(r.found ? `${T('Status')}: ${r.status}\n${T('Diterima')} ${r.date}, ${T('diperbarui')} ${r.updated}.` + (r.response ? '\n' + r.response : '') : T('Kode tidak ditemukan. Periksa lagi 16 karakter kode Anda.'), { title: r.found ? T('Laporan Anda') : undefined, suggestions: r.found ? [] : [T('Lacak laporan')] });
     stop();
   };
   const answer = (text) => {
     const step = flow.list[flow.at];
-    if (/^(batal|berhenti|stop|cancel)$/i.test(text)) {
+    if (/^(batal|berhenti|stop|cancel|取消)$/i.test(text) || text === T('Batal')) {
       const secret = flow.secret;
       stop();
-      return say('Baik, saya batalkan. Ada lagi yang bisa saya bantu?', { secret, suggestions: starters.slice(0, 3) });
+      return say(T('Baik, saya batalkan. Ada lagi yang bisa saya bantu?'), { secret, suggestions: starters.slice(0, 3) });
     }
-    if (step.strict && !step.options.includes(text)) return say('Pilih salah satu jawaban di bawah ini.', { suggestions: [...step.options, 'Batal'] });
+    if (step.strict && !step.options.includes(text)) return say(T('Pilih salah satu jawaban di bawah ini.'), { suggestions: [...step.options, T('Batal')] });
     if (!(step.optional && text === SKIP)) flow.data[step.key] = text;
     flow.at++;
     next();
@@ -198,12 +198,12 @@
   const submit = async (text) => {
     text = String(text).trim();
     if (!text || busy) return;
-    if (text === 'Coba lagi' && last) text = last; else add({ who: 'me', text });
+    if (text === T('Coba lagi') && last) text = last; else add({ who: 'me', text });
     input.value = '';
     grow();
     if (flow) return answer(text);
     last = text;
-    const r = await work(() => post('/asisten', { question: text.slice(0, 300), context: state.context }));
+    const r = await work(() => post(API, { question: text.slice(0, 300), context: state.context }));
     if (!r) return;
     last = null;
     state.context = r.context || state.context;
@@ -215,7 +215,7 @@
 
   // ------------------------------------------------------------ Buka, tutup, tulis
   const phone = matchMedia('(max-width:600px)');
-  const greet = () => { if (!log.children.length) say('Halo. Saya HaloPCS. Apa yang ingin Anda ketahui?', { suggestions: starters }); };
+  const greet = () => { if (!log.children.length) say(T('Halo. Saya HaloPCS. Apa yang ingin Anda ketahui?'), { suggestions: starters }); };
   const open = (focus = true) => {
     chat.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
@@ -253,7 +253,7 @@
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin || !/^\/hubungi-pcs\/?$/.test(u.pathname)) return;
+    if (u.origin !== location.origin || !/^(\/(en|zh))?\/hubungi-pcs\/?$/.test(u.pathname)) return;
     const q = u.searchParams.get('tanya');
     if (!q && !a.hasAttribute('data-ask')) return;
     e.preventDefault();

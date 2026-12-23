@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\WbsReport;
 use App\Support\Assistant;
 use App\Support\Notifier;
+use App\Support\Tr;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -30,6 +31,7 @@ class AssistantController extends Controller
 
     public function report(Request $request)
     {
+        $request->merge(['category' => Tr::source((string) $request->input('category')) ?? $request->input('category')]);
         $data = $request->validate([
             'category' => ['required', Rule::in(WbsReport::CATEGORIES)],
             'what' => ['required', 'string', 'max:5000'],
@@ -55,7 +57,7 @@ class AssistantController extends Controller
         $report = WbsReport::where('code_hash', WbsReport::hashCode($data['code']))->first();
 
         return response()->json($report
-            ? ['found' => true, 'status' => WbsReport::STATUSES[$report->status], 'response' => $report->response, 'date' => $report->created_at->translatedFormat('j F Y'), 'updated' => $report->updated_at->translatedFormat('j F Y')]
+            ? ['found' => true, 'status' => Tr::text(WbsReport::STATUSES[$report->status]), 'response' => $report->response, 'date' => tanggal($report->created_at), 'updated' => tanggal($report->updated_at)]
             : ['found' => false]);
     }
 }

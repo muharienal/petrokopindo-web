@@ -21,7 +21,10 @@ class Assistant
 
     public function ask(string $question, ?string $context = null): array
     {
-        $question = trim(Str::limit($question, 300, ''));
+        // Saran yang ditekan dikembalikan ke teks aslinya, pertanyaan bebas dipadankan istilahnya
+        $asked = $question = trim(Str::limit($question, 300, ''));
+        $question = Tr::source($question) ?? Terms::toIndonesian($question);
+        $context = $context ? (Tr::source($context) ?? $context) : null;
         $this->units = Page::published()->ofType('product')->get();
         $words = Words::split($question);
 
@@ -64,18 +67,19 @@ class Assistant
             return $this->reply((string) $page->summary, ['links' => [['label' => $page->title, 'url' => $page->url]], 'suggestions' => ['Minta penawaran', self::ASK_TEAM], 'context' => $service]);
         }
 
-        return $this->unknown($question, $found);
+        return $this->unknown($question, $found, $asked);
     }
 
     /** Rangkuman permintaan penawaran, siap dikirim ke kontak yang tepat. */
     public function quote(array $data): array
     {
         $labels = ['service' => 'Layanan', 'location' => 'Lokasi', 'schedule' => 'Jadwal', 'detail' => 'Kebutuhan'];
-        $lines = collect($labels)->map(fn ($label, $key) => filled($data[$key] ?? null) ? "$label: {$data[$key]}" : null)->filter()->values();
+        $lines = collect($labels)->map(fn ($label, $key) => filled($data[$key] ?? null) ? Tr::text($label).": {$data[$key]}" : null)->filter()->values();
+        $service = Tr::source($data['service']) ?? $data['service'];
 
         return $this->reply(
             "Rangkuman kebutuhan Anda:\n".$lines->map(fn ($l) => "• $l")->join("\n")."\nPilih kontak di bawah. Pesannya sudah terisi, tinggal Anda kirim.",
-            ['contacts' => $this->contacts($data['service'].' '.($data['detail'] ?? ''), "Halo {nama}, saya ingin meminta penawaran.\n".$lines->join("\n")), 'context' => $data['service']],
+            ['contacts' => $this->contacts($service.' '.($data['detail'] ?? ''), Tr::text('Halo {nama}, saya ingin meminta penawaran.')."\n".$lines->join("\n")), 'context' => $service],
         );
     }
 
@@ -87,7 +91,21 @@ class Assistant
 
     private function reply(string $text, array $more = []): array
     {
-        return $more + ['text' => $this->fill($text), 'links' => [], 'contacts' => [], 'suggestions' => [], 'action' => null, 'context' => null];
+        $reply = $more + ['text' => $this->fill(Tr::lines($text)), 'links' => [], 'contacts' => [], 'suggestions' => [], 'action' => null, 'context' => null];
+        $reply['links'] = array_map(fn ($l) => ['label' => Tr::lines($l['label']), 'url' => Tr::url($l['url'])], $reply['links']);
+        $reply['contacts'] = array_map(fn ($c) => ['name' => Tr::text($c['name']), 'role' => Tr::text($c['role'])] + $c, $reply['contacts']);
+        $reply['suggestions'] = array_map(fn ($s) => Tr::text($s), $reply['suggestions']);
+        if (isset($reply['title'])) {
+            $reply['title'] = Tr::lines($reply['title']);
+        }
+        if (isset($reply['action']['options'])) {
+            $reply['action']['options'] = array_map(fn ($o) => Tr::text($o), $reply['action']['options']);
+        }
+        if (isset($reply['action']['service'])) {
+            $reply['action']['service'] = Tr::lines($reply['action']['service']);
+        }
+
+        return $reply;
     }
 
     private function fill(string $text): string
@@ -96,7 +114,7 @@ class Assistant
 
         return strtr($text, [
             '{alamat}' => (string) setting('address'), '{telepon}' => (string) setting('phone'), '{email}' => (string) setting('email'),
-            '{jam}' => $hours ?: 'Jam kantor belum tercantum di website. Tim kami bisa memastikannya.',
+            '{jam}' => $hours ?: Tr::text('Jam kantor belum tercantum di website. Tim kami bisa memastikannya.'),
         ]);
     }
 
@@ -153,7 +171,7 @@ class Assistant
                     $more['suggestions'] = [self::ASK_TEAM];
                     break;
                 }
-                $more['contacts'] = $this->contacts($question.' '.$about, 'Halo {nama}, saya ingin bertanya'.($about ? ' tentang '.$about : '').'.');
+                $more['contacts'] = $this->contacts($question.' '.$about, $about ? Tr::text('Halo {nama}, saya ingin bertanya tentang {hal}.', ['hal' => Tr::lines($about)]) : Tr::text('Halo {nama}, saya ingin bertanya.'));
                 break;
             case 'penawaran':
                 $more['action'] = ['type' => 'penawaran', 'service' => $about, 'options' => Page::published()->ofType('service')->pluck('title')->all()];
@@ -164,7 +182,7 @@ class Assistant
                 break;
             case 'lowongan':
                 $open = Vacancy::open()->latest()->get();
-                $text = $open->isEmpty() ? $text : "Posisi yang sedang dibuka:\n".$open->map(fn ($v) => '• '.$v->title.($v->deadline ? ' (batas '.$v->deadline->translatedFormat('j F Y').')' : ''))->join("\n");
+                $text = $open->isEmpty() ? $text : "Posisi yang sedang dibuka:\n".$open->map(fn ($v) => '• '.$v->title.($v->deadline ? ' ('.tanggal($v->deadline).')' : ''))->join("\n");
                 $more['links'] = $open->take(4)->map(fn ($v) => ['label' => $v->title, 'url' => $v->url])->all() ?: $more['links'];
                 break;
             case 'lapor':
@@ -221,11 +239,11 @@ class Assistant
         $fit = $safe->first(fn ($x) => $x[1] >= $load);
 
         if (! $fit) {
-            return $safe->isEmpty() ? null : $this->reply("Muatan $label ton melebihi beban aman forklift kami, yaitu ".str_replace('.', ',', (string) $safe->last()[1]).' ton. Tim kami bisa menyarankan alat lain.', ['suggestions' => [self::ASK_TEAM], 'links' => [['label' => 'Katalog alat berat', 'url' => '/katalog-sewa-alat-berat']]]);
+            return $safe->isEmpty() ? null : $this->reply(Tr::text('Muatan {berat} ton melebihi beban aman forklift kami, yaitu {maks} ton. Tim kami bisa menyarankan alat lain.', ['berat' => Tr::number($label), 'maks' => Tr::number(str_replace('.', ',', (string) $safe->last()[1]))]), ['suggestions' => [self::ASK_TEAM], 'links' => [['label' => 'Katalog alat berat', 'url' => '/katalog-sewa-alat-berat']]]);
         }
         [$unit, $max] = $fit;
 
-        return $this->reply("Untuk muatan $label ton, pilihan yang sesuai adalah ".Str::after($unit->title, 'Sewa ').'. Beban amannya sampai '.str_replace('.', ',', (string) $max)." ton.\nBatas ini bisa berkurang kalau muatan panjang, titik beratnya jauh dari garpu, atau diangkat tinggi. Tim kami akan memastikannya sebelum unit dikirim.", [
+        return $this->reply(Tr::text('Untuk muatan {berat} ton, pilihan yang sesuai adalah {unit}. Beban amannya sampai {maks} ton.', ['berat' => Tr::number($label), 'unit' => Tr::text(Str::after($unit->title, 'Sewa ')), 'maks' => Tr::number(str_replace('.', ',', (string) $max))])."\nBatas ini bisa berkurang kalau muatan panjang, titik beratnya jauh dari garpu, atau diangkat tinggi. Tim kami akan memastikannya sebelum unit dikirim.", [
             'links' => [['label' => $unit->title, 'url' => $unit->url]],
             'suggestions' => ['Minta penawaran', 'Apa saja ketentuan sewanya?'],
             'context' => $unit->title,
@@ -246,9 +264,9 @@ class Assistant
     private function aboutCategory(string $category): array
     {
         $units = $this->units->filter(fn ($u) => ($u->data['category'] ?? '') === $category);
-        $list = $units->map(fn ($u) => '• '.Str::after($u->title, 'Sewa ').(($s = $u->data['specs'][0] ?? null) ? ': '.mb_strtolower($s['label']).' '.lcfirst($s['value']) : ''))->join("\n");
+        $list = $units->map(fn ($u) => '• '.Str::after($u->title, 'Sewa ').(($s = $u->data['specs'][0] ?? null) ? ': '.$s['label'].', '.$s['value'] : ''))->join("\n");
 
-        return $this->reply("Pilihan ".mb_strtolower($category)." yang kami sewakan:\n".$list, [
+        return $this->reply(Tr::text('Pilihan {jenis} yang kami sewakan:', ['jenis' => mb_strtolower(Tr::text($category))])."\n".$list, [
             'links' => [['label' => 'Katalog alat berat', 'url' => '/katalog-sewa-alat-berat']],
             'suggestions' => [...($category === 'Forklift' ? ['Pilih forklift untuk muatan 4 ton'] : []), 'Minta penawaran', 'Apa saja ketentuan sewanya?'],
             'context' => 'Sewa '.$category,
@@ -259,7 +277,7 @@ class Assistant
     {
         $specs = collect($unit->data['specs'] ?? [])->map(fn ($s) => "• {$s['label']}: {$s['value']}")->join("\n");
         $asksTerms = $this->asksTerms($words);
-        $text = $asksTerms ? 'Ketentuan '.lcfirst($unit->title).":\n".$this->terms($unit) : trim($unit->summary."\n".$specs);
+        $text = $asksTerms ? Tr::text('Ketentuan {unit}:', ['unit' => Tr::text(lcfirst($unit->title))])."\n".$this->terms($unit) : trim($unit->summary."\n".$specs);
 
         return $this->reply($text, [
             'links' => [['label' => $unit->title, 'url' => $unit->url]],
@@ -279,7 +297,7 @@ class Assistant
         $links = collect($found)->filter(fn ($r) => $r['score'] > $first['score'] * .6)->unique('url')->take(2)
             ->map(fn ($r) => ['label' => $r['page'], 'url' => $r['url']])->values()->all();
 
-        return $this->reply($this->trim($first['text']), ['title' => $first['title'], 'links' => $links, 'suggestions' => ['Minta penawaran', self::ASK_TEAM], 'context' => $first['page']]);
+        return $this->reply($this->trim(Tr::lines($first['text'])), ['title' => $first['title'], 'links' => $links, 'suggestions' => ['Minta penawaran', self::ASK_TEAM], 'context' => $first['page']]);
     }
 
     /** Potong di akhir baris atau kalimat, bukan di tengah kata. */
@@ -289,15 +307,15 @@ class Assistant
             return $text;
         }
         $cut = mb_substr($text, 0, $max);
-        $end = max((int) mb_strrpos($cut, "\n"), (int) mb_strrpos($cut, '. ') + 1);
+        $end = max((int) mb_strrpos($cut, "\n"), (int) mb_strrpos($cut, '. ') + 1, (int) mb_strrpos($cut, '。') + 1);
 
-        return rtrim($end > 120 ? mb_substr($cut, 0, $end) : Str::beforeLast($cut, ' ').'…')."\nSelengkapnya ada di halaman berikut.";
+        return rtrim($end > 120 ? mb_substr($cut, 0, $end) : Str::beforeLast($cut, ' ').'…')."\n".Tr::text('Selengkapnya ada di halaman berikut.');
     }
 
-    private function unknown(string $question, array $found): array
+    private function unknown(string $question, array $found, string $asked): array
     {
-        if (count(Words::split($question))) {
-            AssistantQuestion::note($question);
+        if (count(Words::split($asked)) || Tr::lang() === 'zh') {
+            AssistantQuestion::note($asked);
         }
         $links = collect($found)->filter(fn ($r) => $r['cover'] >= .35)->unique('url')->take(2)->map(fn ($r) => ['label' => $r['page'], 'url' => $r['url']])->values()->all();
 
@@ -310,7 +328,7 @@ class Assistant
     /** Kontak yang bidangnya disebut. Kalau tidak ada, kontak umum (yang bidangnya dikosongkan). */
     private function contacts(string $about, string $message): array
     {
-        $asked = Words::split($about);
+        $asked = Words::split(str_ireplace('customer service', '', $about));
         $all = collect(setting('whatsapp') ?: [])->filter(fn ($c) => filled($c['number'] ?? null));
         $named = $all->filter(fn ($c) => array_intersect(Words::split($c['name']), $asked) && blank($c['topics'] ?? null));
         $match = $named->isNotEmpty() ? $named : $all->filter(fn ($c) => array_intersect(Words::split($c['topics'] ?? ''), $asked));

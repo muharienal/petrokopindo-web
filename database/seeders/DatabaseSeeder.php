@@ -12,6 +12,8 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Redirect;
 use App\Models\Setting;
+use App\Models\Translation;
+use App\Support\Tr;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -42,6 +44,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->assistant();
+        $this->translations();
         $this->documents();
         $this->menu();
         $this->redirects();
@@ -62,6 +65,21 @@ class DatabaseSeeder extends Seeder
                 'width' => $width, 'height' => $height, 'size' => filesize($file),
             ]);
         }
+    }
+
+    /** Terjemahan yang sudah diisi lewat CMS tidak ditimpa. */
+    public function translations(): void
+    {
+        $have = Translation::get()->keyBy('fingerprint');
+        foreach ($this->json('translations') as $row) {
+            $old = $have[Translation::fingerprint($row['source'])] ?? null;
+            if (! $old) {
+                Translation::withoutEvents(fn () => Translation::create($row + ['fingerprint' => Translation::fingerprint($row['source'])]));
+            } elseif (blank($old->en) || blank($old->zh)) {
+                Translation::withoutEvents(fn () => $old->update(['en' => $old->en ?: $row['en'], 'zh' => $old->zh ?: $row['zh']]));
+            }
+        }
+        Tr::forget();
     }
 
     public function assistant(): void

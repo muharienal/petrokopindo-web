@@ -3,7 +3,7 @@
     $registry = \App\Admin\Registry::all();
     $here = request()->route('key');
     $groups = [
-        'Isi situs' => ['halaman' => 'file-text', 'layanan' => 'boxes', 'solusi' => 'target', 'alat-berat' => 'forklift', 'artikel' => 'newspaper', 'kategori' => 'tags', 'dokumen' => 'folder', 'klien' => 'handshake'],
+        'Isi situs' => ['halaman' => 'file-text', 'layanan' => 'boxes', 'solusi' => 'target', 'alat-berat' => 'forklift', 'artikel' => 'newspaper', 'kategori' => 'tags', 'dokumen' => 'folder', 'klien' => 'handshake', 'terjemahan' => 'globe'],
         'HaloPCS' => ['asisten' => 'message-circle', 'pertanyaan' => 'circle-help'],
         'Karier' => ['lowongan' => 'briefcase'],
         'Sistem' => ['menu' => 'list', 'pengalihan' => 'shuffle', 'pengguna' => 'user-cog'],

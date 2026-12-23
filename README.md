@@ -33,14 +33,21 @@ php artisan serve
 | Menerapkan isi dan gambar halaman terbaru setelah `git pull` | `php artisan app:sync-content` (mengganti isi halaman; akun, artikel, dan pesan tidak berubah) |
 | Unggahan besar gagal | Naikkan `upload_max_filesize` dan `post_max_size` di php.ini |
 
-### Memakai MySQL
+### Memakai MySQL atau MariaDB (phpMyAdmin)
 
-Buat database `petrokopindo`, lalu di `.env` hapus baris `DB_CONNECTION=sqlite` dan aktifkan blok MySQL di bawahnya. Setelah itu:
+Nyalakan MySQL/MariaDB, lalu:
 
 ```bash
-php artisan config:clear
-php artisan app:setup
+php artisan app:pindah-database
 ```
+
+Perintah ini membuat database `petrokopindo`, menyalin semua data dari SQLite, mencocokkan jumlah baris, lalu mengubah `.env`. Database lain di server tidak disentuh, dan berkas SQLite lama tetap ada sebagai cadangan. Pilihan lain: `--database=nama --host=127.0.0.1 --port=3306 --username=root`.
+
+Kalau muncul pesan tentang `pdo_mysql`, hapus `;` di depan `extension=pdo_mysql` pada php.ini.
+
+## Bahasa
+
+Indonesia adalah bahasa utama (`/`). Inggris ada di `/en`, Mandarin di `/zh`. Semua terjemahan ada di CMS, menu **Terjemahan**. Teks baru yang belum diterjemahkan tampil dalam bahasa Indonesia dan muncul paling atas di menu itu.
 
 ## Peran pengguna
 

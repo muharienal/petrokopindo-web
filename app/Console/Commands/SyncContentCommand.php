@@ -40,6 +40,7 @@ class SyncContentCommand extends Command
         }
         Setting::put($images);
 
+        $seeder->translations();
         // Jawaban yang sudah ditulis di CMS tidak ditimpa
         if (AssistantTopic::doesntExist()) {
             $seeder->assistant();

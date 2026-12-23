@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
  */
 class Knowledge
 {
-    private const KEY = 'assistant.index';
+    private const KEY = 'assistant.index.2';
 
     public static function forget(): void
     {
@@ -66,6 +66,10 @@ class Knowledge
 
         $found = [];
         foreach ($index['rows'] as $row) {
+            // Isi artikel hanya ada dalam bahasa Indonesia
+            if ($row['post'] && Tr::lang() !== 'id') {
+                continue;
+            }
             $score = $hit = 0;
             foreach ($weights as $word => $idf) {
                 if ($tf = $row['tf'][$word] ?? 0) {
@@ -112,9 +116,9 @@ class Knowledge
     private static function passages(): array
     {
         $rows = [];
-        $add = function (string $page, string $url, string $title, string $text, float $weight = 1) use (&$rows) {
+        $add = function (string $page, string $url, string $title, string $text, float $weight = 1, bool $post = false) use (&$rows) {
             if (trim($text) !== '') {
-                $rows[] = compact('page', 'url', 'title', 'text', 'weight');
+                $rows[] = compact('page', 'url', 'title', 'text', 'weight', 'post');
             }
         };
 
@@ -134,9 +138,9 @@ class Knowledge
 
         foreach (Post::published()->get() as $post) {
             $parts = preg_split('~<h[23][^>]*>(.*?)</h[23]>~is', (string) $post->body, -1, PREG_SPLIT_DELIM_CAPTURE);
-            $add($post->title, $post->url, $post->title, self::plain($parts[0]) ?: (string) $post->excerpt, .62);
+            $add($post->title, $post->url, $post->title, self::plain($parts[0]) ?: (string) $post->excerpt, .62, true);
             for ($i = 1; $i + 1 < count($parts); $i += 2) {
-                $add($post->title, $post->url, self::plain($parts[$i]), self::plain($parts[$i + 1]), .55);
+                $add($post->title, $post->url, self::plain($parts[$i]), self::plain($parts[$i + 1]), .55, true);
             }
         }
 

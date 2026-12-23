@@ -63,22 +63,29 @@ Route::prefix('admin')->group(function () {
     });
 });
 
-/* Situs publik */
-Route::get('/', [SiteController::class, 'home'])->name('home');
-// Alamat lama yang dulu berisi formulir, sekarang dibuka oleh HaloPCS
-Route::get('cari', fn (Request $r) => redirect(ask_url((string) $r->query('q'))))->name('search');
-Route::get('minta-penawaran', fn (Request $r) => redirect(ask_url(trim('Minta penawaran '.$r->query('layanan')))))->name('quote');
-Route::get('unduh/{document}', [SiteController::class, 'download'])->name('download');
-Route::get('karir/{slug}', [SiteController::class, 'vacancy'])->name('vacancy');
-Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
-Route::get('robots.txt', [SiteController::class, 'robots']);
+/* Situs publik. Bahasa Indonesia tanpa awalan, bahasa lain memakai /en dan /zh. */
+$public = function () {
+    Route::get('/', [SiteController::class, 'home'])->name('home');
+    // Alamat lama yang dulu berisi formulir, sekarang dibuka oleh HaloPCS
+    Route::get('cari', fn (Request $r) => redirect(ask_url((string) $r->query('q'))))->name('search');
+    Route::get('minta-penawaran', fn (Request $r) => redirect(ask_url(trim('Minta penawaran '.$r->query('layanan')))))->name('quote');
+    Route::get('unduh/{document}', [SiteController::class, 'download'])->name('download');
+    Route::get('karir/{slug}', [SiteController::class, 'vacancy'])->name('vacancy');
+    Route::get('sitemap.xml', [SiteController::class, 'sitemap']);
+    Route::get('robots.txt', [SiteController::class, 'robots']);
 
-/* HaloPCS */
-Route::prefix('asisten')->controller(AssistantController::class)->group(function () {
-    Route::post('/', 'ask')->middleware('throttle:assistant')->name('assistant');
-    Route::post('penawaran', 'quote')->middleware('throttle:assistant');
-    Route::post('lapor', 'report')->middleware('throttle:forms');
-    Route::post('lacak', 'track')->middleware('throttle:forms');
-});
+    /* HaloPCS */
+    Route::prefix('asisten')->controller(AssistantController::class)->group(function () {
+        Route::post('/', 'ask')->middleware('throttle:assistant')->name('assistant');
+        Route::post('penawaran', 'quote')->middleware('throttle:assistant');
+        Route::post('lapor', 'report')->middleware('throttle:forms');
+        Route::post('lacak', 'track')->middleware('throttle:forms');
+    });
 
-Route::get('{path}', [SiteController::class, 'show'])->where('path', '.*');
+    Route::get('{path}', [SiteController::class, 'show'])->where('path', '.*');
+};
+
+foreach (['en', 'zh'] as $lang) {
+    Route::prefix($lang)->name($lang.'.')->middleware("lang:$lang")->group($public);
+}
+$public();

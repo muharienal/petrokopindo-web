@@ -21,6 +21,7 @@ class Registry
             new AssistantTopicResource,
             new AssistantQuestionResource,
             new VacancyResource,
+            new TranslationResource,
             new MenuResource,
             new RedirectResource,
             new UserResource,

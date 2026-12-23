@@ -143,7 +143,9 @@ class SiteController extends Controller
 
     public function sitemap()
     {
-        $urls = Page::published()->get()->map(fn ($p) => [url($p->url), $p->updated_at])
+        $pages = Page::published()->get();
+        $urls = $pages->map(fn ($p) => [url($p->url), $p->updated_at])
+            ->concat(collect(['en', 'zh'])->flatMap(fn ($lang) => $pages->map(fn ($p) => [url(rtrim("/$lang$p->url", '/')), $p->updated_at])))
             ->concat(Post::published()->get()->map(fn ($p) => [url($p->url), $p->updated_at]))
             ->concat(Vacancy::open()->get()->map(fn ($v) => [url($v->url), $v->updated_at]));
 

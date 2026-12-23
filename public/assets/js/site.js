@@ -2,6 +2,8 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  const isId = document.documentElement.lang === 'id';
+
   // Menu
   const nav = $('#nav'), burger = $('.burger');
   burger?.addEventListener('click', () => {
@@ -55,7 +57,7 @@
     let n = 0;
     $$('.unit').forEach((u) => { u.hidden = value !== '' && u.dataset.category !== value; n += !u.hidden; });
     const count = $('#unit-count');
-    if (count) count.textContent = n + ' unit';
+    if (count) count.textContent = T('{1} unit').replace('{1}', n);
   };
   if (chips.length) $$('.units .unit').forEach((u, i) => { u.style.viewTransitionName = 'unit-' + i; });
   chips.forEach((c) => c.addEventListener('click', () => flow(() => filter(c.dataset.filter))));
@@ -93,8 +95,8 @@
 
   // Salin tautan / kode
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.lastElementChild.textContent = 'Tersalin'; }
-    catch { window.prompt('Salin teks ini:', b.dataset.copy); }
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.lastElementChild.textContent = T('Tersalin'); }
+    catch { window.prompt(T('Salin teks ini:'), b.dataset.copy); }
   }));
 
   window.addEventListener('pageshow', (e) => {
@@ -103,22 +105,14 @@
     $$('.main-img').forEach((m) => { m.style.viewTransitionName = ''; });
   });
 
-  // Bahasa Inggris lewat Google Translate. Skrip Google baru dimuat setelah diminta.
-  const cookie = 'googtrans=/id/en';
-  const isEn = document.cookie.includes(cookie);
-  const lang = $('#lang');
-  if (isEn) {
-    window.gtInit = () => new google.translate.TranslateElement({ pageLanguage: 'id', includedLanguages: 'en,id', autoDisplay: false }, 'gt');
-    const s = document.createElement('script');
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=gtInit';
-    document.body.append(s);
-    if (lang) { lang.textContent = 'ID'; lang.setAttribute('aria-label', 'Kembali ke bahasa Indonesia'); }
-  }
-  lang?.addEventListener('click', () => {
-    const domains = ['', ';domain=' + location.hostname, ';domain=.' + location.hostname.replace(/^www\./, '')];
-    domains.forEach((d) => { document.cookie = isEn ? `googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${d}` : `${cookie};path=/${d}`; });
-    location.reload();
-  });
+  // Pilihan bahasa
+  const lang = $('.lang'), langBtn = $('.lang button');
+  const langs = (open) => { lang.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', open); };
+  langBtn?.addEventListener('click', (e) => { e.stopPropagation(); langs(!lang.classList.contains('open')); });
+  document.addEventListener('click', (e) => { if (lang?.classList.contains('open') && !lang.contains(e.target)) langs(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lang?.classList.contains('open')) { langs(false); langBtn.focus(); } });
+  // Alamat di browser bisa berubah setelah halaman dimuat, misalnya setelah memilih kategori
+  $$('.lang a').forEach((a) => a.addEventListener('click', () => { a.hash = location.hash; }));
 
   // ---------------------------------------------------------------- Gerak
   const root = document.documentElement;
@@ -127,12 +121,13 @@
 
   // Judul dipecah per kata, tiap kata naik dari balik garis
   const split = (el, wrap) => {
-    const words = el.textContent.trim().split(/\s+/);
+    const text = el.textContent.trim(), han = /\p{Script=Han}/u.test(text);
+    const words = han ? (window.Intl?.Segmenter ? [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(text)].map((x) => x.segment).reduce((a, x) => { if (/^\p{P}/u.test(x) && a.length) a[a.length - 1] += x; else a.push(x); return a; }, []) : [text]) : text.split(/\s+/);
     el.replaceChildren(...words.flatMap((w, i) => {
       const o = document.createElement('span');
       o.style.setProperty('--i', i);
       if (wrap) { const n = document.createElement('span'); n.textContent = w; o.className = 'w'; o.append(n); } else o.textContent = w;
-      return [o, ' '];
+      return han ? [o] : [o, ' '];
     }));
   };
   if (motion) $$('[data-words]').forEach((el) => split(el, true));
@@ -178,7 +173,7 @@
     });
     let stop = false, inside = false, seen = true;
     const sync = () => box.classList.toggle('hold', stop || inside || !seen);
-    hold.addEventListener('click', () => { stop = !stop; hold.setAttribute('aria-pressed', stop); hold.setAttribute('aria-label', stop ? 'Jalankan pergantian foto' : 'Hentikan pergantian foto'); sync(); });
+    hold.addEventListener('click', () => { stop = !stop; hold.setAttribute('aria-pressed', stop); hold.setAttribute('aria-label', stop ? T('Jalankan pergantian foto') : T('Hentikan pergantian foto')); sync(); });
     rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { inside = true; sync(); } });
     rail.addEventListener('pointerleave', () => { inside = false; sync(); });
     box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { inside = true; sync(); } });
@@ -233,7 +228,7 @@
       if (el === on) return;
       if (el && !on) { cx = x; cy = y; }
       on = el;
-      if (el) label.textContent = el.dataset.peek || 'Lihat';
+      if (el) label.textContent = el.dataset.peek || T('Lihat');
       dot.classList.toggle('on', !!el);
       if (el && !run) { run = true; requestAnimationFrame(move); }
     };
@@ -251,9 +246,9 @@
     const range = $('input', box), out = $('[data-load]', box), picks = $$('.pick', box);
     const update = () => {
       const v = +range.value;
-      out.textContent = v.toFixed(1).replace('.', ',');
+      out.textContent = isId ? v.toFixed(1).replace('.', ',') : v.toFixed(1);
       range.style.setProperty('--v', (v - range.min) / (range.max - range.min) * 100 + '%');
-      range.setAttribute('aria-valuetext', out.textContent + ' ton');
+      range.setAttribute('aria-valuetext', out.textContent + ' ' + (out.nextSibling?.textContent.trim() || 'ton'));
       const pick = picks.find((p) => +p.dataset.max >= v) || picks[picks.length - 1];
       picks.forEach((p) => { p.hidden = p !== pick; });
     };
@@ -264,7 +259,7 @@
   $$('[data-pause]').forEach((b) => b.addEventListener('click', () => {
     const paused = b.closest('section').classList.toggle('paused');
     b.setAttribute('aria-pressed', paused);
-    b.textContent = paused ? 'Jalankan' : 'Jeda';
+    b.textContent = paused ? T('Jalankan') : T('Jeda');
   }));
 
   // Header mengecil, lalu menyingkir saat menggulir ke bawah. Kelas hanya diubah saat keadaannya berganti.
@@ -360,8 +355,8 @@
   if (aside && parts.length > 3) {
     const box = document.createElement('nav'), ul = document.createElement('ul'), h = document.createElement('h2');
     box.className = 'toc';
-    box.setAttribute('aria-label', 'Isi halaman');
-    h.textContent = 'Di halaman ini';
+    box.setAttribute('aria-label', T('Isi halaman'));
+    h.textContent = T('Di halaman ini');
     const links = parts.map((x, i) => {
       x.id ||= 'bagian-' + (i + 1);
       const li = document.createElement('li'), a = document.createElement('a');

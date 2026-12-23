@@ -147,6 +147,36 @@ class PublicSiteTest extends TestCase
         $this->postJson('/asisten', ['question' => 'halo'])->assertStatus(429);
     }
 
+    public function test_situs_tersedia_dalam_tiga_bahasa(): void
+    {
+        foreach (Page::all() as $page) {
+            foreach (['en', 'zh'] as $lang) {
+                $html = $this->get(rtrim("/$lang$page->url", '/'))->assertOk()->getContent();
+                $this->assertStringNotContainsString('asli-->', $html);
+                $this->assertDoesNotMatchRegularExpression('~<a [^>]*href="/(?!en|zh|unduh|documents|media)~', $html, "$lang $page->url");
+            }
+        }
+        $this->assertSame([], \App\Models\Translation::whereNull('en')->orWhereNull('zh')->pluck('source')->all());
+
+        $this->get('/en/layanan-pcs/persewaan-alat-berat/sewa-forklift-5-ton')->assertSee('5-Tonne Forklift Rental')->assertSee('Max. 4.5 tonnes')->assertSee('lang="en"', false);
+        $this->get('/zh/profil-pcs')->assertSee('公司简介')->assertSee('hreflang="x-default"', false);
+        $this->get('/en/tidak-ada')->assertNotFound();
+        $this->get('/en/minta-penawaran')->assertRedirect('/en/hubungi-pcs?tanya=Request%20a%20quote');
+        $this->get('/')->assertSee('Lihat layanan')->assertDontSee('id="teks"', false);
+    }
+
+    public function test_halopcs_menjawab_sesuai_bahasa(): void
+    {
+        $ask = fn ($lang, $question) => $this->postJson("/$lang/asisten", compact('question'))->assertOk()->json();
+        $this->assertStringContainsString('President Director', $ask('en', 'who is the president director')['text']);
+        $this->assertSame('/en/layanan-pcs/persewaan-alat-berat/sewa-forklift-5-ton', $ask('en', 'which forklift for a load of 4 tons')['links'][0]['url']);
+        $this->assertSame('penawaran', $ask('en', 'Request a quote: 5-Tonne Forklift Rental')['action']['type']);
+        $this->assertStringContainsString('总裁', $ask('zh', '总裁是谁')['text']);
+        $this->assertSame('penawaran', $ask('zh', '叉车租赁多少钱')['action']['type']);
+        $this->postJson('/en/asisten/lapor', ['category' => 'Fraud', 'what' => 'x', 'who' => 'x', 'when' => 'x', 'where' => 'x', 'how' => 'x'])->assertOk();
+        $this->assertSame('Kecurangan (fraud)', WbsReport::sole()->category);
+    }
+
     public function test_lowongan_tertutup_setelah_batas_lamaran(): void
     {
         $vacancy = Vacancy::create(['title' => 'Operator Forklift', 'slug' => 'operator-forklift', 'body' => '<p>SIO</p>', 'is_published' => true, 'deadline' => today()]);

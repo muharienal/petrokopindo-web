@@ -17,6 +17,9 @@
   --title:Poppins,Pengganti,sans-serif;
   --out:cubic-bezier(.16,1,.3,1);--slide:cubic-bezier(.7,0,.15,1);
 }
+:lang(zh){--title:Poppins,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+html:lang(zh) body{font-family:Manrope,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.8}
+:lang(zh) :is(h1,h2,h3,.statement,.hero-text h1,.hero-text h2,.cta h2){letter-spacing:0;line-height:1.35}
 /* Pindah halaman: halaman baru naik seperti tirai di atas halaman lama */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:lama .6s var(--slide) both}
@@ -102,6 +105,15 @@ button{cursor:pointer}
 .tools .btn{margin-left:10px}
 .tool{border:0;background:none;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.92rem;border-radius:var(--r);transition:background-color .2s}
 @media(hover:hover){.tool:hover{background:rgba(255,255,255,.12);color:#fff}}
+.lang{position:relative}
+.lang>button{gap:6px;padding:0 8px;white-space:nowrap}
+.lang>button svg:last-child{opacity:.7;transition:transform .3s}
+.lang.open>button svg:last-child{transform:rotate(180deg)}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);min-width:154px;list-style:none;padding:6px;background:var(--night);border-radius:12px;box-shadow:0 0 0 1px var(--hair),0 24px 48px -18px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--out),visibility 0s .2s}
+.lang.open ul{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .3s var(--out)}
+.lang li a{display:block;padding:9px 13px;border-radius:8px;color:#fff;font-weight:600;font-size:.94rem;text-decoration:none}
+.lang li a:hover{background:rgba(255,255,255,.1)}
+.lang li a[aria-current]{color:var(--lime)}
 .burger,.nav-cta,.nav .preview{display:none}
 .burger svg{display:none}
 .burger{position:relative}
@@ -490,6 +502,7 @@ h2+.fold{border-top:1px solid var(--ink)}
 .big-quote .prose{font:500 clamp(1.1rem,1.6vw,1.4rem)/1.4 var(--title);letter-spacing:-.015em;max-width:32ch}
 .big-quote h2{color:var(--lime);font-size:1.1rem;letter-spacing:0}
 .callout{border-left:2px solid var(--lime);background:var(--mist);padding:32px 36px;border-radius:0 var(--r) var(--r) 0}
+.only-id{margin-bottom:30px;padding:14px 20px}
 .callout h2{font-size:1.4rem;margin-bottom:12px}
 .callout>img{height:52px;width:auto;margin-bottom:16px}
 .callout .btn{margin-top:22px}
@@ -730,8 +743,6 @@ h2+.fold{border-top:1px solid var(--ink)}
 .motion .timeline li.rise::before{transform:scaleX(0)}
 .motion .timeline li.rise.in::before{transform:none;transition:transform 1.2s var(--slide)}
 
-.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt{display:none!important}
-body{top:0!important}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-head,.ask,.chat,.cta,.foot,.aside,.notice,.mesh,.cover-photo{display:none}.cover{color:#000;min-height:0;background:none}.body-grid{display:block}}
 

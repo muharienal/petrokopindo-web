@@ -7,7 +7,7 @@
         // Diambil dari foto pembuka layanan, bergantian per halaman, dan tidak mengulang foto pembuka halaman ini
         $pool = \App\Models\Page::published()->ofType('service')->pluck('hero_image')->filter()->unique()
             ->reject(fn ($f) => $f === (($page ?? null)?->hero_image))->values();
-        $bg = $pool->isEmpty() ? setting('header_image') : $pool[crc32(request()->path()) % $pool->count()];
+        $bg = $pool->isEmpty() ? setting('header_image') : $pool[crc32(page_path()) % $pool->count()];
     }
 @endphp
 <section class="cta">
