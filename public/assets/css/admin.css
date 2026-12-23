@@ -158,3 +158,6 @@ dialog::backdrop{background:rgba(4,34,19,.6)}
   .login{grid-template-columns:1fr}.login .photo{display:none}.login main{padding:32px 24px}
 }
 .jodit-wysiwyg p,.jodit-wysiwyg ul,.jodit-wysiwyg ol{margin:0 0 .8em!important}
+
+.duo{fill:#5ebb47;opacity:.4}
+.side a .duo,.btn .duo{fill:#fff;opacity:.28}

@@ -9,10 +9,10 @@
   <ul class="points {{ $brief ? 'brief' : '' }} {{ $photo ? 'has-photo' : '' }}">
     @foreach ($items as $i)
       <li>
-        @if (!empty($i['image']))<img class="cover-img" src="{{ media($i['image']) }}" alt="" loading="lazy">@endif
+        @if (!empty($i['image']))<img class="cover-img" {!! pic($i['image'], '(max-width:620px) 92vw, 460px') !!} alt="" loading="lazy">@endif
         @if ($photo)<div class="in">@endif
-        @if (!empty($i['icon_image']))<img class="pic-icon" src="{{ media($i['icon_image']) }}" alt="" loading="lazy">
-        @elseif (empty($i['image']))<span class="chip-icon">{{ icon($i['icon'] ?? null, 26) }}</span>@endif
+        @if (!empty($i['icon_image']))<img class="pic-icon" {!! pic($i['icon_image'], '(max-width:620px) 92vw, 460px') !!} alt="" loading="lazy">
+        @elseif (empty($i['image']))<span class="chip-icon">{{ icon($i['icon'] ?? null, 30) }}</span>@endif
         <h3>{{ $i['title'] ?? '' }}</h3>
         @if (!empty($i['text']))<div class="prose">{!! $i['text'] !!}</div>@endif
         @if ($photo)</div>@endif

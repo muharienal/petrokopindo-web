@@ -1,1 +1,1 @@
-<section class="big-quote">@if (!empty($s['image']))<img src="{{ media($s['image']) }}" alt="" loading="lazy">@endif @if (!empty($s['heading']))<h2>{{ $s['heading'] }}</h2>@endif<div class="prose">{!! $s['body'] ?? '' !!}</div></section>
+<section class="big-quote">@if (!empty($s['image']))<img {!! pic($s['image'], '(max-width:1000px) 92vw, 900px') !!} alt="" loading="lazy">@endif @if (!empty($s['heading']))<h2>{{ $s['heading'] }}</h2>@endif<div class="prose">{!! $s['body'] ?? '' !!}</div></section>

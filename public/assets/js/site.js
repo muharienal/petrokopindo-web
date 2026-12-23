@@ -112,30 +112,25 @@
   const motion = root.classList.contains('motion');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  // Titik kursor untuk tombol dan kartu
-  document.addEventListener('pointermove', (e) => {
-    const el = e.target.closest?.('.points>li');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--gx', e.clientX - r.left + 'px');
-    el.style.setProperty('--gy', e.clientY - r.top + 'px');
-  }, { passive: true });
+  // Warna tombol tumbuh dari titik kursor
   $$('.btn').forEach((b) => ['pointerenter', 'pointerleave'].forEach((ev) => b.addEventListener(ev, (e) => {
     const r = b.getBoundingClientRect();
     b.style.setProperty('--x', e.clientX - r.left + 'px');
     b.style.setProperty('--y', e.clientY - r.top + 'px');
   })));
 
-  // Panel layanan
-  $$('.panels').forEach((box) => {
-    const panels = $$('.panel', box);
-    const open = (p) => panels.forEach((x) => x.classList.toggle('on', x === p));
-    panels.forEach((p) => {
-      p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(p); });
-      p.addEventListener('focus', () => open(p));
-      // Layar sentuh lebar: ketukan pertama membuka panel, ketukan kedua membuka halaman.
-      p.addEventListener('pointerdown', (e) => { p.dataset.tap = e.pointerType !== 'mouse' && innerWidth > 900 && !p.classList.contains('on') ? '1' : ''; });
-      p.addEventListener('click', (e) => { if (p.dataset.tap) { e.preventDefault(); p.dataset.tap = ''; open(p); } });
+  // Bisnis kami: usaha yang disorot menentukan foto di panggung
+  $$('.stage').forEach((box) => {
+    const items = $$('li', box);
+    const open = (li) => items.forEach((x) => x.classList.toggle('on', x === li));
+    items.forEach((li) => {
+      const a = $('a', li);
+      let tap = false;
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(li); });
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) open(li); });
+      // Layar sentuh lebar: ketukan pertama menampilkan foto, ketukan kedua membuka halaman.
+      a.addEventListener('pointerdown', (e) => { tap = e.pointerType !== 'mouse' && innerWidth > 900 && !li.classList.contains('on'); });
+      a.addEventListener('click', (e) => { if (tap) { e.preventDefault(); tap = false; open(li); } });
     });
   });
 
@@ -160,95 +155,123 @@
     b.textContent = paused ? 'Jalankan' : 'Jeda';
   }));
 
-  // Header mengecil, lalu menyingkir saat menggulir ke bawah
+  // Header mengecil, lalu menyingkir saat menggulir ke bawah. Kelas hanya diubah saat keadaannya berganti.
   const head = $('.site-head');
-  let lastY = scrollY;
-  const header = () => {
-    const y = scrollY;
-    head?.classList.toggle('stuck', y > 40);
-    if (Math.abs(y - lastY) > 6) {
-      head?.classList.toggle('away', y > lastY && y > 500 && !nav?.classList.contains('open'));
-      lastY = y;
-    }
+  let lastY = scrollY, stuck = null, away = null;
+  const header = (y) => {
+    if (stuck !== y > 40) head?.classList.toggle('stuck', stuck = y > 40);
+    if (Math.abs(y - lastY) < 6) return;
+    const hide = y > lastY && y > 500 && !nav?.classList.contains('open');
+    if (away !== hide) head?.classList.toggle('away', away = hide);
+    lastY = y;
   };
 
-  // Lebar layar tanpa scrollbar, dipakai CSS untuk menyejajarkan foto dengan kolom isi
-  const fit = () => root.style.setProperty('--vw', root.clientWidth + 'px');
-  fit();
-  addEventListener('resize', fit);
+  // Ukuran dibaca sekali saat tata letak berubah. Saat menggulir, tidak ada yang diukur, hanya transform yang ditulis.
+  const layouts = [], scrubs = [];
+  const hero = $('.hero-photo');
+  layouts.push(() => {
+    const vw = root.clientWidth;
+    root.style.setProperty('--vw', vw + 'px');
+    if (hero) hero.style.setProperty('--grow', ((vw - 24) / hero.offsetWidth).toFixed(4));
+  });
 
-  // Hal yang mengikuti gulir
-  const scrubs = [];
   if (motion) {
-    $$('[data-lines]').forEach((h) => {
-      const words = h.textContent.trim().split(/\s+/);
-      h.replaceChildren(...words.flatMap((w, i) => {
-        const o = document.createElement('span'), n = document.createElement('span');
-        o.className = 'w';
+    const split = (el, wrap) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.replaceChildren(...words.flatMap((w, i) => {
+        const o = document.createElement('span');
         o.style.setProperty('--i', i);
-        n.textContent = w;
-        o.append(n);
+        if (wrap) { const n = document.createElement('span'); n.textContent = w; o.className = 'w'; o.append(n); } else o.textContent = w;
         return [o, ' '];
       }));
-    });
-    $$('[data-expand]').forEach((el) => scrubs.push(() => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--p', clamp((innerHeight * .6 - r.top) / (innerHeight * .55)).toFixed(4));
-    }));
-    $$('[data-fill]').forEach((el) => {
-      const words = el.textContent.trim().split(/\s+/).map((w) => { const s = document.createElement('span'); s.textContent = w; return s; });
-      el.replaceChildren(...words.flatMap((s) => [s, ' ']));
-      scrubs.push(() => {
-        const r = el.getBoundingClientRect();
-        const p = clamp((innerHeight * .88 - r.top) / (innerHeight * .34 + r.height)) * (words.length + 6);
-        words.forEach((s, i) => s.style.setProperty('--o', clamp((p - i) / 6).toFixed(2)));
-      });
-    });
+    };
+    $$('[data-lines]').forEach((el) => split(el, true));
+    $$('[data-fill]').forEach((el) => split(el, false));
+
     $$('[data-route]').forEach((box) => {
-      const base = $('.route-base', box), done = $('.route-done', box), truck = $('.truck', box), map = $('.route-map', box), ol = $('ol', box);
-      const stops = $$('li', box), len = base.getTotalLength();
-      // Panjang lintasan pada tiap titik X, supaya truk masuk dan keluar tepat di tepi layar
-      const at = (x) => { let a = 0, b = len; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (base.getPointAtLength(m).x < x) a = m; else b = m; } return a; };
-      done.style.strokeDasharray = len;
-      let from = 0, to = len, width = 0;
-      scrubs.push(() => {
-        const r = box.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > innerHeight + 200) return;
-        if (innerWidth <= 860) {
-          const o = ol.getBoundingClientRect(), p = clamp((innerHeight * .62 - o.top) / o.height);
-          ol.style.setProperty('--p', p);
-          truck.style.transform = `translateY(${p * (o.height - 80)}px)`;
-          stops.forEach((s) => s.classList.toggle('on', s.offsetTop < p * o.height - 6));
-          return;
+      const path = $('.route-base', box), truck = $('.truck', box), map = $('.route-map', box), clip = $('.route-clip', box), inner = clip.firstElementChild, ol = $('ol', box);
+      const stops = $$('li', box), lit = stops.map(() => null);
+      // Tabel ketinggian rute per 10 satuan X, dihitung sekali
+      const X0 = -500, STEP = 10, table = [], len = path.getTotalLength();
+      for (let l = 0, x = X0; x <= 1700; x += STEP) {
+        let pt = path.getPointAtLength(l);
+        while (pt.x < x && l < len) pt = path.getPointAtLength(l += 5);
+        table.push(pt.y);
+      }
+      const yAt = (x) => { const f = clamp((x - X0) / STEP, 0, table.length - 1.001), i = Math.floor(f); return table[i] + (table[i + 1] - table[i]) * (f - i); };
+      let top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
+      layouts.push(() => {
+        narrow = innerWidth <= 860;
+        const y = scrollY;
+        if (narrow) {
+          const r = ol.getBoundingClientRect();
+          olTop = r.top + y; olH = r.height; tops = stops.map((s) => s.offsetTop);
+        } else {
+          const r = box.getBoundingClientRect();
+          top = r.top + y; span = r.height - innerHeight; k = map.clientWidth / 1200;
+          side = Math.ceil((root.clientWidth - map.clientWidth) / 2);
+          map.style.setProperty('--side', side + 'px');
         }
-        const k = map.clientWidth / 1200;
-        if (width !== innerWidth) {
-          width = innerWidth;
-          const side = (innerWidth - map.clientWidth) / 2 / k + 60;
-          from = at(-side); to = at(1200 + side);
+      });
+      const light = (i, on) => { if (lit[i] !== on) stops[i].classList.toggle('on', lit[i] = on); };
+      let cur = null;
+      scrubs.push((y) => {
+        const goal = narrow ? clamp((y + innerHeight * .62 - olTop) / olH) : clamp((y - top + innerHeight * .25) / (span + innerHeight * .2));
+        if (cur === null) cur = goal;
+        if (Math.abs(goal - cur) < .0004) { if (cur === goal) return false; cur = goal; } else cur += (goal - cur) * .16;
+        if (narrow) {
+          map.style.setProperty('--p', cur.toFixed(4));
+          truck.style.transform = `translate3d(0,${(cur * (olH - 80)).toFixed(1)}px,0)`;
+          stops.forEach((_, i) => light(i, tops[i] < cur * olH - 6));
+        } else {
+          const w = 1200 * k, px = -side - 40 + (w + 2 * side + 80) * cur, x = px / k;
+          const yy = yAt(x), dy = yAt(x + 12) - yy, off = px - (w + side);
+          clip.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
+          inner.style.transform = `translate3d(${(-off).toFixed(1)}px,0,0)`;
+          truck.style.transform = `translate3d(${px.toFixed(1)}px,${(yy * k).toFixed(1)}px,0) rotate(${(dy * 1.4).toFixed(1)}deg)`;
+          stops.forEach((s, i) => light(i, x > s.dataset.x - 30));
         }
-        const p = clamp((innerHeight * .25 - r.top) / (r.height - innerHeight * .95));
-        const l = from + (to - from) * p, pt = base.getPointAtLength(l), n = base.getPointAtLength(Math.min(len, l + 4));
-        done.style.strokeDashoffset = len - l;
-        truck.style.transform = `translate(${pt.x * k}px,${pt.y * k}px) rotate(${Math.atan2(n.y - pt.y, n.x - pt.x) * 22}deg)`;
-        stops.forEach((s) => s.classList.toggle('on', pt.x > s.dataset.x - 30));
+        return cur !== goal;
       });
     });
-    $$('.timeline').forEach((el) => scrubs.push(() => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--p', clamp((innerHeight * .7 - r.top) / r.height).toFixed(4));
-    }));
   } else {
     $$('.route-map li').forEach((s) => s.classList.add('on'));
   }
 
   let ticking = false;
-  const frame = () => { ticking = false; header(); scrubs.forEach((f) => f()); };
+  const frame = () => {
+    const y = scrollY;
+    header(y);
+    let more = false;
+    scrubs.forEach((f) => { more = f(y) || more; });
+    if (more) requestAnimationFrame(frame); else ticking = false;
+  };
   const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  const measure = () => { layouts.forEach((f) => f()); tick(); };
+  measure();
   addEventListener('scroll', tick, { passive: true });
-  addEventListener('resize', tick);
-  addEventListener('load', tick);
-  frame();
+  let wait;
+  new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(measure, 120); }).observe(document.body);
+
+  // Animasi latar dan logo hanya berjalan saat bagiannya terlihat
+  const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+  $$('.clients').forEach((el) => live.observe(el));
+  $$('.mesh').forEach((m) => {
+    const box = m.parentElement;
+    live.observe(box);
+    if (!motion || !matchMedia('(hover:hover)').matches) return;
+    let queued = false;
+    box.addEventListener('pointermove', (e) => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        m.firstElementChild.style.translate = `${(x * 220).toFixed()}px ${(y * 160).toFixed()}px`;
+        m.lastElementChild.style.translate = `${(x * -170).toFixed()}px ${(y * -130).toFixed()}px`;
+      });
+    }, { passive: true });
+  });
 
   if (motion && 'IntersectionObserver' in window) {
     // Kartu dan foto muncul bergantian
@@ -258,7 +281,7 @@
         e.target.style.setProperty('--d', Math.min(i++, 5) * 80 + 'ms');
         e.target.classList.add('in');
         show.unobserve(e.target);
-        setTimeout(() => e.target.classList.remove('rise', 'unveil', 'in'), 2000);
+        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'unveil', 'in'), 2000);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     const later = (sel, cls) => $$(sel).forEach((el) => {
@@ -268,6 +291,7 @@
     });
     later('.head:not(.center),.tile,.post,.points>li,.unit,.doc,.steps>li,.timeline>li,.people li,.numbers div,.figures div,.group>div,.fold,.cta-text,.gallery button,.callout,.big-quote', 'rise');
     later('.photo img,.cta-photo img,.about-photo', 'unveil');
+    $$('[data-fill]').forEach((el) => show.observe(el));
 
     // Angka menghitung naik; teks aslinya selalu dikembalikan di akhir
     const count = new IntersectionObserver((list) => list.forEach((e) => {
@@ -285,63 +309,4 @@
     }), { threshold: .5 });
     $$('[data-count],.numbers dd').forEach((el) => count.observe(el));
   }
-
-  // Gradasi hidup (WebGL). Kalau tidak didukung, latar CSS di .mesh yang tampil.
-  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const FRAG = `precision highp float;uniform vec2 r,m;uniform float t;uniform vec3 a,b,c,d;
-void main(){vec2 uv=gl_FragCoord.xy/r,p=uv*vec2(r.x/r.y,1.)*1.15,q=p-m*vec2(r.x/r.y,1.)*1.15;
-p+=q*exp(-dot(q,q)*3.)*.55;
-for(float i=1.;i<4.;i++){p.x+=.42/i*sin(i*1.7*p.y+t*.5+i*1.4);p.y+=.36/i*cos(i*1.5*p.x+t*.42+i);}
-float x=.5+.5*sin(p.x*1.5+p.y),y=.5+.5*cos(p.y*1.9-p.x*.8);
-vec3 o=mix(a,b,smoothstep(.15,.9,x));o=mix(o,c,smoothstep(.5,1.,y)*.85);o=mix(o,d,smoothstep(.45,.95,x*(1.-y)));
-o+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/160.;gl_FragColor=vec4(o,1.);}`;
-  const PALETTE = {
-    light: ['#ffffff', '#e4f5da', '#b9e4a6', '#f5e4b4'],
-    dark: ['#04301a', '#065c30', '#0c7a3d', '#3f7a2c'],
-  };
-  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  $$('.mesh').forEach((cv) => {
-    const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-    if (!gl) return;
-    const prog = gl.createProgram();
-    [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(([type, src]) => {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      gl.attachShader(prog, sh);
-    });
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.bindAttribLocation(prog, 0, 'p');
-    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
-    const u = Object.fromEntries(['r', 'm', 't', 'a', 'b', 'c', 'd'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    PALETTE[cv.dataset.mesh].forEach((h, i) => gl.uniform3fv(u['abcd'[i]], rgb(h)));
-    const mouse = [.75, .6], aim = [.75, .6];
-    cv.parentElement.addEventListener('pointermove', (e) => {
-      const r = cv.getBoundingClientRect();
-      aim[0] = (e.clientX - r.left) / r.width;
-      aim[1] = 1 - (e.clientY - r.top) / r.height;
-    }, { passive: true });
-    const draw = (t) => {
-      // Resolusi rendah sudah cukup: gradasi halus, beban GPU kecil.
-      const w = Math.max(2, Math.round(cv.clientWidth * .4)), h = Math.max(2, Math.round(cv.clientHeight * .4));
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-      mouse.forEach((v, i) => { mouse[i] = v + (aim[i] - v) * .05; });
-      gl.uniform2f(u.r, w, h);
-      gl.uniform2f(u.m, mouse[0], mouse[1]);
-      gl.uniform1f(u.t, t / 1000 + 8);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    if (!motion) { draw(0); addEventListener('resize', () => draw(0)); return; }
-    let on = false, last = 0;
-    const loop = (t) => { if (!on) return; if (t - last > 30) { last = t; draw(t); } requestAnimationFrame(loop); };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !on) { on = true; requestAnimationFrame(loop); } else if (!e.isIntersecting) on = false;
-    }).observe(cv);
-    draw(0);
-  });
 })();

@@ -109,4 +109,15 @@ class PublicSiteTest extends TestCase
         }
         $this->post('/hubungi-pcs', [])->assertStatus(429);
     }
+
+    public function test_data_terstruktur_untuk_google_valid(): void
+    {
+        foreach (['/', '/profil-pcs', '/katalog-sewa-alat-berat', Post::first()->url] as $url) {
+            preg_match_all('~<script type="application/ld\+json">(.*?)</script>~s', $this->get($url)->getContent(), $m);
+            $this->assertNotEmpty($m[1], $url);
+            foreach ($m[1] as $json) {
+                $this->assertSame('https://schema.org', json_decode($json, true)['@context'] ?? null, $url);
+            }
+        }
+    }
 }

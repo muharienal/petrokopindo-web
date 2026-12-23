@@ -8,6 +8,7 @@
   <div class="head" style="margin-bottom:0"><div class="chips" role="group" aria-label="Saring jenis alat"><button class="chip" data-filter="" aria-pressed="true">Semua</button>@foreach ($cats as $c)<button class="chip" data-filter="{{ $c }}" aria-pressed="false">{{ $c }}</button>@endforeach</div><p id="unit-count" role="status">{{ $products->count() }} unit</p></div>
   <div class="units">@foreach ($products as $unit)@include('partials.unit')@endforeach</div>
 </div>
+@include('partials.picker')
 @if ($page->sections)<div class="air"><div class="wrap section">@include('partials.sections', ['sections' => $page->sections])</div></div>@endif
 @include('partials.cta', ['cta' => $page->cta, 'service' => 'Persewaan Alat Berat'])
 @endsection

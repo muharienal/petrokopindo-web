@@ -48,6 +48,8 @@ class ImageStore
         $path = now()->format('Y/m').'/'.Str::limit($name, 80, '').'-'.Str::lower(Str::random(6)).'.webp';
         Storage::disk('media')->put($path, $binary);
 
+        Thumbs::make($path);
+
         return Media::create([
             'path' => $path,
             'alt' => Str::headline($name),

@@ -3,11 +3,11 @@
 @section('description', (string) ($page->meta_description))
 @php $d = $page->data ?? []; $stages = $d['stages'] ?? []; @endphp
 @push('head')
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => setting('site_name'), 'alternateName' => 'PCS', 'url' => url('/'), 'logo' => url(media(setting('logo'))), 'foundingDate' => '1990-04-18', 'telephone' => setting('phone'), 'email' => setting('email'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Raya Roomo No. 242', 'addressLocality' => 'Gresik', 'addressRegion' => 'Jawa Timur', 'postalCode' => '61151', 'addressCountry' => 'ID'], 'sameAs' => array_values(array_filter([setting('instagram'), setting('youtube'), setting('facebook'), setting('linkedin')]))], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Organization', 'name' => setting('site_name'), 'alternateName' => 'PCS', 'url' => url('/'), 'logo' => url(media(setting('logo'))), 'foundingDate' => '1990-04-18', 'telephone' => setting('phone'), 'email' => setting('email'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Raya Roomo No. 242', 'addressLocality' => 'Gresik', 'addressRegion' => 'Jawa Timur', 'postalCode' => '61151', 'addressCountry' => 'ID'], 'sameAs' => array_values(array_filter([setting('instagram'), setting('youtube'), setting('facebook'), setting('linkedin')]))], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
 <section class="hero">
-  <canvas class="mesh" data-mesh="light" aria-hidden="true"></canvas>
+  <div class="mesh light" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap hero-text">
     <h1 data-lines>{{ $d['hero_title'] ?? $page->title }}</h1>
     <div class="hero-row">
@@ -18,7 +18,7 @@
       </div>
     </div>
   </div>
-  @if (!empty($d['hero_image']))<div class="hero-photo" data-expand><img src="{{ media($d['hero_image']) }}" alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high"></div>@endif
+  @if (!empty($d['hero_image']))<div class="hero-photo" data-expand><img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high"></div>@endif
 </section>
 
 <section class="section">
@@ -28,23 +28,21 @@
       <p class="statement" data-fill>{{ $d['intro_text'] ?? '' }}</p>
       <a class="btn btn-line" href="/profil-pcs">Profil Petrokopindo</a>
     </div>
-    @if (!empty($d['intro_image']))<div class="about-photo"><img src="{{ media($d['intro_image']) }}" alt="Insan PCS, gedung PCS, dan armada alat berat" loading="lazy"></div>@endif
+    @if (!empty($d['intro_image']))<div class="about-photo"><img {!! pic($d['intro_image'], '(max-width:900px) 92vw, 520px') !!} alt="Insan PCS, gedung PCS, dan armada alat berat" loading="lazy"></div>@endif
   </div>
   @if (!empty($d['stats']))<dl class="wrap figures">@foreach ($d['stats'] as $st)<div><dt>{{ $st['label'] }}</dt><dd data-count>{{ $st['value'] }}</dd></div>@endforeach</dl>@endif
 </section>
 
-<section class="section-services">
+<section class="services section" data-stage>
   <div class="wrap head"><h2>Bisnis kami</h2><a class="more" href="/layanan-pcs">Semua layanan</a></div>
-  <div class="wrap panels">
+  <ul class="wrap stage">
     @foreach ($services as $item)
-      <a class="panel {{ $loop->first ? 'on' : '' }}" href="{{ $item->url }}">
-        @if ($item->image)<img src="{{ media($item->image) }}" alt="" loading="lazy">@endif
-        <span class="panel-side" aria-hidden="true">{{ $item->title }}</span>
-        <span class="panel-text"><strong>{{ $item->title }}</strong><span>{{ $item->summary }}</span></span>
-        <span class="panel-go" aria-hidden="true">{{ icon('arrow-up-right', 22) }}</span>
-      </a>
+      <li class="{{ $loop->first ? 'on' : '' }}">
+        <a href="{{ $item->url }}">{{ icon($item->icon, 40) }}<strong>{{ $item->title }}</strong><span class="go">{{ icon('arrow-up-right', 22) }}</span></a>
+        <div class="shot">@if ($item->image)<img {!! pic($item->image, '(max-width:900px) 84vw, 640px') !!} alt="" loading="lazy">@endif<p>{{ $item->summary }}</p></div>
+      </li>
     @endforeach
-  </div>
+  </ul>
 </section>
 
 @if ($stages)
@@ -63,15 +61,16 @@
   <div class="route-stage">
     <div class="wrap head center"><h2>{{ $d['flow_title'] ?? '' }}</h2><p class="lead">{{ $d['flow_text'] ?? '' }}</p></div>
     <div class="wrap route-map">
-      <svg viewBox="0 0 1200 340" aria-hidden="true">
+      <svg viewBox="0 0 1200 340" aria-hidden="true"><path class="route-base" d="{{ $line }}"/></svg>
+      <div class="route-clip" aria-hidden="true"><div><svg viewBox="0 0 1200 340">
         <defs><linearGradient id="rute" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#077039"/><stop offset=".6" stop-color="#5ebb47"/><stop offset="1" stop-color="#ce9a2f"/></linearGradient></defs>
-        <path class="route-base" d="{{ $line }}"/><path class="route-done" d="{{ $line }}"/>
-      </svg>
-      <span class="truck" aria-hidden="true">{{ icon('truck', 30) }}</span>
+        <path class="route-done" d="{{ $line }}"/>
+      </svg></div></div>
+      <span class="truck" aria-hidden="true">{{ icon('truck', 34) }}</span>
       <ol>
         @foreach ($stages as $st)
           <li style="--x:{{ round($px($loop->index) / 12, 3) }}%;--y:{{ round($py($loop->index) / 3.4, 3) }}%" data-x="{{ round($px($loop->index), 1) }}">
-            @if (!empty($st['image']))<span><img src="{{ media($st['image']) }}" alt="" loading="lazy"></span>@endif
+            <span class="stop">@if (!empty($st['image']))<img src="{{ media($st['image']) }}" alt="" loading="lazy">@else{{ icon($st['icon'] ?? null, 60) }}@endif</span>
             <h3>{{ $st['title'] }}</h3>
           </li>
         @endforeach
@@ -81,38 +80,12 @@
 </section>
 @endif
 
-@if ($forklifts->isNotEmpty())
-<section class="section picker" data-picker>
-  <div class="wrap picker-grid">
-    <div>
-      <h2><label for="beban">{{ ($d['picker_title'] ?? '') ?: 'Berapa berat muatan Anda?' }}</label></h2>
-      <output class="load" for="beban"><b data-load>4,0</b> ton</output>
-      <input type="range" id="beban" min="0.5" max="{{ $forklifts->last()['load'] }}" step="0.1" value="4" aria-describedby="beban-teks">
-      <div class="ticks" aria-hidden="true"><span>0,5 ton</span><span>{{ str_replace('.', ',', $forklifts->last()['load']) }} ton</span></div>
-      <p id="beban-teks">{{ $d['picker_text'] ?? '' }}</p>
-    </div>
-    <div class="picker-view">
-      @foreach ($forklifts as $f)
-        <article class="pick" data-max="{{ $f['load'] }}" @if (! $loop->first) hidden @endif>
-          <span class="pick-size" aria-hidden="true">{{ $f['page']->data['capacity'] ?? '' }}</span>
-          <img src="{{ media($f['page']->image) }}" alt="{{ $f['page']->title }}" loading="lazy">
-          <div class="pick-info">
-            <h3>{{ preg_replace('/^Sewa /', '', $f['page']->title) }}</h3>
-            <div class="btns"><a class="btn btn-sm" href="/minta-penawaran?layanan={{ rawurlencode($f['page']->title) }}">Minta penawaran</a><a class="btn btn-line btn-sm" href="{{ $f['page']->url }}">Lihat detail</a></div>
-          </div>
-        </article>
-      @endforeach
-    </div>
-  </div>
-</section>
-@endif
-
 @if ($certificates->isNotEmpty())
 <section class="band">
-  <canvas class="mesh" data-mesh="dark" aria-hidden="true"></canvas>
+  <div class="mesh dark" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap band-grid">
     <div><h2>{{ $d['cert_title'] ?? '' }}</h2><p>{{ $d['cert_text'] ?? '' }}</p><div class="btns"><a class="btn btn-white" href="/sertifikat-iso">Lihat sertifikasi</a><a class="btn btn-glass" href="/legalitas-pcs">Legalitas</a></div></div>
-    <div class="fan">@foreach ($certificates->take(3) as $c)<a href="{{ route('download', $c) }}" target="_blank"><img src="{{ media($c->image) }}" alt="Buka sertifikat" loading="lazy"><span>{{ $c->title }}</span></a>@endforeach</div>
+    <div class="fan">@foreach ($certificates->take(3) as $c)<a href="{{ route('download', $c) }}" target="_blank"><img {!! pic($c->image, '280px') !!} alt="Buka sertifikat" loading="lazy"><span>{{ $c->title }}</span></a>@endforeach</div>
   </div>
 </section>
 @endif

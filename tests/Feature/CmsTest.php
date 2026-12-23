@@ -89,7 +89,7 @@ class CmsTest extends TestCase
         $keys = ['page' => 'halaman', 'service' => 'layanan', 'solution' => 'solusi'];
         foreach (Page::whereIn('type', array_keys($keys))->where('path', '!=', '/')->get() as $page) {
             $before = html_entity_decode(strip_tags($this->get($page->url)->getContent()));
-            $this->put("/admin/{$keys[$page->type]}/$page->id", $this->payload($page, ['hero_image' => $page->hero_image, 'card_image' => $page->card_image, 'icon' => $page->icon, 'meta_title' => $page->meta_title, 'meta_description' => $page->meta_description]))
+            $this->put("/admin/{$keys[$page->type]}/$page->id", $this->payload($page, ['data__picker_title' => $page->data['picker_title'] ?? '', 'data__picker_text' => $page->data['picker_text'] ?? '', 'hero_image' => $page->hero_image, 'card_image' => $page->card_image, 'icon' => $page->icon, 'meta_title' => $page->meta_title, 'meta_description' => $page->meta_description]))
                 ->assertSessionHasNoErrors()->assertRedirect();
             $after = html_entity_decode(strip_tags($this->get($page->url)->getContent()));
             $squash = fn ($t) => preg_replace('/\s+/u', ' ', $t);

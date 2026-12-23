@@ -48,12 +48,12 @@
      {
       "title": "Proyek Pengelolaan Limbah B3",
       "text": "<p>PCS mendukung pelaksanaan pekerjaan pengelolaan limbah B3 melalui koordinasi sumber daya, tenaga kerja, peralatan, dan aktivitas operasional di lapangan.</p><p>Setiap pekerjaan dirancang dengan mempertimbangkan jenis aktivitas, kondisi lokasi, volume pekerjaan, serta kebutuhan keselamatan dan lingkungan.</p>",
-      "icon": "flask-conical"
+      "icon": "biohazard"
      },
      {
       "title": "Angkutan Limbah B3",
       "text": "<p>Kegiatan pengangkutan merupakan bagian penting dalam rantai pengelolaan limbah B3. PCS mendukung kebutuhan angkutan dalam pelaksanaan proyek dengan memperhatikan kesiapan operasional, <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">keselamatan kerja</a>, dan koordinasi perjalanan.</p>",
-      "icon": "truck"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Penanganan dan Pemindahan",
@@ -63,7 +63,7 @@
      {
       "title": "Dukungan Operasional Proyek",
       "text": "<p>Untuk pekerjaan dengan kebutuhan yang lebih kompleks, PCS dapat mendukung koordinasi berbagai aktivitas logistik dan operasional agar proses pekerjaan berjalan lebih efektif dan terintegrasi.</p>",
-      "icon": "circle-check"
+      "icon": "crane"
      }
     ]
    },
@@ -90,7 +90,8 @@
      },
      {
       "title": "Pengangkutan",
-      "text": ""
+      "text": "",
+      "icon": "truck-tronton"
      },
      {
       "title": "Koordinasi Proyek",
@@ -116,7 +117,7 @@
      {
       "title": "Operasional Terencana",
       "text": "<p>Pekerjaan disusun berdasarkan kondisi dan kebutuhan proyek.</p>",
-      "icon": "circle-check"
+      "icon": "calendar-check"
      },
      {
       "title": "Berorientasi K3L",
@@ -126,7 +127,7 @@
      {
       "title": "Dukungan Sumber Daya",
       "text": "<p>Kegiatan didukung oleh personel, armada, dan peralatan sesuai kebutuhan pekerjaan.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      }
     ]
    },
@@ -138,12 +139,12 @@
      {
       "title": "Solusi Terintegrasi",
       "text": "<p>Kebutuhan pengangkutan dan aktivitas operasional dapat dikoordinasikan dalam satu rangkaian layanan.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Berbasis Kebutuhan Industri",
       "text": "<p>PCS memahami bahwa setiap proyek memiliki karakteristik, lokasi, dan kebutuhan yang berbeda.</p>",
-      "icon": "circle-check"
+      "icon": "factory"
      }
     ]
    },
@@ -177,7 +178,7 @@
   ],
   "type": "solution",
   "sort": 5,
-  "icon": "flask-conical",
+  "icon": "biohazard",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "angkutan-limbah-b3-medis-petrokopindo.webp",
   "summary": "Penanganan dan pengangkutan limbah B3 yang terencana dan berorientasi K3L.",
@@ -215,12 +216,12 @@
      {
       "title": "Persewaan Alat Berat",
       "text": "<p>Dukungan alat berat menjadi bagian penting dalam berbagai aktivitas proyek. PCS menyediakan solusi <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a> untuk membantu pekerjaan seperti pemindahan material, loading dan unloading, pekerjaan area, serta aktivitas operasional lainnya.</p><p>Pilihan unit dapat disesuaikan dengan kebutuhan pekerjaan, kapasitas, lokasi, dan karakter material yang ditangani.</p>",
-      "icon": "construction"
+      "icon": "excavator"
      },
      {
       "title": "Angkutan dan Transportasi Industri",
       "text": "<p>Mobilitas material membutuhkan armada yang siap mendukung alur kerja proyek. PCS menyediakan <a href=\"/layanan-pcs/jasa-angkutan-truk\">jasa angkutan truk</a> untuk membantu pemindahan barang, material, dan kebutuhan operasional industri dari satu lokasi ke lokasi lainnya.</p><p>Perencanaan rute dan pengaturan operasional dilakukan dengan mempertimbangkan kebutuhan waktu, kapasitas muatan, serta kondisi lapangan.</p>",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Material Handling",
@@ -230,7 +231,7 @@
      {
       "title": "Dukungan Mobile Bagging Unit (MBU)",
       "text": "<p>Aktivitas pengantongan membutuhkan koordinasi antara material, peralatan, operator, dan distribusi. PCS memiliki solusi <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan dan Mobile Bagging Unit (MBU)</a> yang dapat mendukung proses penanganan produk sesuai kebutuhan operasional.</p><p>Integrasi antara bagging, handling, storage, dan transportasi membantu memperlancar rangkaian proses dari fasilitas hingga titik distribusi.</p>",
-      "icon": "package"
+      "icon": "bagging"
      },
      {
       "title": "Pergudangan dan Distribusi",
@@ -240,7 +241,7 @@
      {
       "title": "Proyek Operasional yang Terintegrasi",
       "text": "<p>Efisiensi proyek dapat dicapai ketika setiap tahapan pekerjaan saling terhubung. PCS mengintegrasikan kebutuhan operasional melalui alur <strong>bongkar → handling → bagging → storage → transport → distribusi</strong> sesuai karakter proyek dan kebutuhan pelanggan.</p><p>Pendekatan tersebut membantu mengurangi hambatan koordinasi di lapangan. Selain itu, pengelolaan sumber daya yang lebih terarah dapat mendukung produktivitas dan ketepatan pelaksanaan pekerjaan</p>",
-      "icon": "route"
+      "icon": "puzzle"
      }
     ]
    },
@@ -257,7 +258,7 @@
   ],
   "type": "solution",
   "sort": 4,
-  "icon": "hard-hat",
+  "icon": "crane",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "proyek-operasional-logistik-industri.webp",
   "summary": "Alat, armada, dan tenaga lapangan yang dikoordinasikan untuk proyek industri.",
@@ -308,12 +309,12 @@
      {
       "title": "Armada untuk kebutuhan industri",
       "text": "<p>Dengan dukungan operasional yang terencana.</p>",
-      "icon": "circle-check"
+      "icon": "truck-trailer"
      },
      {
       "title": "Pengelolaan transportasi terkoordinasi",
       "text": "<p>Untuk mendukung kelancaran distribusi.</p>",
-      "icon": "truck"
+      "icon": "route"
      },
      {
       "title": "Mengutamakan keselamatan kerja",
@@ -323,12 +324,12 @@
      {
       "title": "Mendukung ketepatan distribusi",
       "text": "<p>Sesuai kebutuhan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "timer"
      },
      {
       "title": "Didukung pengalaman di bidang logistik",
       "text": "<p>Untuk berbagai kebutuhan industri.</p>",
-      "icon": "shield-check"
+      "icon": "award"
      }
     ]
    },
@@ -367,7 +368,7 @@
   ],
   "type": "solution",
   "sort": 3,
-  "icon": "truck",
+  "icon": "truck-trailer",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "transportasi-industri-area-pergudangan-petrokopindo.webp",
   "summary": "Armada dan rute yang direncanakan sesuai karakter muatan dan jadwal Anda.",
@@ -407,7 +408,7 @@
      {
       "title": "Dukungan peralatan dan tenaga operasional",
       "text": "<p>Gudang yang baik tidak berhenti di ruang penyimpanan. Periksa ketersediaan forklift, wheel loader, dan operator berpengalaman untuk proses penerimaan, penataan, loading, dan unloading, karena ini menentukan kecepatan perputaran barang.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      },
      {
       "title": "Ketertiban pencatatan dan pengendalian stok",
@@ -533,7 +534,7 @@
      {
       "title": "Pemindahan Material dan Barang",
       "text": "<p>Proses pemindahan material membutuhkan peralatan dan metode kerja yang sesuai dengan jenis serta bobot material. PCS mendukung kebutuhan pemindahan material di area kerja agar proses handling dapat berjalan lebih efektif.</p>",
-      "icon": "forklift"
+      "icon": "arrows-out"
      },
      {
       "title": "Pengangkatan dan Penataan Material",
@@ -548,7 +549,7 @@
      {
       "title": "Loading dan Unloading",
       "text": "<p>Aktivitas bongkar muat membutuhkan koordinasi antara tenaga kerja, peralatan, dan area operasional. Solusi material handling PCS membantu mendukung proses loading dan unloading agar aliran material lebih tertata.</p>",
-      "icon": "forklift"
+      "icon": "truck-dump"
      }
     ]
    },
@@ -577,7 +578,7 @@
      {
       "title": "Solusi sesuai kebutuhan operasional",
       "text": "",
-      "icon": "circle-check"
+      "icon": "target"
      },
      {
       "title": "Dukungan peralatan untuk aktivitas material handling",
@@ -597,7 +598,7 @@
      {
       "title": "Dukungan operasional untuk kebutuhan industri",
       "text": "",
-      "icon": "circle-check"
+      "icon": "factory"
      }
     ]
    },
@@ -795,7 +796,7 @@
      {
       "title": "Safety First",
       "text": "<p>Mengutamakan Keselamatan</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Professional",
@@ -805,7 +806,7 @@
      {
       "title": "Innovative",
       "text": "<p>Mampu beradaptasi dengan perubahan-perubahan lingkungan dengan memberikan ide-ide dan terobosan baru</p>",
-      "icon": "circle-check"
+      "icon": "lightbulb"
      },
      {
       "title": "Synergis Team",
@@ -815,7 +816,7 @@
      {
       "title": "High Integrity",
       "text": "<p>Menempatkan kejujuran di atas segalanya</p>",
-      "icon": "route"
+      "icon": "scale"
      }
     ]
    },
@@ -993,22 +994,22 @@
      {
       "title": "Produktivitas material handling",
       "text": "<p>Kapasitas bucket hingga 3,0 m³ mendukung pekerjaan pemuatan dan pemindahan material dalam jumlah yang lebih besar.</p>",
-      "icon": "forklift"
+      "icon": "chart-up"
      },
      {
       "title": "Fleksibilitas operasional",
       "text": "<p>Wheel loader dapat digunakan untuk berbagai kebutuhan material handling di area proyek maupun industri.</p>",
-      "icon": "circle-check"
+      "icon": "arrows-out"
      },
      {
       "title": "Efisiensi pekerjaan",
       "text": "<p>Penggunaan alat berat membantu mengurangi ketergantungan pada proses pemindahan material secara manual.</p>",
-      "icon": "circle-check"
+      "icon": "timer"
      },
      {
       "title": "Mendukung kebutuhan proyek",
       "text": "<p>Unit dapat digunakan untuk pekerjaan yang membutuhkan proses loading, hauling jarak pendek, penataan, dan pemindahan material.</p>",
-      "icon": "circle-check"
+      "icon": "crane"
      }
     ]
    },
@@ -1068,6 +1069,7 @@
    ]
   },
   "hero_image": null,
+  "icon": "wheel-loader",
   "cta": {
    "title": "Butuh Sewa Wheel Loader 3,0 m³?",
    "text": "Kebutuhan wheel loader 3,0 meter kubik dapat disesuaikan dengan jenis pekerjaan, lokasi, serta karakter material yang akan ditangani. Hubungi PCS untuk mendapatkan informasi mengenai sewa wheel loader 3,0 m³ dan solusi alat berat yang sesuai dengan kebutuhan operasional Anda."
@@ -1558,17 +1560,17 @@
      {
       "title": "Kapasitas angkat",
       "text": "<p>Hingga 3 ton</p>",
-      "icon": "circle-check"
+      "icon": "weight"
      },
      {
       "title": "Fungsi",
       "text": "<p>Mengangkat dan memindahkan material</p>",
-      "icon": "circle-check"
+      "icon": "cog"
      },
      {
       "title": "Penggunaan",
       "text": "<p>Gudang, logistik, industri, proyek, bongkar muat</p>",
-      "icon": "circle-check"
+      "icon": "factory"
      },
      {
       "title": "Material Handling",
@@ -1578,7 +1580,7 @@
      {
       "title": "Layanan",
       "text": "<p><a href=\"/layanan-pcs/persewaan-alat-berat\">Sewa forklift</a></p>",
-      "icon": "circle-check"
+      "icon": "headset"
      },
      {
       "title": "Area Layanan",
@@ -1715,7 +1717,7 @@
      {
       "title": "Kesiapan alat",
       "text": "<p>Unit dipersiapkan untuk mendukung kebutuhan pekerjaan sesuai karakteristik operasional.</p>",
-      "icon": "circle-check"
+      "icon": "badge-check"
      },
      {
       "title": "Perawatan berkala",
@@ -1725,7 +1727,7 @@
      {
       "title": "Dukungan operasional",
       "text": "<p>Kebutuhan penggunaan wheel loader dapat dikomunikasikan berdasarkan lokasi, jenis pekerjaan, dan durasi proyek.</p>",
-      "icon": "circle-check"
+      "icon": "users"
      },
      {
       "title": "Keselamatan kerja",
@@ -1791,6 +1793,7 @@
    ]
   },
   "hero_image": null,
+  "icon": "wheel-loader",
   "cta": {
    "title": "Solusi Alat Berat untuk Kebutuhan Operasional",
    "text": "Butuh wheel loader 1,7 meter kubik untuk proyek atau kegiatan industri? Hubungi PT Petrokopindo Cipta Selaras untuk mendiskusikan kebutuhan sewa wheel loader dan solusi alat berat yang sesuai dengan pekerjaan Anda."
@@ -1865,7 +1868,7 @@
      {
       "title": "K3 pada Alat Berat",
       "text": "<p>Pengoperasian excavator, forklift, wheel loader, dan alat berat lainnya membutuhkan operator yang kompeten serta memahami prosedur keselamatan. Pemeriksaan kondisi unit sebelum bekerja juga menjadi bagian penting untuk memastikan peralatan siap digunakan.</p><p>Prinsip tersebut mendukung layanan <a href=\"/layanan-pcs/persewaan-alat-berat\"><strong>Persewaan Alat Berat PCS</strong></a>, khususnya untuk pekerjaan yang membutuhkan alat berat secara aman dan optimal.</p>",
-      "icon": "shield-check"
+      "icon": "excavator"
      },
      {
       "title": "K3 pada Pergudangan dan Material Handling",
@@ -1880,7 +1883,7 @@
      {
       "title": "K3 pada Perbengkelan & Perawatan Kendaraan",
       "text": "<p>Aktivitas perbengkelan memiliki risiko yang berkaitan dengan mesin, peralatan kerja, energi, serta material pendukung. Karena itu, lingkungan kerja perlu dikelola dengan prosedur keselamatan yang tepat.</p><p>Penerapan K3 mendukung kegiatan <a href=\"/layanan-pcs/perbengkelan-otomotif\"><strong>Perbengkelan Otomotif PCS</strong></a> agar proses perawatan dan perbaikan kendaraan dapat dilakukan secara aman, terkontrol, dan profesional.</p>",
-      "icon": "truck"
+      "icon": "wrench"
      }
     ]
    },
@@ -2129,7 +2132,7 @@
      {
       "title": "ISO 37001:2016",
       "text": "<p>Sistem manajemen anti penyuapan untuk ruang lingkup: bidang angkutan, alat berat, MBU dan pergudangan, perdagangan barang dan auto service, serta perdagangan jasa.</p>",
-      "icon": "ban"
+      "icon": "scale"
      }
     ],
     "outro": "<p>Ketiga standar tersebut menjadi bagian penting dalam pengelolaan kegiatan usaha PCS. Melalui penerapan sertifikat ISO PCS, perusahaan berupaya menjaga kualitas layanan, mengendalikan dampak lingkungan, dan meningkatkan keselamatan kerja.</p>"
@@ -2563,6 +2566,10 @@
   "template": "catalog",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Bandingkan kapasitas dan pilih unit yang sesuai dengan pekerjaan Anda.",
+  "data": {
+   "picker_title": "Berapa berat muatan Anda?",
+   "picker_text": "Geser untuk melihat forklift yang sanggup mengangkatnya. Ini rekomendasi awal, tim PCS memastikan unit yang tepat setelah tahu dimensi muatan dan kondisi lokasi."
+  },
   "type": "page",
   "sort": 0,
   "cta": {
@@ -2631,17 +2638,17 @@
      {
       "title": "Operator berpengalaman",
       "text": "<p>Operator bekerja sesuai prosedur K3.</p>",
-      "icon": "shield-check"
+      "icon": "steering"
      },
      {
       "title": "Harga kompetitif",
       "text": "<p>Anda mendapat penawaran sesuai kebutuhan nyata, tanpa spesifikasi berlebih.</p>",
-      "icon": "scale"
+      "icon": "coins"
      },
      {
       "title": "Layanan terpadu",
       "text": "<p>PCS juga menyediakan <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkutan truk</a> dan <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan</a>, jadi Anda cukup berurusan dengan satu vendor.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Lokasi dekat",
@@ -2675,7 +2682,7 @@
   ],
   "type": "service",
   "sort": 1,
-  "icon": "construction",
+  "icon": "excavator",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "sewa-alat-berat-wheel-loader-petrokopindo.webp",
   "summary": "Sewa forklift, wheel loader, dan excavator untuk mendukung material handling dan operasional industri.",
@@ -2726,7 +2733,7 @@
      {
       "title": "Armada andal",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Personel ahli",
@@ -2741,17 +2748,17 @@
      {
       "title": "Tarif kompetitif",
       "text": "",
-      "icon": "scale"
+      "icon": "coins"
      },
      {
       "title": "Menggunakan GPS",
       "text": "",
-      "icon": "map-pin"
+      "icon": "gps"
      },
      {
       "title": "Layanan pelanggan",
       "text": "",
-      "icon": "message-circle"
+      "icon": "headset"
      }
     ]
    },
@@ -2793,12 +2800,12 @@
      {
       "title": "Dump truck",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-dump"
      },
      {
       "title": "Wingbox Truck",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Engkel Truck",
@@ -2808,7 +2815,7 @@
      {
       "title": "Car Box",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-box"
      }
     ]
    },
@@ -2882,38 +2889,32 @@
      {
       "title": "Tronton",
       "text": "<p>Kapasitas 30 ton</p>",
-      "icon": "truck",
-      "icon_image": "engkel-truck-icon.webp"
+      "icon": "truck-tronton"
      },
      {
       "title": "Trailer",
       "text": "<p>Kapasitas 50 ton</p>",
-      "icon": "truck",
-      "icon_image": "trailer-icon.webp"
+      "icon": "truck-trailer"
      },
      {
       "title": "Dump truck",
       "text": "<p>Kapasitas 20 ton</p>",
-      "icon": "truck",
-      "icon_image": "dump-truck-icon.webp"
+      "icon": "truck-dump"
      },
      {
       "title": "Engkel truck",
       "text": "<p>Kapasitas 16,8 ton dan 8,4 ton</p>",
-      "icon": "truck",
-      "icon_image": "tronton-icon.webp"
+      "icon": "truck"
      },
      {
       "title": "Flatbed truck",
       "text": "<p>Kapasitas 30 ton</p>",
-      "icon": "truck",
-      "icon_image": "flatbed-truck-icon.webp"
+      "icon": "truck-flatbed"
      },
      {
       "title": "Bucket",
       "text": "<p>Kapasitas 10 ton</p>",
-      "icon": "truck",
-      "icon_image": "bucket-icon.webp"
+      "icon": "bucket"
      }
     ]
    },
@@ -2925,37 +2926,37 @@
      {
       "title": "Unit banyak dan berusia di bawah 5 tahun",
       "text": "<p>Kami lebih mudah memenuhi permintaan Anda, termasuk saat jadwal padat.</p>",
-      "icon": "circle-check"
+      "icon": "truck-tronton"
      },
      {
       "title": "Perawatan preventif oleh mekanik ahli dan berpengalaman",
       "text": "<p>Armada siap beroperasi.</p>",
-      "icon": "shield-check"
+      "icon": "wrench"
      },
      {
       "title": "Armada dilengkapi sistem GPS",
       "text": "<p>Anda dan tim kami memantau perjalanan.</p>",
-      "icon": "circle-check"
+      "icon": "gps"
      },
      {
       "title": "Keur (Uji Kendaraan Bermotor) yang berlaku",
       "text": "<p>Setiap unit memenuhi syarat jalan.</p>",
-      "icon": "circle-check"
+      "icon": "clipboard-list"
      },
      {
       "title": "Prioritas keselamatan dan kesehatan kerja (K3)",
       "text": "<p>Di setiap kegiatan operasional.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Jangkauan luas",
       "text": "<p>Kami berpengalaman melayani angkutan jalur darat di seluruh Jawa, Sumatra, dan Kalimantan.</p>",
-      "icon": "circle-check"
+      "icon": "globe"
      },
      {
       "title": "Harga kompetitif dan fleksibel",
       "text": "<p>Kami menyesuaikan layanan dengan kebutuhan Anda.</p>",
-      "icon": "scale"
+      "icon": "coins"
      }
     ],
     "outro": ""
@@ -3043,7 +3044,7 @@
   ],
   "type": "service",
   "sort": 2,
-  "icon": "truck",
+  "icon": "truck-tronton",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "jasa-angkutan-truk-aman-petrokopindo.webp",
   "summary": "Tronton, trailer, dump truck, dan armada lain untuk pengangkutan dan distribusi barang industri.",
@@ -3143,22 +3144,22 @@
      {
       "title": "Barang elektrikal",
       "text": "<p>Kami menyediakan barang elektrikal untuk menunjang peralatan dan fasilitas operasional Anda.</p>",
-      "icon": "boxes"
+      "icon": "plug"
      },
      {
       "title": "Consumables",
       "text": "<p>Kami menjual minyak, gas, kapur (limestone), pedel, dan consumables lainnya agar kegiatan produksi tidak terhenti.</p>",
-      "icon": "circle-check"
+      "icon": "package"
      },
      {
       "title": "Pupuk Petroganik",
       "text": "<p>Kami memasok pupuk Petroganik untuk kebutuhan budidaya tanaman.</p>",
-      "icon": "circle-check"
+      "icon": "grains"
      },
      {
       "title": "Jasa pendukung",
       "text": "<p>Kami juga mengerjakan reparasi struktur bodi, penggantian wire, rewinding motor, serta perawatan preventive dan corrective.</p>",
-      "icon": "circle-check"
+      "icon": "handshake"
      }
     ],
     "outro": "<p>Barang yang Anda cari tidak ada dalam daftar ini? Tanyakan langsung kepada tim kami. Kami akan memeriksa ketersediaannya melalui jaringan supply kami.</p>"
@@ -3171,7 +3172,7 @@
      {
       "title": "Keselamatan kerja menjadi prioritas",
       "text": "<p>Tim kami menerapkan standar K3 di setiap pekerjaan, sehingga proses berjalan aman di lokasi Anda</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "SDM profesional dan berintegritas",
@@ -3181,7 +3182,7 @@
      {
       "title": "Layanan responsif",
       "text": "<p>Kami merespons permintaan Anda dengan cepat agar kebutuhan operasional tetap terpenuhi.</p>",
-      "icon": "clock"
+      "icon": "zap"
      },
      {
       "title": "Barang berkualitas",
@@ -3191,12 +3192,12 @@
      {
       "title": "Jaringan supply luas",
       "text": "<p>Kami bekerja sama dengan pemasok terpercaya, sehingga kami dapat memenuhi berbagai permintaan barang.</p>",
-      "icon": "boxes"
+      "icon": "globe"
      },
      {
       "title": "Sesuai kebutuhan pelanggan",
       "text": "<p>Kami mampu memenuhi permintaan yang tidak standar.</p>",
-      "icon": "circle-check"
+      "icon": "target"
      }
     ]
    },
@@ -3227,7 +3228,7 @@
   ],
   "type": "service",
   "sort": 5,
-  "icon": "boxes",
+  "icon": "shopping-cart",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "perdagangan-umum-petrokopindo.webp",
   "summary": "Penyediaan barang dan jasa untuk menunjang kegiatan operasional perusahaan.",
@@ -3265,20 +3266,17 @@
      {
       "title": "Angkutan Bahan Berbahaya & Beracun (B3)",
       "text": "<p><strong>Pertama</strong>, kami mengangkut B3 dengan prosedur operasional yang aman dan andal.</p>",
-      "icon": "truck",
-      "icon_image": "truck.webp"
+      "icon": "biohazard"
      },
      {
       "title": "Angkutan Barang tambang – galian c",
       "text": "<p><strong>Kedua</strong>, kami mendistribusikan pasir, batu, dan material konstruksi.</p>",
-      "icon": "truck",
-      "icon_image": "truck-1.webp"
+      "icon": "mountains"
      },
      {
       "title": "Jasa kontraktor / konstruksi",
       "text": "<p><strong>Ketiga</strong>, kami mendukung pembangunan, renovasi, dan pengembangan fasilitas industri.</p>",
-      "icon": "truck",
-      "icon_image": "engineer.webp"
+      "icon": "crane"
      }
     ]
    },
@@ -3290,26 +3288,22 @@
      {
       "title": "Dump Truck",
       "text": "",
-      "icon": "truck",
-      "icon_image": "dump-truck.webp"
+      "icon": "truck-dump"
      },
      {
       "title": "Wing Box",
       "text": "",
-      "icon": "truck",
-      "icon_image": "delivery-truck.webp"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Engkel Box",
       "text": "",
-      "icon": "truck",
-      "icon_image": "delivery-truck-1.webp"
+      "icon": "truck"
      },
      {
       "title": "Mobil Box",
       "text": "",
-      "icon": "truck",
-      "icon_image": "delivery-truck-2.webp"
+      "icon": "truck-box"
      }
     ]
    },
@@ -3326,12 +3320,12 @@
      {
       "title": "Perencanaan sebelum pelaksanaan",
       "text": "<p><strong>Sebelum</strong> bekerja, kami mengidentifikasi kebutuhan, menyusun rencana, dan mengoordinasikan pelaksanaan di lapangan.</p>",
-      "icon": "circle-check"
+      "icon": "blueprint"
      },
      {
       "title": "Armada beragam",
       "text": "<p><strong>Selain itu</strong>, kami menyiapkan dump truck, wing box, engkel box, dan mobil box sesuai karakter muatan.</p>",
-      "icon": "circle-check"
+      "icon": "truck-tronton"
      },
      {
       "title": "Tim kompeten",
@@ -3387,11 +3381,13 @@
      },
      {
       "title": "Pengangkutan",
-      "text": "<p>Tim kami melaksanakan pengangkutan dan memantau perjalanan sampai lokasi tujuan.</p>"
+      "text": "<p>Tim kami melaksanakan pengangkutan dan memantau perjalanan sampai lokasi tujuan.</p>",
+      "icon": "truck-tronton"
      },
      {
       "title": "Evaluasi",
-      "text": "<p>Kami memeriksa hasil pekerjaan bersama Anda dan menjaga kualitas layanan berikutnya.</p>"
+      "text": "<p>Kami memeriksa hasil pekerjaan bersama Anda dan menjaga kualitas layanan berikutnya.</p>",
+      "icon": "clipboard-list"
      }
     ],
     "outro": ""
@@ -3404,7 +3400,7 @@
   ],
   "type": "service",
   "sort": 4,
-  "icon": "flask-conical",
+  "icon": "truck-wingbox",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo.webp",
   "summary": "Dukungan pelaksanaan proyek dan layanan angkutan limbah B3 sesuai kebutuhan operasional industri.",
@@ -3471,44 +3467,37 @@
      {
       "title": "Bongkar pelabuhan",
       "text": "<p>Membongkar barang dari kapal ke armada</p>",
-      "icon": "ship",
-      "icon_image": "port.webp"
+      "icon": "ship"
      },
      {
       "title": "Pengangkutan",
       "text": "<p>Mengangkut barang dari pelabuhan ke gudang</p>",
-      "icon": "truck",
-      "icon_image": "delivery-truck.webp"
+      "icon": "truck-tronton"
      },
      {
       "title": "Bongkar muat/handling",
       "text": "<p>Pembongkaran dan pemuatan dari dan ke atas armada (anak perusahaan Pelindo)</p>",
-      "icon": "forklift",
-      "icon_image": "forklift.webp"
+      "icon": "forklift"
      },
      {
       "title": "Sewa gudang",
       "text": "<p>Persewaan gudang beserta sarana &amp; prasarananya</p>",
-      "icon": "warehouse",
-      "icon_image": "warehouse.webp"
+      "icon": "warehouse"
      },
      {
       "title": "Pengelolaan gudang",
       "text": "<p>Pengelolaan administrasi stok, penyimpanan dan pengamanan</p>",
-      "icon": "warehouse",
-      "icon_image": "inventory.webp"
+      "icon": "clipboard-list"
      },
      {
       "title": "Pengantongan",
       "text": "<p>Pengantongan curah</p>",
-      "icon": "package",
-      "icon_image": "fertilizer.webp"
+      "icon": "bagging"
      },
      {
       "title": "Bag coding",
       "text": "<p>Pemberian kode / barcode pada kantong</p>",
-      "icon": "package",
-      "icon_image": "promo.webp"
+      "icon": "barcode"
      }
     ]
    },
@@ -3520,26 +3509,22 @@
      {
       "title": "Mesin MBU (Mobile Bagging Unit)",
       "text": "<p>8 unit</p>",
-      "icon": "package",
-      "icon_image": "packing.webp"
+      "icon": "bagging"
      },
      {
       "title": "Mesin bag coding",
       "text": "<p>4 unit</p>",
-      "icon": "barcode",
-      "icon_image": "machine.webp"
+      "icon": "qr"
      },
      {
       "title": "Alat berat",
       "text": "<p>Sarana pendukung</p>",
-      "icon": "construction",
-      "icon_image": "vehicle.webp"
+      "icon": "wheel-loader"
      },
      {
       "title": "Angkutan",
       "text": "<p>Sarana pendukung</p>",
-      "icon": "truck",
-      "icon_image": "delivery-truck.webp"
+      "icon": "truck"
      }
     ]
    },
@@ -3551,32 +3536,32 @@
      {
       "title": "Kapasitas pengantongan yang jelas",
       "text": "<p>Setiap unit MBU mampu mengantongi hingga 500 ton per hari, <strong>sehingga</strong> 8 unit mesin siap beroperasi sesuai target volume Anda.</p>",
-      "icon": "package"
+      "icon": "gauge"
      },
      {
       "title": "Satu layanan, tanpa banyak vendor",
       "text": "<p>Bongkar pelabuhan, <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkut</a>, gudang, kantong, bag coding, dan distribusi berada dalam satu koordinasi. <strong>Dengan begitu,</strong> Anda tidak perlu mengatur banyak vendor sekaligus.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Pengalaman di lingkungan pelabuhan",
       "text": "<p>PCS telah bekerja sama dengan PT Pelabuhan Indonesia (Group), <strong>sedangkan</strong> anak perusahaan Pelindo menangani pembongkaran.</p>",
-      "icon": "shield-check"
+      "icon": "anchor"
      },
      {
       "title": "Prioritas keselamatan kerja",
       "text": "<p>PCS menjalankan operasional dengan <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">standar K3</a> melalui SDM berpengalaman. <strong>Selain itu,</strong> PCS telah memiliki <a href=\"/sertifikat-iso\">sertifikat ISO</a>.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Peralatan lengkap",
       "text": "<p>PCS memiliki <a href=\"/layanan-pcs/persewaan-alat-berat\">alat berat</a> dan armada angkutan sendiri, <strong>sehingga</strong> kami dapat mendukung operasional Anda secara langsung.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      },
      {
       "title": "Pelacakan stok yang lebih rapi",
       "text": "<p>Bag coding (kode atau barcode pada kantong) memudahkan identifikasi dan administrasi stok. <strong>Dengan demikian,</strong> Anda lebih mudah memantau stok.</p>",
-      "icon": "clipboard-list"
+      "icon": "barcode"
      }
     ]
    },
@@ -3640,32 +3625,32 @@
      {
       "title": "Bertumbuh dan Berkembang",
       "text": "<p>Lingkungan kerja yang mendorong peningkatan kompetensi, pengetahuan, dan kemampuan setiap insan perusahaan.</p>",
-      "icon": "package"
+      "icon": "sprout"
      },
      {
       "title": "Mengutamakan Keselamatan",
       "text": "<p>Keselamatan dan kesehatan kerja menjadi bagian penting dalam menjalankan aktivitas operasional PCS.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Kolaborasi",
       "text": "<p>Kami percaya bahwa kerja sama dan komunikasi yang baik menghasilkan solusi yang lebih efektif dan bernilai.</p>",
-      "icon": "users"
+      "icon": "handshake"
      },
      {
       "title": "Profesional dan Berintegritas",
       "text": "<p>Profesionalisme, integritas, tanggung jawab, dan kepatuhan menjadi bagian dari cara kami bekerja.</p>",
-      "icon": "route"
+      "icon": "badge-check"
      },
      {
       "title": "Lingkungan Kerja Dinamis",
       "text": "<p>Aktivitas PCS mencakup berbagai kebutuhan logistik, transportasi, pergudangan, alat berat, maintenance, dan layanan pendukung.</p>",
-      "icon": "leaf"
+      "icon": "zap"
      },
      {
       "title": "Memberikan Kontribusi Nyata",
       "text": "<p>Setiap peran memiliki kontribusi dalam mendukung pelayanan kepada pelanggan dan keberlangsungan operasional perusahaan.</p>",
-      "icon": "circle-check"
+      "icon": "trophy"
      }
     ]
    },
@@ -3682,12 +3667,12 @@
      {
       "title": "Operasional & Logistik",
       "text": "<p>Mendukung aktivitas operasional logistik, material handling, distribusi, dan pelayanan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "route"
      },
      {
       "title": "Alat Berat",
       "text": "<p>Mendukung pengoperasian, pengelolaan, dan pemeliharaan berbagai alat berat.</p>",
-      "icon": "construction"
+      "icon": "excavator"
      },
      {
       "title": "Transportasi",
@@ -3697,7 +3682,7 @@
      {
       "title": "Teknik & Perbengkelan",
       "text": "<p>Menjaga kendaraan, alat, dan fasilitas pendukung agar dapat beroperasi secara aman dan optimal.</p>",
-      "icon": "truck"
+      "icon": "wrench"
      },
      {
       "title": "Pergudangan",
@@ -3717,7 +3702,7 @@
      {
       "title": "Digital & Pengembangan Bisnis",
       "text": "<p>Mendukung transformasi digital, komunikasi, pengembangan bisnis, dan peningkatan kinerja perusahaan.</p>",
-      "icon": "lightbulb"
+      "icon": "chart-up"
      }
     ]
    },
@@ -3729,32 +3714,32 @@
      {
       "title": "Informasi Lowongan",
       "text": "<p>Posisi yang tersedia diumumkan melalui kanal resmi perusahaan.</p>",
-      "icon_image": "announcement.webp"
+      "icon": "megaphone"
      },
      {
       "title": "Seleksi Administrasi",
       "text": "<p>Kandidat yang memenuhi persyaratan akan melalui proses seleksi administrasi.</p>",
-      "icon_image": "resume.webp"
+      "icon": "identification"
      },
      {
       "title": "Tahapan Seleksi",
       "text": "<p>Kandidat mengikuti tahapan seleksi sesuai kebutuhan posisi.</p>",
-      "icon_image": "selection.webp"
+      "icon": "exam"
      },
      {
       "title": "Wawancara",
       "text": "<p>Kandidat yang memenuhi kriteria mengikuti proses wawancara.</p>",
-      "icon_image": "job-interview.webp"
+      "icon": "interview"
      },
      {
       "title": "Evaluasi",
       "text": "<p>Hasil tahapan seleksi menjadi bagian dari proses evaluasi kandidat.</p>",
-      "icon_image": "behavior.webp"
+      "icon": "clipboard-list"
      },
      {
       "title": "Keputusan",
       "text": "<p>Kandidat yang terpilih akan memperoleh informasi lebih lanjut mengenai proses berikutnya.</p>",
-      "icon_image": "hiring.webp"
+      "icon": "user-check"
      }
     ],
     "outro": "<p><strong>PT Petrokopindo Cipta Selaras tidak memungut biaya dalam proses rekrutmen.</strong> Waspadai pihak yang mengatasnamakan perusahaan dan meminta pembayaran, biaya perjalanan, atau bentuk pungutan lainnya.</p><p>Tidak semua kebutuhan tenaga kerja dibuka pada waktu yang sama. Kesempatan bergabung bersama PCS dapat tersedia sesuai perkembangan organisasi, proyek, operasional, dan kebutuhan perusahaan.</p><p>Pantau halaman Karier dan kanal resmi PCS untuk mendapatkan informasi rekrutmen terbaru.</p>"
@@ -3871,17 +3856,17 @@
      {
       "title": "Handal",
       "text": "<p>Layanan dikembangkan untuk mendukung kelancaran aktivitas industri dan logistik.</p>",
-      "icon": "circle-check"
+      "icon": "shield-check"
      },
      {
       "title": "Terpercaya",
       "text": "<p>PCS membangun hubungan bisnis melalui pelayanan yang bertanggung jawab dan berorientasi pada kebutuhan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "handshake"
      },
      {
       "title": "Terintegrasi",
       "text": "<p>Berbagai lini bisnis PCS dapat saling melengkapi dalam mendukung rantai pasok pelanggan.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      }
     ]
    },
@@ -3963,27 +3948,25 @@
    "stages": [
     {
      "title": "Pembongkaran",
-     "image": "icon-pembongkaran-petrokopindo.webp"
+     "icon": "ship"
     },
     {
      "title": "Pengantongan",
-     "image": "icon-pengantongan-petrokopindo.webp"
+     "icon": "bagging"
     },
     {
      "title": "Penyimpanan",
-     "image": "icon-penyimpanan-petrokopindo.webp"
+     "icon": "warehouse"
     },
     {
      "title": "Penanganan & Mobilisasi",
-     "image": "icon-penanganan-dan-mobilisasi-petrokopindo.webp"
+     "icon": "forklift"
     },
     {
      "title": "Distribusi",
-     "image": "icon-distribusi-petrokopindo.webp"
+     "icon": "truck"
     }
-   ],
-   "picker_title": "Berapa berat muatan Anda?",
-   "picker_text": "Geser untuk melihat forklift yang sanggup mengangkatnya. Ini rekomendasi awal, tim PCS memastikan unit yang tepat setelah tahu dimensi muatan dan kondisi lokasi."
+   ]
   },
   "hero_image": null,
   "type": "page",

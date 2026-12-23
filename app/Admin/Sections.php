@@ -34,7 +34,7 @@ class Sections
             ]],
             'steps' => ['label' => 'Langkah berurutan', 'fields' => [
                 $heading(), $intro(),
-                $items([Field::make('text', 'title', 'Langkah'), Field::make('richtext', 'text', 'Penjelasan'), Field::make('image', 'icon_image', 'Ikon gambar')], 'Langkah'),
+                $items([Field::make('text', 'title', 'Langkah'), Field::make('richtext', 'text', 'Penjelasan'), Field::make('icon', 'icon', 'Ikon'), Field::make('image', 'icon_image', 'Ikon gambar (menggantikan ikon)')], 'Langkah'),
                 $outro(),
             ]],
             'timeline' => ['label' => 'Linimasa', 'fields' => [

@@ -52,6 +52,7 @@ class MediaController extends Controller
         }
 
         Storage::disk('media')->delete($media->path);
+        \App\Support\Thumbs::delete($media->path);
         $media->delete();
 
         return back()->with('ok', 'Gambar dihapus.');

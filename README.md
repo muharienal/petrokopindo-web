@@ -69,7 +69,11 @@ Menambah jenis bagian baru: tambahkan definisinya di `Sections.php`, lalu buat `
 
 ### Animasi
 
-Semua gerak ada di `public/assets/js/site.js` (bagian "Gerak") tanpa pustaka luar. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya melihat versi diam. Unit di pemilih forklift beranda diambil dari isian **Beban aman untuk pemilih unit** di Katalog alat berat.
+Semua gerak ada di `public/assets/js/site.js` (bagian "Gerak") tanpa pustaka luar. Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya melihat versi diam. Unit di pemilih forklift (halaman katalog) diambil dari isian **Beban aman untuk pemilih unit** di Katalog alat berat.
+
+### Gambar dan ikon
+
+Setiap gambar punya versi kecil (480 dan 960 px) di `public/media/_w` yang dibuat otomatis saat diunggah, saat `app:setup`, dan saat `app:sync-content`. Buat ulang kapan saja dengan `php artisan app:thumbs`. Ikon memakai Phosphor dua nada (lisensi MIT) ditambah ikon kendaraan buatan sendiri, semuanya di `resources/icons`.
 
 ## Pengujian
 

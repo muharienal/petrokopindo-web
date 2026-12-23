@@ -38,6 +38,7 @@ class SyncContentCommand extends Command
         }
         Setting::put($images);
 
+        $this->call('app:thumbs');
         $this->info(count($pages).' halaman diperbarui. '.Media::count().' gambar dan '.Document::count().' dokumen tersedia.');
 
         return self::SUCCESS;

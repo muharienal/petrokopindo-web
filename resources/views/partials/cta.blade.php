@@ -4,7 +4,7 @@
     $first = setting('whatsapp', [])[0] ?? null;
 @endphp
 <section class="cta {{ empty($cta['image']) ? '' : 'with-photo' }}">
-  <canvas class="mesh" data-mesh="dark" aria-hidden="true"></canvas>
+  <div class="mesh dark" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div class="cta-text">
       <h2>{{ $ctaTitle }}</h2>
@@ -14,6 +14,6 @@
         @if ($first)<a class="btn btn-glass" href="{{ wa_link($first['number'], 'Halo PCS, saya ingin bertanya tentang '.($service ?? 'layanan PCS').'.') }}" target="_blank" rel="noopener">{{ icon('message-circle', 20) }}WhatsApp {{ $first['name'] }}</a>@endif
       </div>
     </div>
-    @if (!empty($cta['image']))<div class="cta-photo"><img src="{{ media($cta['image']) }}" alt="" loading="lazy"></div>@endif
+    @if (!empty($cta['image']))<div class="cta-photo"><img {!! pic($cta['image'], '(max-width:860px) 92vw, 580px') !!} alt="" loading="lazy"></div>@endif
   </div>
 </section>

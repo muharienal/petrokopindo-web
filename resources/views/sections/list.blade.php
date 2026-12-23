@@ -6,5 +6,5 @@
   <ul class="quick {{ $plain ? 'plain' : '' }}">
     @foreach ($s['items'] ?? [] as $i)<li>@if ($plain){{ icon('check', 20) }}@endif<div>{{ $i['title'] ?? '' }}</div>@if (!empty($i['note']))<span>{{ $i['note'] }}</span>@endif</li>@endforeach
   </ul>
-  @if (!empty($s['image']))</div><figure class="photo"><img src="{{ media($s['image']) }}" alt="" loading="lazy"></figure></div>@endif
+  @if (!empty($s['image']))</div><figure class="photo"><img {!! pic($s['image'], '(max-width:1180px) 92vw, 480px') !!} alt="" loading="lazy"></figure></div>@endif
 </section>
