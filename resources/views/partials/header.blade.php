@@ -12,13 +12,15 @@
             <div class="nav-row">
               <a href="{{ $item->url }}" @if ($isActive($item)) aria-current="true" @endif>{{ $item->label }}</a>
               @if ($item->children->isNotEmpty())
-                <button type="button" aria-expanded="false" aria-label="Buka menu {{ $item->label }}">{{ icon('chevron-down', 17) }}</button>
+                <button type="button" aria-expanded="false" aria-label="Buka menu {{ $item->label }}">{{ icon('chevron-down', 16) }}</button>
               @endif
             </div>
             @if ($item->children->isNotEmpty())
-              <ul class="sub">
+              @php $preview = $item->children->map(fn ($c) => $menuImages[$c->url] ?? null)->filter()->first(); @endphp
+              <ul class="sub {{ $preview ? 'has-preview' : '' }}">
+                @if ($preview)<li class="preview" aria-hidden="true"><img src="{{ media($preview) }}" alt="" loading="lazy"></li>@endif
                 @foreach ($item->children as $child)
-                  <li><a href="{{ $child->url }}">{{ $child->label }}@if ($child->description)<small>{{ $child->description }}</small>@endif</a></li>
+                  <li><a href="{{ $child->url }}" @if ($img = $menuImages[$child->url] ?? null) data-preview="{{ media($img) }}" @endif>{{ $child->label }}@if ($child->description)<small>{{ $child->description }}</small>@endif</a></li>
                 @endforeach
               </ul>
             @endif

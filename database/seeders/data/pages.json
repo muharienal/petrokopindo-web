@@ -48,12 +48,12 @@
      {
       "title": "Proyek Pengelolaan Limbah B3",
       "text": "<p>PCS mendukung pelaksanaan pekerjaan pengelolaan limbah B3 melalui koordinasi sumber daya, tenaga kerja, peralatan, dan aktivitas operasional di lapangan.</p><p>Setiap pekerjaan dirancang dengan mempertimbangkan jenis aktivitas, kondisi lokasi, volume pekerjaan, serta kebutuhan keselamatan dan lingkungan.</p>",
-      "icon": "flask-conical"
+      "icon": "biohazard"
      },
      {
       "title": "Angkutan Limbah B3",
       "text": "<p>Kegiatan pengangkutan merupakan bagian penting dalam rantai pengelolaan limbah B3. PCS mendukung kebutuhan angkutan dalam pelaksanaan proyek dengan memperhatikan kesiapan operasional, <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">keselamatan kerja</a>, dan koordinasi perjalanan.</p>",
-      "icon": "truck"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Penanganan dan Pemindahan",
@@ -63,7 +63,7 @@
      {
       "title": "Dukungan Operasional Proyek",
       "text": "<p>Untuk pekerjaan dengan kebutuhan yang lebih kompleks, PCS dapat mendukung koordinasi berbagai aktivitas logistik dan operasional agar proses pekerjaan berjalan lebih efektif dan terintegrasi.</p>",
-      "icon": "circle-check"
+      "icon": "crane"
      }
     ]
    },
@@ -90,7 +90,8 @@
      },
      {
       "title": "Pengangkutan",
-      "text": ""
+      "text": "",
+      "icon": "truck-tronton"
      },
      {
       "title": "Koordinasi Proyek",
@@ -116,7 +117,7 @@
      {
       "title": "Operasional Terencana",
       "text": "<p>Pekerjaan disusun berdasarkan kondisi dan kebutuhan proyek.</p>",
-      "icon": "circle-check"
+      "icon": "calendar-check"
      },
      {
       "title": "Berorientasi K3L",
@@ -126,7 +127,7 @@
      {
       "title": "Dukungan Sumber Daya",
       "text": "<p>Kegiatan didukung oleh personel, armada, dan peralatan sesuai kebutuhan pekerjaan.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      }
     ]
    },
@@ -138,12 +139,12 @@
      {
       "title": "Solusi Terintegrasi",
       "text": "<p>Kebutuhan pengangkutan dan aktivitas operasional dapat dikoordinasikan dalam satu rangkaian layanan.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Berbasis Kebutuhan Industri",
       "text": "<p>PCS memahami bahwa setiap proyek memiliki karakteristik, lokasi, dan kebutuhan yang berbeda.</p>",
-      "icon": "circle-check"
+      "icon": "factory"
      }
     ]
    },
@@ -177,13 +178,14 @@
   ],
   "type": "solution",
   "sort": 5,
-  "icon": "flask-conical",
-  "hero_image": "angkutan-limbah-b3-kategori-medis-pcs.webp",
-  "card_image": "proyek-dan-angkutan-limbah-b3-petrokopindo.webp",
+  "icon": "biohazard",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "angkutan-limbah-b3-medis-petrokopindo.webp",
   "summary": "Penanganan dan pengangkutan limbah B3 yang terencana dan berorientasi K3L.",
   "cta": {
    "title": "Butuh Solusi Limbah B3 untuk Proyek Anda?",
-   "text": "Pelanggan dapat menghubungi PCS dengan menyampaikan informasi mengenai lokasi pekerjaan, jenis kegiatan, estimasi volume, jadwal, serta kebutuhan operasional untuk pembahasan lebih lanjut."
+   "text": "Pelanggan dapat menghubungi PCS dengan menyampaikan informasi mengenai lokasi pekerjaan, jenis kegiatan, estimasi volume, jadwal, serta kebutuhan operasional untuk pembahasan lebih lanjut.",
+   "image": "angkutan-limbah-b3-kategori-medis-pcs.webp"
   }
  },
  {
@@ -195,7 +197,9 @@
    {
     "type": "text",
     "heading": "Solusi Proyek Operasional untuk Mendukung Kebutuhan Industri",
-    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) menyediakan solusi proyek operasional untuk membantu perusahaan menjalankan aktivitas industri secara lebih aman, terkoordinasi, dan efisien. Dukungan operasional dapat mencakup kebutuhan alat berat, angkutan, material handling, pergudangan, hingga penanganan aktivitas proyek di area kerja.</p><p>Setiap proyek memiliki karakteristik dan kebutuhan yang berbeda. Karena itu, PCS mengutamakan perencanaan pekerjaan, kesiapan sumber daya, pengendalian operasional, serta penerapan aspek keselamatan dan kesehatan kerja (K3) dalam pelaksanaannya.</p><p>Dengan pengalaman pada sektor logistik dan operasional industri, PCS membantu pelanggan memperoleh dukungan sarana dan tenaga operasional yang sesuai dengan kebutuhan proyek.</p>"
+    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) menyediakan solusi proyek operasional untuk membantu perusahaan menjalankan aktivitas industri secara lebih aman, terkoordinasi, dan efisien. Dukungan operasional dapat mencakup kebutuhan alat berat, angkutan, material handling, pergudangan, hingga penanganan aktivitas proyek di area kerja.</p><p>Setiap proyek memiliki karakteristik dan kebutuhan yang berbeda. Karena itu, PCS mengutamakan perencanaan pekerjaan, kesiapan sumber daya, pengendalian operasional, serta penerapan aspek keselamatan dan kesehatan kerja (K3) dalam pelaksanaannya.</p><p>Dengan pengalaman pada sektor logistik dan operasional industri, PCS membantu pelanggan memperoleh dukungan sarana dan tenaga operasional yang sesuai dengan kebutuhan proyek.</p>",
+    "image": "background-angkutan-spesialis-petrokopindo.webp",
+    "image_alt": "Tim PCS di samping wheel loader"
    },
    {
     "type": "text",
@@ -212,12 +216,12 @@
      {
       "title": "Persewaan Alat Berat",
       "text": "<p>Dukungan alat berat menjadi bagian penting dalam berbagai aktivitas proyek. PCS menyediakan solusi <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a> untuk membantu pekerjaan seperti pemindahan material, loading dan unloading, pekerjaan area, serta aktivitas operasional lainnya.</p><p>Pilihan unit dapat disesuaikan dengan kebutuhan pekerjaan, kapasitas, lokasi, dan karakter material yang ditangani.</p>",
-      "icon": "construction"
+      "icon": "excavator"
      },
      {
       "title": "Angkutan dan Transportasi Industri",
       "text": "<p>Mobilitas material membutuhkan armada yang siap mendukung alur kerja proyek. PCS menyediakan <a href=\"/layanan-pcs/jasa-angkutan-truk\">jasa angkutan truk</a> untuk membantu pemindahan barang, material, dan kebutuhan operasional industri dari satu lokasi ke lokasi lainnya.</p><p>Perencanaan rute dan pengaturan operasional dilakukan dengan mempertimbangkan kebutuhan waktu, kapasitas muatan, serta kondisi lapangan.</p>",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Material Handling",
@@ -227,7 +231,7 @@
      {
       "title": "Dukungan Mobile Bagging Unit (MBU)",
       "text": "<p>Aktivitas pengantongan membutuhkan koordinasi antara material, peralatan, operator, dan distribusi. PCS memiliki solusi <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan dan Mobile Bagging Unit (MBU)</a> yang dapat mendukung proses penanganan produk sesuai kebutuhan operasional.</p><p>Integrasi antara bagging, handling, storage, dan transportasi membantu memperlancar rangkaian proses dari fasilitas hingga titik distribusi.</p>",
-      "icon": "package"
+      "icon": "bagging"
      },
      {
       "title": "Pergudangan dan Distribusi",
@@ -237,7 +241,7 @@
      {
       "title": "Proyek Operasional yang Terintegrasi",
       "text": "<p>Efisiensi proyek dapat dicapai ketika setiap tahapan pekerjaan saling terhubung. PCS mengintegrasikan kebutuhan operasional melalui alur <strong>bongkar → handling → bagging → storage → transport → distribusi</strong> sesuai karakter proyek dan kebutuhan pelanggan.</p><p>Pendekatan tersebut membantu mengurangi hambatan koordinasi di lapangan. Selain itu, pengelolaan sumber daya yang lebih terarah dapat mendukung produktivitas dan ketepatan pelaksanaan pekerjaan</p>",
-      "icon": "route"
+      "icon": "puzzle"
      }
     ]
    },
@@ -254,13 +258,14 @@
   ],
   "type": "solution",
   "sort": 4,
-  "icon": "hard-hat",
-  "hero_image": "proyek-operasional-logistik-industri.webp",
-  "card_image": "solusi-proyek-operasional-industri-pcs.webp",
+  "icon": "crane",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "proyek-operasional-logistik-industri.webp",
   "summary": "Alat, armada, dan tenaga lapangan yang dikoordinasikan untuk proyek industri.",
   "cta": {
    "title": "Butuh Dukungan Proyek Operasional?",
-   "text": "Sampaikan kebutuhan proyek Anda kepada PCS. Tim kami dapat membantu memahami kebutuhan sarana, peralatan, transportasi, handling, hingga dukungan operasional yang relevan dengan kondisi pekerjaan. Ajukan kebutuhan proyek Anda dan temukan solusi sarana logistik bersama PT Petrokopindo Cipta Selaras (PCS)."
+   "text": "Sampaikan kebutuhan proyek Anda kepada PCS. Tim kami dapat membantu memahami kebutuhan sarana, peralatan, transportasi, handling, hingga dukungan operasional yang relevan dengan kondisi pekerjaan. Ajukan kebutuhan proyek Anda dan temukan solusi sarana logistik bersama PT Petrokopindo Cipta Selaras (PCS).",
+   "image": "solusi-proyek-operasional-industri-pcs.webp"
   }
  },
  {
@@ -304,12 +309,12 @@
      {
       "title": "Armada untuk kebutuhan industri",
       "text": "<p>Dengan dukungan operasional yang terencana.</p>",
-      "icon": "circle-check"
+      "icon": "truck-trailer"
      },
      {
       "title": "Pengelolaan transportasi terkoordinasi",
       "text": "<p>Untuk mendukung kelancaran distribusi.</p>",
-      "icon": "truck"
+      "icon": "route"
      },
      {
       "title": "Mengutamakan keselamatan kerja",
@@ -319,12 +324,12 @@
      {
       "title": "Mendukung ketepatan distribusi",
       "text": "<p>Sesuai kebutuhan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "timer"
      },
      {
       "title": "Didukung pengalaman di bidang logistik",
       "text": "<p>Untuk berbagai kebutuhan industri.</p>",
-      "icon": "shield-check"
+      "icon": "award"
      }
     ]
    },
@@ -363,9 +368,9 @@
   ],
   "type": "solution",
   "sort": 3,
-  "icon": "truck",
-  "hero_image": "transportasi-industri-area-pergudangan-petrokopindo.webp",
-  "card_image": "efisiensi-operasional-angkutan-truk-petrokopindo.webp",
+  "icon": "truck-trailer",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "transportasi-industri-area-pergudangan-petrokopindo.webp",
   "summary": "Armada dan rute yang direncanakan sesuai karakter muatan dan jadwal Anda.",
   "cta": {
    "title": "Butuh Solusi Transportasi untuk Operasional Anda?",
@@ -403,7 +408,7 @@
      {
       "title": "Dukungan peralatan dan tenaga operasional",
       "text": "<p>Gudang yang baik tidak berhenti di ruang penyimpanan. Periksa ketersediaan forklift, wheel loader, dan operator berpengalaman untuk proses penerimaan, penataan, loading, dan unloading, karena ini menentukan kecepatan perputaran barang.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      },
      {
       "title": "Ketertiban pencatatan dan pengendalian stok",
@@ -493,8 +498,8 @@
   "type": "solution",
   "sort": 2,
   "icon": "warehouse",
-  "hero_image": "slide-gudang-kig-beton-petrokopindo.webp",
-  "card_image": "material-handling-gudang-industri.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "jasa-pergudangan-distribusi-industri-pcs.webp",
   "summary": "Penyimpanan, pengelolaan stok, dan pengiriman dalam satu alur operasional.",
   "cta": {
    "title": "Butuh Solusi Pergudangan & Distribusi?",
@@ -517,7 +522,9 @@
    {
     "type": "text",
     "heading": "Apa itu material handling?",
-    "body": "<p>Material handling adalah proses pemindahan, pengangkatan, penataan, penyimpanan, dan pengelolaan material dalam rangkaian aktivitas operasional.</p><p>Kegiatan tersebut dapat berlangsung di gudang, fasilitas produksi, area distribusi, pelabuhan, maupun lokasi industri lainnya. Jenis material, berat, volume, jarak perpindahan, dan kondisi area menjadi faktor penting dalam menentukan metode kerja.</p><p>Karena itu, kebutuhan tersebut perlu dirancang berdasarkan kondisi operasional yang sebenarnya. PCS hadir untuk membantu perusahaan mendapatkan solusi yang sesuai dengan kebutuhan tersebut.</p>"
+    "body": "<p>Material handling adalah proses pemindahan, pengangkatan, penataan, penyimpanan, dan pengelolaan material dalam rangkaian aktivitas operasional.</p><p>Kegiatan tersebut dapat berlangsung di gudang, fasilitas produksi, area distribusi, pelabuhan, maupun lokasi industri lainnya. Jenis material, berat, volume, jarak perpindahan, dan kondisi area menjadi faktor penting dalam menentukan metode kerja.</p><p>Karena itu, kebutuhan tersebut perlu dirancang berdasarkan kondisi operasional yang sebenarnya. PCS hadir untuk membantu perusahaan mendapatkan solusi yang sesuai dengan kebutuhan tersebut.</p>",
+    "image": "forklift-material-handling.webp",
+    "image_alt": "Forklift PCS untuk material handling"
    },
    {
     "type": "cards",
@@ -527,7 +534,7 @@
      {
       "title": "Pemindahan Material dan Barang",
       "text": "<p>Proses pemindahan material membutuhkan peralatan dan metode kerja yang sesuai dengan jenis serta bobot material. PCS mendukung kebutuhan pemindahan material di area kerja agar proses handling dapat berjalan lebih efektif.</p>",
-      "icon": "forklift"
+      "icon": "arrows-out"
      },
      {
       "title": "Pengangkatan dan Penataan Material",
@@ -542,14 +549,16 @@
      {
       "title": "Loading dan Unloading",
       "text": "<p>Aktivitas bongkar muat membutuhkan koordinasi antara tenaga kerja, peralatan, dan area operasional. Solusi material handling PCS membantu mendukung proses loading dan unloading agar aliran material lebih tertata.</p>",
-      "icon": "forklift"
+      "icon": "truck-dump"
      }
     ]
    },
    {
     "type": "text",
     "heading": "Mengapa Penting bagi Industri?",
-    "body": "<p>Pengelolaan material yang tepat dapat membantu perusahaan menjaga kelancaran aliran barang dari satu proses ke proses berikutnya. Efisiensi waktu dan penggunaan peralatan juga menjadi bagian penting dalam menjaga produktivitas operasional.</p><p>Beberapa aspek yang perlu diperhatikan dalam material handling meliputi:</p><ul><li>Jenis dan karakteristik material</li><li>Berat dan volume material</li><li>Jarak serta jalur pemindahan</li><li>Kapasitas peralatan</li><li>Kondisi area operasional</li><li>Kebutuhan keselamatan kerja</li><li>Integrasi dengan proses pergudangan dan distribusi</li></ul><p>Dengan mempertimbangkan aspek tersebut sejak awal, perusahaan dapat membangun proses material handling yang lebih terarah dan sesuai dengan kebutuhan operasional.</p>"
+    "body": "<p>Pengelolaan material yang tepat dapat membantu perusahaan menjaga kelancaran aliran barang dari satu proses ke proses berikutnya. Efisiensi waktu dan penggunaan peralatan juga menjadi bagian penting dalam menjaga produktivitas operasional.</p><p>Beberapa aspek yang perlu diperhatikan dalam material handling meliputi:</p><ul><li>Jenis dan karakteristik material</li><li>Berat dan volume material</li><li>Jarak serta jalur pemindahan</li><li>Kapasitas peralatan</li><li>Kondisi area operasional</li><li>Kebutuhan keselamatan kerja</li><li>Integrasi dengan proses pergudangan dan distribusi</li></ul><p>Dengan mempertimbangkan aspek tersebut sejak awal, perusahaan dapat membangun proses material handling yang lebih terarah dan sesuai dengan kebutuhan operasional.</p>",
+    "image": "material-handling-pergudangan-gresik-1.webp",
+    "image_alt": "Material handling di gudang PCS"
    },
    {
     "type": "text",
@@ -569,7 +578,7 @@
      {
       "title": "Solusi sesuai kebutuhan operasional",
       "text": "",
-      "icon": "circle-check"
+      "icon": "target"
      },
      {
       "title": "Dukungan peralatan untuk aktivitas material handling",
@@ -589,7 +598,7 @@
      {
       "title": "Dukungan operasional untuk kebutuhan industri",
       "text": "",
-      "icon": "circle-check"
+      "icon": "factory"
      }
     ]
    },
@@ -624,12 +633,13 @@
   "type": "solution",
   "sort": 1,
   "icon": "forklift",
-  "hero_image": "alat-berat-material-handling-pcs.webp",
-  "card_image": "material-handling-pergudangan-gresik-1.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "material-handling-industri-gresik.webp",
   "summary": "Pemindahan, pengangkatan, dan penataan material yang menyambung dengan gudang dan angkutan.",
   "cta": {
    "title": "Hubungkan Kebutuhan Operasional Anda dengan PCS",
-   "text": "Setiap aktivitas industri memiliki kebutuhan material handling yang berbeda. PCS siap membantu memahami kebutuhan tersebut dan menghubungkannya dengan solusi peralatan serta layanan logistik yang relevan. Ajukan kebutuhan material handling Anda kepada PCS dan dapatkan solusi yang sesuai dengan kebutuhan operasional perusahaan."
+   "text": "Setiap aktivitas industri memiliki kebutuhan material handling yang berbeda. PCS siap membantu memahami kebutuhan tersebut dan menghubungkannya dengan solusi peralatan serta layanan logistik yang relevan. Ajukan kebutuhan material handling Anda kepada PCS dan dapatkan solusi yang sesuai dengan kebutuhan operasional perusahaan.",
+   "image": "alat-berat-material-handling-pcs.webp"
   }
  },
  {
@@ -734,7 +744,7 @@
     ]
    }
   ],
-  "hero_image": "gedung-petrokopindo-cipta-selaras.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Dokumen perizinan dan keanggotaan yang dapat Anda verifikasi sebelum bekerja sama.",
   "type": "page",
   "sort": 0,
@@ -752,7 +762,8 @@
    {
     "type": "quote",
     "heading": "Visi",
-    "body": "<p>Menjadi perusahaan penyedia sarana logistik dan jasa lainnya yang menjadi pilihan pertama bagi pelanggan.</p>"
+    "body": "<p>Menjadi perusahaan penyedia sarana logistik dan jasa lainnya yang menjadi pilihan pertama bagi pelanggan.</p>",
+    "image": "visi-pcs.webp"
    },
    {
     "type": "list",
@@ -767,7 +778,8 @@
      {
       "title": "Mengembangkan potensi usaha lain untuk meningkatkan pendapatan perusahaan."
      }
-    ]
+    ],
+    "image": "misi-pcs.webp"
    },
    {
     "type": "text",
@@ -784,7 +796,7 @@
      {
       "title": "Safety First",
       "text": "<p>Mengutamakan Keselamatan</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Professional",
@@ -794,7 +806,7 @@
      {
       "title": "Innovative",
       "text": "<p>Mampu beradaptasi dengan perubahan-perubahan lingkungan dengan memberikan ide-ide dan terobosan baru</p>",
-      "icon": "circle-check"
+      "icon": "lightbulb"
      },
      {
       "title": "Synergis Team",
@@ -804,7 +816,7 @@
      {
       "title": "High Integrity",
       "text": "<p>Menempatkan kejujuran di atas segalanya</p>",
-      "icon": "route"
+      "icon": "scale"
      }
     ]
    },
@@ -819,7 +831,7 @@
     "body": "<p>Kepercayaan dibangun melalui kualitas layanan, konsistensi operasional, serta komitmen terhadap tata kelola dan keselamatan. Atas dasar tersebut, PCS terus melakukan pengembangan sumber daya manusia, sarana pendukung, proses bisnis, dan kualitas layanan.</p><p>Bagi pelanggan dan mitra, komitmen tersebut menjadi dasar PCS dalam membangun hubungan bisnis yang profesional dan berkelanjutan.</p>"
    }
   ],
-  "hero_image": "insan-petrokopindo.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Arah, pedoman, dan nilai yang menyatukan kerja seluruh insan PCS.",
   "type": "page",
   "sort": 0,
@@ -922,9 +934,27 @@
     "type": "text",
     "heading": "Terus Bertumbuh, Terus Melayani",
     "body": "<p>Perjalanan lebih dari tiga dekade menjadi bagian penting dalam membentuk kapabilitas PT Petrokopindo Cipta Selaras. Dari pengembangan layanan bengkel dan angkutan hingga menjadi penyedia berbagai solusi sarana logistik, PCS terus beradaptasi mengikuti kebutuhan pelanggan dan perkembangan industri. <br> <br>Dalam menjalankan kegiatan operasional, PCS terus memperkuat penerapan sistem manajemen perusahaan. Komitmen terhadap mutu, lingkungan, dan keselamatan kerja didukung oleh penerapan standar serta <a href=\"/sertifikat-iso\">sertifikasi ISO</a>.</p><p>Dengan pengalaman, sumber daya manusia, sarana operasional, dan jaringan bisnis yang terus dikembangkan, PCS berkomitmen untuk menghadirkan layanan logistik yang profesional, andal, dan terintegrasi.</p><p><strong>Perjalanan PCS terus berlanjut untuk memberikan solusi sarana logistik bagi kebutuhan industri di Indonesia.</strong></p>"
+   },
+   {
+    "type": "gallery",
+    "heading": "",
+    "items": [
+     {
+      "image": "kegiatan-operasional-petrokopindo-cipta-selaras.webp",
+      "alt": "Kegiatan operasional PCS"
+     },
+     {
+      "image": "kantor-pt-petrokopindo-cipta-selaras.webp",
+      "alt": "Kantor PCS di Roomo, Gresik"
+     },
+     {
+      "image": "armada-logistik-pt-petrokopindo-cipta-selaras.webp",
+      "alt": "Armada logistik PCS"
+     }
+    ]
    }
   ],
-  "hero_image": "kantor-pt-petrokopindo-cipta-selaras.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Dari bengkel kendaraan pada 1990 menjadi penyedia solusi sarana logistik terintegrasi.",
   "type": "page",
   "sort": 0
@@ -964,22 +994,22 @@
      {
       "title": "Produktivitas material handling",
       "text": "<p>Kapasitas bucket hingga 3,0 m³ mendukung pekerjaan pemuatan dan pemindahan material dalam jumlah yang lebih besar.</p>",
-      "icon": "forklift"
+      "icon": "chart-up"
      },
      {
       "title": "Fleksibilitas operasional",
       "text": "<p>Wheel loader dapat digunakan untuk berbagai kebutuhan material handling di area proyek maupun industri.</p>",
-      "icon": "circle-check"
+      "icon": "arrows-out"
      },
      {
       "title": "Efisiensi pekerjaan",
       "text": "<p>Penggunaan alat berat membantu mengurangi ketergantungan pada proses pemindahan material secara manual.</p>",
-      "icon": "circle-check"
+      "icon": "timer"
      },
      {
       "title": "Mendukung kebutuhan proyek",
       "text": "<p>Unit dapat digunakan untuk pekerjaan yang membutuhkan proses loading, hauling jarak pendek, penataan, dan pemindahan material.</p>",
-      "icon": "circle-check"
+      "icon": "crane"
      }
     ]
    },
@@ -1029,19 +1059,17 @@
    "terms": [],
    "gallery": [
     {
+     "image": "sewa-alat-berat-wheel-loader-17-m3-1-edited.webp",
+     "alt": "Sewa Wheel Loader 3,0 m³"
+    },
+    {
      "image": "sewa-wheel-loader-petrokopindo.webp",
-     "alt": "Wheel loader PCS"
-    },
-    {
-     "image": "persewaan-alat-berat-petrokopindo.webp",
-     "alt": "Wheel loader PCS"
-    },
-    {
-     "image": "wl-17-d.webp",
-     "alt": "Wheel loader PCS"
+     "alt": "Sewa Wheel Loader 3,0 m³"
     }
    ]
   },
+  "hero_image": null,
+  "icon": "wheel-loader",
   "cta": {
    "title": "Butuh Sewa Wheel Loader 3,0 m³?",
    "text": "Kebutuhan wheel loader 3,0 meter kubik dapat disesuaikan dengan jenis pekerjaan, lokasi, serta karakter material yang akan ditangani. Hubungi PCS untuk mendapatkan informasi mengenai sewa wheel loader 3,0 m³ dan solusi alat berat yang sesuai dengan kebutuhan operasional Anda."
@@ -1147,21 +1175,16 @@
    "gallery": [
     {
      "image": "sewa-forklift-petrokopindo-gresik.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "material-handling-pergudangan-gresik-1.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "sewa-forklift-kapasitas-beban-petrokopindo.webp",
-     "alt": "Forklift PCS"
+     "alt": "Sewa Forklift 15 Ton"
     }
-   ]
+   ],
+   "max_load": "12"
   },
+  "hero_image": null,
   "cta": {
    "title": "Butuh Forklift 15 Ton?",
-   "text": "Sampaikan kebutuhan material handling, lokasi pekerjaan, jenis material, estimasi berat muatan, dan durasi penggunaan kepada PCS. Tim PCS dapat membantu memberikan informasi mengenai sewa forklift 15 ton sesuai kebutuhan operasional Anda."
+   "text": "Sampaikan kebutuhan material handling, lokasi pekerjaan, jenis material, estimasi berat muatan, dan durasi penggunaan kepada PCS. Tim PCS dapat membantu memberikan informasi mengenai sewa forklift 15 ton sesuai kebutuhan operasional Anda.",
+   "image": "colibri-image-381.webp"
   },
   "summary": "Sewa forklift 15 ton untuk kebutuhan material handling, industri, gudang, proyek, dan bongkar muat. Kapasitas hingga 15 ton bersama PCS."
  },
@@ -1268,21 +1291,16 @@
    "gallery": [
     {
      "image": "sewa-forklift-petrokopindo-gresik.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "material-handling-pergudangan-gresik-1.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "sewa-forklift-kapasitas-beban-petrokopindo.webp",
-     "alt": "Forklift PCS"
+     "alt": "Sewa Forklift 10 Ton"
     }
-   ]
+   ],
+   "max_load": "7"
   },
+  "hero_image": null,
   "cta": {
    "title": "Solusi Material Handling Bersama PCS",
-   "text": "Butuh forklift 10 ton untuk kebutuhan industri, gudang, proyek, atau bongkar muat? PCS siap mendukung kebutuhan sewa forklift 10 ton sebagai bagian dari solusi sarana logistik yang profesional, handal, dan terpercaya. Hubungi PCS untuk mendiskusikan kebutuhan unit, lokasi pekerjaan, dan karakteristik material yang akan ditangani."
+   "text": "Butuh forklift 10 ton untuk kebutuhan industri, gudang, proyek, atau bongkar muat? PCS siap mendukung kebutuhan sewa forklift 10 ton sebagai bagian dari solusi sarana logistik yang profesional, handal, dan terpercaya. Hubungi PCS untuk mendiskusikan kebutuhan unit, lokasi pekerjaan, dan karakteristik material yang akan ditangani.",
+   "image": "colibri-image-381.webp"
   },
   "summary": "Sewa forklift 10 ton di Gresik untuk gudang, industri, logistik, proyek, dan bongkar muat. PCS - solusi material handling profesional."
  },
@@ -1394,21 +1412,16 @@
    "gallery": [
     {
      "image": "sewa-forklift-petrokopindo-gresik.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "material-handling-pergudangan-gresik-1.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "sewa-forklift-kapasitas-beban-petrokopindo.webp",
-     "alt": "Forklift PCS"
+     "alt": "Sewa Forklift 7 Ton"
     }
-   ]
+   ],
+   "max_load": "5,6"
   },
+  "hero_image": null,
   "cta": {
    "title": "Butuh Forklift 7 Ton?",
-   "text": "Sampaikan kebutuhan material handling Anda kepada PT Petrokopindo Cipta Selaras (PCS). Tim PCS dapat membantu memberikan informasi mengenai kebutuhan unit, penggunaan, lokasi kerja, dan layanan sewa forklift 7 ton. Butuh forklift 7 ton untuk gudang, proyek, industri, atau bongkar muat? Hubungi PCS untuk konsultasi kebutuhan Anda."
+   "text": "Sampaikan kebutuhan material handling Anda kepada PT Petrokopindo Cipta Selaras (PCS). Tim PCS dapat membantu memberikan informasi mengenai kebutuhan unit, penggunaan, lokasi kerja, dan layanan sewa forklift 7 ton. Butuh forklift 7 ton untuk gudang, proyek, industri, atau bongkar muat? Hubungi PCS untuk konsultasi kebutuhan Anda.",
+   "image": "colibri-image-381.webp"
   },
   "summary": "Sewa forklift 7 ton di Gresik untuk gudang, industri, proyek, logistik, dan bongkar muat. Hubungi PCS untuk kebutuhan Anda."
  },
@@ -1510,18 +1523,12 @@
    "gallery": [
     {
      "image": "sewa-forklift-petrokopindo-gresik.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "material-handling-pergudangan-gresik-1.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "sewa-forklift-kapasitas-beban-petrokopindo.webp",
-     "alt": "Forklift PCS"
+     "alt": "Sewa Forklift 5 Ton"
     }
-   ]
+   ],
+   "max_load": "4,5"
   },
+  "hero_image": null,
   "cta": {
    "title": "Konsultasikan Kebutuhan Material Handling Anda",
    "text": "Tentukan kapasitas dan jenis forklift berdasarkan berat material, kondisi area kerja, tinggi angkat, serta pola penggunaan. Hubungi Petrokopindo Cipta Selaras untuk mendapatkan informasi layanan sewa forklift 5 ton dan solusi material handling sesuai kebutuhan perusahaan."
@@ -1553,17 +1560,17 @@
      {
       "title": "Kapasitas angkat",
       "text": "<p>Hingga 3 ton</p>",
-      "icon": "circle-check"
+      "icon": "weight"
      },
      {
       "title": "Fungsi",
       "text": "<p>Mengangkat dan memindahkan material</p>",
-      "icon": "circle-check"
+      "icon": "cog"
      },
      {
       "title": "Penggunaan",
       "text": "<p>Gudang, logistik, industri, proyek, bongkar muat</p>",
-      "icon": "circle-check"
+      "icon": "factory"
      },
      {
       "title": "Material Handling",
@@ -1573,7 +1580,7 @@
      {
       "title": "Layanan",
       "text": "<p><a href=\"/layanan-pcs/persewaan-alat-berat\">Sewa forklift</a></p>",
-      "icon": "circle-check"
+      "icon": "headset"
      },
      {
       "title": "Area Layanan",
@@ -1621,7 +1628,7 @@
   ],
   "type": "product",
   "sort": 1,
-  "card_image": "2026-08-sewa-alat-berat-forklift-3-ton-petrokopindo.webp",
+  "card_image": "forklift-3-ton-petrokopindo.webp",
   "data": {
    "category": "Forklift",
    "capacity": "3 ton",
@@ -1658,18 +1665,12 @@
    "gallery": [
     {
      "image": "sewa-forklift-petrokopindo-gresik.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "material-handling-pergudangan-gresik-1.webp",
-     "alt": "Forklift PCS"
-    },
-    {
-     "image": "sewa-forklift-kapasitas-beban-petrokopindo.webp",
-     "alt": "Forklift PCS"
+     "alt": "Sewa Forklift 3 Ton"
     }
-   ]
+   ],
+   "max_load": "2,4"
   },
+  "hero_image": null,
   "cta": {
    "title": "Konsultasikan Kebutuhan Sewa Forklift 3 Ton",
    "text": "Kebutuhan forklift untuk gudang, logistik, industri, proyek, atau bongkar muat dapat dikonsultasikan kepada PCS. Hubungi PT Petrokopindo Cipta Selaras untuk mendapatkan solusi sewa forklift 3 ton sesuai kebutuhan pekerjaan."
@@ -1716,7 +1717,7 @@
      {
       "title": "Kesiapan alat",
       "text": "<p>Unit dipersiapkan untuk mendukung kebutuhan pekerjaan sesuai karakteristik operasional.</p>",
-      "icon": "circle-check"
+      "icon": "badge-check"
      },
      {
       "title": "Perawatan berkala",
@@ -1726,7 +1727,7 @@
      {
       "title": "Dukungan operasional",
       "text": "<p>Kebutuhan penggunaan wheel loader dapat dikomunikasikan berdasarkan lokasi, jenis pekerjaan, dan durasi proyek.</p>",
-      "icon": "circle-check"
+      "icon": "users"
      },
      {
       "title": "Keselamatan kerja",
@@ -1787,18 +1788,12 @@
    "gallery": [
     {
      "image": "sewa-wheel-loader-petrokopindo.webp",
-     "alt": "Wheel loader PCS"
-    },
-    {
-     "image": "persewaan-alat-berat-petrokopindo.webp",
-     "alt": "Wheel loader PCS"
-    },
-    {
-     "image": "wl-17-d.webp",
-     "alt": "Wheel loader PCS"
+     "alt": "Sewa Wheel Loader 1,7 m³"
     }
    ]
   },
+  "hero_image": null,
+  "icon": "wheel-loader",
   "cta": {
    "title": "Solusi Alat Berat untuk Kebutuhan Operasional",
    "text": "Butuh wheel loader 1,7 meter kubik untuk proyek atau kegiatan industri? Hubungi PT Petrokopindo Cipta Selaras untuk mendiskusikan kebutuhan sewa wheel loader dan solusi alat berat yang sesuai dengan pekerjaan Anda."
@@ -1810,9 +1805,32 @@
   "title": "Berita & Kabar Terbaru",
   "meta_title": "Berita & Kabar Terbaru",
   "meta_description": "Baca berita terbaru Petrokopindo (PCS) seputar bisnis, logistik, K3, inovasi, kegiatan perusahaan, dan perkembangan layanan di Indonesia.",
-  "sections": [],
+  "sections": [
+   {
+    "type": "text",
+    "heading": "",
+    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) menghadirkan halaman Berita Petrokopindo. Halaman ini memuat informasi tentang perusahaan, layanan, dan kegiatan operasional. Pembaca dapat mengikuti perkembangan PCS melalui artikel yang informatif. Konten ini ditujukan bagi pelanggan, mitra bisnis, dan masyarakat. Tujuannya adalah memperkenalkan solusi sarana logistik untuk industri Indonesia.</p>",
+    "image": "profil-petrokopindo.webp",
+    "image_alt": ""
+   },
+   {
+    "type": "text",
+    "heading": "Informasi Terbaru Seputar Logistik dan Industri",
+    "body": "<p>Dunia industri membutuhkan layanan logistik yang terencana, aman, dan andal. Karena itu, berita PCS membahas aktivitas perusahaan dan pengembangan layanan. Topik lainnya mencakup inovasi, keselamatan kerja, dan peningkatan kompetensi karyawan. Informasi tersebut membantu pembaca memahami peran logistik dalam kegiatan industri.</p><p>PCS berkantor di wilayah Manyar, Gresik, Jawa Timur. Perusahaan menjalankan enam bidang usaha utama. Layanan tersebut mencakup persewaan alat berat dan jasa angkutan truk. PCS juga menyediakan pergudangan dan Mobile Bagging Unit (MBU). Bidang lainnya meliputi proyek dan angkutan limbah B3. PCS turut menjalankan perdagangan umum barang dan jasa. Perbengkelan otomotif menjadi bagian dari layanan perusahaan.</p><p>Setiap layanan mendukung kebutuhan operasional pelanggan dari sektor industri yang beragam. Pelajari pilihan layanan melalui halaman <a href=\"/layanan-pcs\">Bisnis Petrokopindo</a>. Untuk kebutuhan material handling, kunjungi halaman <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a>. Kebutuhan distribusi dapat dipelajari melalui halaman <a href=\"/layanan-pcs/jasa-angkutan-truk\">jasa angkutan truk</a>. Informasi pergudangan tersedia pada halaman <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan dan Mobile Bagging Unit</a>.</p>"
+   },
+   {
+    "type": "text",
+    "heading": "Mengikuti Kegiatan, Inovasi, dan Keselamatan Kerja",
+    "body": "<p>Selain layanan, halaman ini memuat dokumentasi kegiatan dan pencapaian perusahaan. Pembaca dapat menemukan berita tentang program K3 dan pelatihan karyawan. Informasi pemeliharaan armada turut menunjukkan pentingnya kesiapan operasional. Artikel tentang inovasi memberikan gambaran mengenai upaya perbaikan proses kerja.</p><p>Setiap publikasi perlu didukung data dan dokumentasi yang akurat. Dengan demikian, informasi yang disampaikan tetap relevan dan dapat dipercaya. PCS mengutamakan penyajian informasi yang jelas, terstruktur, dan mudah dipahami. Judul artikel dibuat spesifik agar pembaca cepat menemukan topik yang dibutuhkan.</p><p>Konten juga dilengkapi tautan ke layanan terkait. Tautan tersebut membantu pengunjung melanjutkan pencarian informasi di website. Pembaca dapat melihat berita terbaru secara berkala. Kunjungi website Petrokopindo untuk mengenal aktivitas dan layanan perusahaan lebih jauh.</p>"
+   },
+   {
+    "type": "text",
+    "heading": "Temukan Berita dan Solusi Industri dari PCS",
+    "body": "<p>Berita Petrokopindo menjadi sarana untuk mengenal perkembangan perusahaan. Halaman ini juga membantu pengunjung menemukan informasi layanan yang relevan. Bagi perusahaan yang membutuhkan dukungan logistik, PCS menyediakan berbagai pilihan layanan. Setiap kebutuhan dapat didiskusikan sesuai jenis pekerjaan dan kebutuhan operasional.</p><p>Untuk pertanyaan layanan, silakan <a href=\"/hubungi-pcs\">hubungi tim Petrokopindo</a>. Tim PCS dapat membantu memberikan informasi sesuai kebutuhan perusahaan Anda.</p>"
+   }
+  ],
   "template": "news",
-  "hero_image": null,
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Kegiatan perusahaan, wawasan logistik, dan panduan alat berat.",
   "type": "page",
   "sort": 0
@@ -1838,7 +1856,9 @@
    {
     "type": "text",
     "heading": "Komitmen PCS terhadap K3",
-    "body": "<p>PCS berkomitmen membangun budaya keselamatan yang mendorong setiap insan perusahaan untuk memahami, menerapkan, dan meningkatkan standar K3 dalam aktivitas kerja sehari-hari.</p><p>Komitmen tersebut diwujudkan melalui penguatan kompetensi, sosialisasi keselamatan, pemeriksaan kondisi kerja, serta peningkatan kesadaran terhadap potensi risiko di lapangan.</p><p>Pendekatan ini sejalan dengan penerapan <strong>tata kelola perusahaan</strong> yang mengutamakan kepatuhan, tanggung jawab, dan perbaikan berkelanjutan.</p>"
+    "body": "<p>PCS berkomitmen membangun budaya keselamatan yang mendorong setiap insan perusahaan untuk memahami, menerapkan, dan meningkatkan standar K3 dalam aktivitas kerja sehari-hari.</p><p>Komitmen tersebut diwujudkan melalui penguatan kompetensi, sosialisasi keselamatan, pemeriksaan kondisi kerja, serta peningkatan kesadaran terhadap potensi risiko di lapangan.</p><p>Pendekatan ini sejalan dengan penerapan <strong>tata kelola perusahaan</strong> yang mengutamakan kepatuhan, tanggung jawab, dan perbaikan berkelanjutan.</p>",
+    "image": "keselamatan-dan-kesehatan-kerja-petrokopindo-2.webp",
+    "image_alt": "Apel keselamatan kerja PCS"
    },
    {
     "type": "cards",
@@ -1848,7 +1868,7 @@
      {
       "title": "K3 pada Alat Berat",
       "text": "<p>Pengoperasian excavator, forklift, wheel loader, dan alat berat lainnya membutuhkan operator yang kompeten serta memahami prosedur keselamatan. Pemeriksaan kondisi unit sebelum bekerja juga menjadi bagian penting untuk memastikan peralatan siap digunakan.</p><p>Prinsip tersebut mendukung layanan <a href=\"/layanan-pcs/persewaan-alat-berat\"><strong>Persewaan Alat Berat PCS</strong></a>, khususnya untuk pekerjaan yang membutuhkan alat berat secara aman dan optimal.</p>",
-      "icon": "shield-check"
+      "icon": "excavator"
      },
      {
       "title": "K3 pada Pergudangan dan Material Handling",
@@ -1863,7 +1883,7 @@
      {
       "title": "K3 pada Perbengkelan & Perawatan Kendaraan",
       "text": "<p>Aktivitas perbengkelan memiliki risiko yang berkaitan dengan mesin, peralatan kerja, energi, serta material pendukung. Karena itu, lingkungan kerja perlu dikelola dengan prosedur keselamatan yang tepat.</p><p>Penerapan K3 mendukung kegiatan <a href=\"/layanan-pcs/perbengkelan-otomotif\"><strong>Perbengkelan Otomotif PCS</strong></a> agar proses perawatan dan perbaikan kendaraan dapat dilakukan secara aman, terkontrol, dan profesional.</p>",
-      "icon": "truck"
+      "icon": "wrench"
      }
     ]
    },
@@ -1899,7 +1919,7 @@
     "body": "<p>Penerapan keselamatan dan kesehatan kerja memberikan fondasi penting bagi operasional PCS yang aman, andal, dan berkelanjutan. Pengendalian risiko yang baik tidak hanya membantu melindungi pekerja, tetapi juga mendukung kontinuitas layanan kepada pelanggan.</p><p>Pendekatan K3 diterapkan sebagai bagian dari upaya PCS dalam memberikan <strong>solusi sarana logistik</strong> yang profesional dan terpercaya bagi kebutuhan industri di Indonesia.</p>"
    }
   ],
-  "hero_image": "2026-08-keselamatan-dan-kesehatan-kerja-petrokopindo.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Keselamatan sebagai bagian dari budaya kerja, bukan sekadar kepatuhan prosedur.",
   "type": "page",
   "sort": 0,
@@ -1917,9 +1937,7 @@
    {
     "type": "text",
     "heading": "Mengenal PT Petrokopindo Cipta Selaras",
-    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) merupakan perusahaan yang bergerak di bidang <strong>solusi sarana logistik</strong> untuk mendukung kebutuhan operasional dan rantai pasok berbagai sektor industri di Indonesia. Lihat <a href=\"/solusi-industri\">solusi industri PCS</a> untuk sektor yang kami layani.</p><p>Berbasis di Kabupaten Gresik, Jawa Timur. PCS menyediakan layanan yang mencakup <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a>, <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkutan truk</a>, <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan dan Mobile Bagging Unit (MBU)</a>, <a href=\"/layanan-pcs/proyek-dan-angkutan-limbah-b3\">proyek dan angkutan limbah B3</a>, <a href=\"/layanan-pcs/jasa-perdagangan-umum\">perdagangan umum</a>, serta <a href=\"/layanan-pcs/perbengkelan-otomotif\">perbengkelan otomotif</a>.</p><p>Dengan <strong>pengalaman sejak 1990</strong> (baca <a href=\"/sejarah-pcs\">sejarah PCS</a>), PCS terus mengembangkan sumber daya manusia, sarana operasional, sistem kerja, dan kualitas layanan. Kami bekerja berdasarkan <a href=\"/visi-misi-pcs\">visi, misi dan nilai-nilai perusahaan</a>, dengan komitmen pada <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">keselamatan dan kesehatan kerja (K3)</a> serta <a href=\"/legalitas-pcs\">legalitas dan perizinan resmi</a> untuk memberikan solusi yang profesional, aman, dan sesuai kebutuhan pelanggan.</p><p>Secara sederhana, PCS adalah mitra yang menyediakan sarana dan jasa pendukung logistik agar aktivitas industri, distribusi, pergudangan, material handling, transportasi, dan operasional lainnya dapat berjalan lebih efektif. Ikuti <a href=\"/berita-petrokopindo\">berita dan kegiatan terbaru PCS</a> atau <a href=\"/karir\">bergabung bersama kami</a>.</p>",
-    "image": "profil-gedung-petrokopindo-1.webp",
-    "image_alt": "Gedung PCS di Roomo, Manyar, Gresik"
+    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) merupakan perusahaan yang bergerak di bidang <strong>solusi sarana logistik</strong> untuk mendukung kebutuhan operasional dan rantai pasok berbagai sektor industri di Indonesia. Lihat <a href=\"/solusi-industri\">solusi industri PCS</a> untuk sektor yang kami layani.</p><p>Berbasis di Kabupaten Gresik, Jawa Timur. PCS menyediakan layanan yang mencakup <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a>, <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkutan truk</a>, <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan dan Mobile Bagging Unit (MBU)</a>, <a href=\"/layanan-pcs/proyek-dan-angkutan-limbah-b3\">proyek dan angkutan limbah B3</a>, <a href=\"/layanan-pcs/jasa-perdagangan-umum\">perdagangan umum</a>, serta <a href=\"/layanan-pcs/perbengkelan-otomotif\">perbengkelan otomotif</a>.</p><p>Dengan <strong>pengalaman sejak 1990</strong> (baca <a href=\"/sejarah-pcs\">sejarah PCS</a>), PCS terus mengembangkan sumber daya manusia, sarana operasional, sistem kerja, dan kualitas layanan. Kami bekerja berdasarkan <a href=\"/visi-misi-pcs\">visi, misi dan nilai-nilai perusahaan</a>, dengan komitmen pada <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">keselamatan dan kesehatan kerja (K3)</a> serta <a href=\"/legalitas-pcs\">legalitas dan perizinan resmi</a> untuk memberikan solusi yang profesional, aman, dan sesuai kebutuhan pelanggan.</p><p>Secara sederhana, PCS adalah mitra yang menyediakan sarana dan jasa pendukung logistik agar aktivitas industri, distribusi, pergudangan, material handling, transportasi, dan operasional lainnya dapat berjalan lebih efektif. Ikuti <a href=\"/berita-petrokopindo\">berita dan kegiatan terbaru PCS</a> atau <a href=\"/karir\">bergabung bersama kami</a>.</p>"
    },
    {
     "type": "text",
@@ -1934,17 +1952,17 @@
      {
       "name": "Waluyo Sirdjo",
       "role": "Direktur Utama",
-      "image": ""
+      "image": "cropped-thumbnail-petrokopindo.webp"
      },
      {
       "name": "Krishna Padja Kurniawan",
       "role": "Direktur Keuangan",
-      "image": ""
+      "image": "cropped-thumbnail-petrokopindo.webp"
      },
      {
       "name": "M. Chandra Budiman",
       "role": "Direktur Operasional",
-      "image": ""
+      "image": "cropped-thumbnail-petrokopindo.webp"
      }
     ]
    },
@@ -1961,12 +1979,16 @@
    {
     "type": "text",
     "heading": "Komitmen terhadap Kualitas, Keselamatan, dan Kepatuhan",
-    "body": "<p>Bagi PCS, <a href=\"/sertifikat-iso\">komitmen kualitas layanan</a> tidak terlepas dari penerapan keselamatan, pengelolaan lingkungan, serta sistem manajemen yang terukur.</p><p>PCS menerapkan sistem manajemen yang mencakup <strong>ISO 9001, ISO 14001, dan ISO 45001</strong>, serta melakukan pemeliharaan sistem melalui audit dan evaluasi berkala.</p><p>Pendekatan tersebut menjadi bagian dari upaya perusahaan untuk menjaga konsistensi layanan sekaligus mendukung peningkatan berkelanjutan.</p>"
+    "body": "<p>Bagi PCS, <a href=\"/sertifikat-iso\">komitmen kualitas layanan</a> tidak terlepas dari penerapan keselamatan, pengelolaan lingkungan, serta sistem manajemen yang terukur.</p><p>PCS menerapkan sistem manajemen yang mencakup <strong>ISO 9001, ISO 14001, dan ISO 45001</strong>, serta melakukan pemeliharaan sistem melalui audit dan evaluasi berkala.</p><p>Pendekatan tersebut menjadi bagian dari upaya perusahaan untuk menjaga konsistensi layanan sekaligus mendukung peningkatan berkelanjutan.</p>",
+    "image": "smk3-profil-petrokopindo.webp",
+    "image_alt": "Insan PCS berhelm keselamatan"
    },
    {
     "type": "text",
     "heading": "Area Layanan dan Lokasi PCS",
-    "body": "<p>Kantor pusat PT Petrokopindo Cipta Selaras berada di:</p><p><strong>Jl. Raya Roomo No. 242, Manyar, Gresik 61151, Jawa Timur, Indonesia.</strong></p><p>Dari Gresik, PCS mengembangkan layanan untuk mendukung kebutuhan pelanggan di berbagai wilayah sesuai karakteristik bisnis dan kebutuhan operasional.</p><p>Layanan pergudangan dan MBU, misalnya, tersedia di <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\"><strong>Gresik, Lampung, Padang, dan Makassar</strong></a>.</p><p>Bagi perusahaan yang mencari <strong>mitra logistik di Gresik, Jawa Timur, maupun wilayah operasional lainnya</strong>, PCS menyediakan berbagai pilihan layanan yang dapat disesuaikan dengan kebutuhan proyek dan bisnis.</p>"
+    "body": "<p>Kantor pusat PT Petrokopindo Cipta Selaras berada di:</p><p><strong>Jl. Raya Roomo No. 242, Manyar, Gresik 61151, Jawa Timur, Indonesia.</strong></p><p>Dari Gresik, PCS mengembangkan layanan untuk mendukung kebutuhan pelanggan di berbagai wilayah sesuai karakteristik bisnis dan kebutuhan operasional.</p><p>Layanan pergudangan dan MBU, misalnya, tersedia di <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\"><strong>Gresik, Lampung, Padang, dan Makassar</strong></a>.</p><p>Bagi perusahaan yang mencari <strong>mitra logistik di Gresik, Jawa Timur, maupun wilayah operasional lainnya</strong>, PCS menyediakan berbagai pilihan layanan yang dapat disesuaikan dengan kebutuhan proyek dan bisnis.</p>",
+    "image": "galeri-landscape2-petrokopindo.webp",
+    "image_alt": "Deretan forklift PCS"
    },
    {
     "type": "list",
@@ -2016,7 +2038,7 @@
     ]
    }
   ],
-  "hero_image": "pcs-building-solusi-sarana-logistik-petrokopindo.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Mitra solusi sarana logistik industri yang berbasis di Gresik sejak 1990.",
   "type": "page",
   "sort": 0,
@@ -2050,10 +2072,28 @@
     "type": "text",
     "heading": "Informasi yang Sebaiknya Disampaikan",
     "body": "<p>Agar laporan dapat ditindaklanjuti secara efektif, mohon sertakan informasi berikut:</p><ul><li>What – Apa bentuk pelanggaran yang terjadi?</li><li>Who – Siapa pihak yang diduga terlibat?</li><li>When – Kapan kejadian tersebut terjadi?</li><li>Where – Di mana lokasi kejadian?</li><li>Why – Mengapa pelanggaran tersebut terjadi (jika diketahui)?</li><li>How – Bagaimana kronologi atau modus kejadian?</li></ul><p>Apabila tersedia, lampirkan dokumen, foto, video, rekaman, atau bukti pendukung lainnya yang dapat memperkuat laporan.</p>"
+   },
+   {
+    "type": "gallery",
+    "heading": "",
+    "items": [
+     {
+      "image": "kerahasian-dan-perlindungan-pelapor-petrokopindo.webp",
+      "alt": "Komitmen kerahasiaan dan perlindungan pelapor"
+     },
+     {
+      "image": "proses-penanganan-laporan-westleblowing-system-pcs-1.webp",
+      "alt": "Proses penanganan laporan WBS"
+     },
+     {
+      "image": "petrokopindo-anti-suap.webp",
+      "alt": "PCS anti suap"
+     }
+    ]
    }
   ],
   "template": "wbs",
-  "hero_image": null,
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Laporkan dugaan pelanggaran secara aman. Identitas Anda boleh dirahasiakan.",
   "type": "page",
   "sort": 0
@@ -2092,10 +2132,20 @@
      {
       "title": "ISO 37001:2016",
       "text": "<p>Sistem manajemen anti penyuapan untuk ruang lingkup: bidang angkutan, alat berat, MBU dan pergudangan, perdagangan barang dan auto service, serta perdagangan jasa.</p>",
-      "icon": "ban"
+      "icon": "scale"
      }
     ],
     "outro": "<p>Ketiga standar tersebut menjadi bagian penting dalam pengelolaan kegiatan usaha PCS. Melalui penerapan sertifikat ISO PCS, perusahaan berupaya menjaga kualitas layanan, mengendalikan dampak lingkungan, dan meningkatkan keselamatan kerja.</p>"
+   },
+   {
+    "type": "gallery",
+    "heading": "",
+    "items": [
+     {
+      "image": "whatsapp-image-2026-06-09-at-09-25-50.webp",
+      "alt": "Sertifikat SNI ISO 37001:2016"
+     }
+    ]
    },
    {
     "type": "accordion",
@@ -2177,7 +2227,7 @@
     ]
    }
   ],
-  "hero_image": "smk3-profil-petrokopindo.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Sistem manajemen mutu, lingkungan, serta keselamatan dan kesehatan kerja.",
   "type": "page",
   "sort": 0
@@ -2195,7 +2245,7 @@
    }
   ],
   "template": "documents",
-  "hero_image": null,
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Dokumen resmi PCS versi terbaru, siap diunduh.",
   "type": "page",
   "sort": 0,
@@ -2228,7 +2278,7 @@
     "body": "<p>Untuk proses <strong>sewa forklift di Petrokopindo</strong>, pelanggan perlu menyampaikan informasi pekerjaan secara lengkap agar kebutuhan unit dapat disesuaikan. Informasi yang perlu dipersiapkan meliputi:</p><ol><li>Data dan identitas perusahaan penyewa.</li><li>Lokasi penggunaan forklift.</li><li>Jenis dan berat material yang akan dipindahkan.</li><li>Kapasitas forklift yang dibutuhkan.</li><li>Periode atau durasi sewa.</li><li>Kondisi dan karakteristik area kerja.</li><li>Kebutuhan operator forklift.</li><li>Persyaratan keamanan dan perizinan pekerjaan di lokasi.</li><li>Dokumen administrasi yang diperlukan sesuai ketentuan kerja sama.</li></ol><p>Pada ketentuan produk forklift Petrokopindo, <strong>harga sewa sudah termasuk operator</strong>, sedangkan BBM, biaya mob – demob, dan PPN 11% belum termasuk. Penyewaan juga memiliki ketentuan minimal 8 jam per hari, sementara keamanan alat dan perizinan pekerjaan menjadi tanggung jawab pihak penyewa.</p>"
    }
   ],
-  "hero_image": "alat-berat-material-handling-pcs.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Lima pilihan kapasitas, dari 3 sampai 15 ton.",
   "type": "page",
   "sort": 0,
@@ -2298,7 +2348,7 @@
   ],
   "type": "product",
   "sort": 8,
-  "card_image": "excavator-pc-75.webp",
+  "card_image": "excavator-pc-75-2.webp",
   "data": {
    "category": "Excavator",
    "capacity": "PC-75",
@@ -2315,19 +2365,16 @@
    "terms": [],
    "gallery": [
     {
-     "image": "sewa-excavator-petrokopindo-gresik.webp",
-     "alt": "Excavator PCS"
+     "image": "exc-01-scaled.webp",
+     "alt": "Sewa Excavator PC-75"
     },
     {
-     "image": "sewa-alat-berat-petrokopindo-gresik.webp",
-     "alt": "Excavator PCS"
-    },
-    {
-     "image": "solusi-proyek-operasional-industri-pcs.webp",
-     "alt": "Excavator PCS"
+     "image": "sewa-excavator-petrokopindo-gresik-1.webp",
+     "alt": "Sewa Excavator PC-75"
     }
    ]
   },
+  "hero_image": null,
   "cta": {
    "title": "Butuh Sewa Excavator PC-75?",
    "text": "Sampaikan kebutuhan proyek Anda kepada PT Petrokopindo Cipta Selaras (PCS). Tim PCS dapat membantu memberikan informasi mengenai sewa excavator PC-75, kebutuhan alat berat, serta solusi yang sesuai dengan lokasi dan pekerjaan Anda."
@@ -2400,7 +2447,7 @@
   ],
   "type": "product",
   "sort": 9,
-  "card_image": "exc-pc-200-d.webp",
+  "card_image": "exc-pc-200-a-1.webp",
   "data": {
    "category": "Excavator",
    "capacity": "PC-200",
@@ -2436,19 +2483,16 @@
    ],
    "gallery": [
     {
-     "image": "sewa-excavator-petrokopindo-gresik.webp",
-     "alt": "Excavator PCS"
+     "image": "exc-pc-200-c-1.webp",
+     "alt": "Sewa Excavator PC-200"
     },
     {
-     "image": "sewa-alat-berat-petrokopindo-gresik.webp",
-     "alt": "Excavator PCS"
-    },
-    {
-     "image": "solusi-proyek-operasional-industri-pcs.webp",
-     "alt": "Excavator PCS"
+     "image": "sewa-excavator-petrokopindo-gresik-1.webp",
+     "alt": "Sewa Excavator PC-200"
     }
    ]
   },
+  "hero_image": null,
   "cta": {
    "title": "Ajukan Kebutuhan Excavator PC-200",
    "text": "Kebutuhan alat berat setiap proyek memiliki karakteristik yang berbeda. Petrokopindo membantu perusahaan mendapatkan solusi sarana logistik dan alat berat yang disesuaikan dengan kebutuhan operasional. Hubungi PT Petrokopindo Cipta Selaras untuk konsultasi kebutuhan sewa excavator PC-200, termasuk lokasi pekerjaan, durasi sewa, spesifikasi unit, dan kebutuhan proyek Anda."
@@ -2467,9 +2511,33 @@
     "body": "<p>PT Petrokopindo Cipta Selaras (PCS) menyediakan solusi <a href=\"/layanan-pcs/persewaan-alat-berat\">persewaan alat berat</a> untuk mendukung kebutuhan operasional industri, pergudangan, material handling, dan kegiatan logistik. Melalui layanan sewa alat berat di Gresik, PCS membantu perusahaan memenuhi kebutuhan peralatan operasional sesuai karakteristik pekerjaan dan kondisi lapangan.</p>"
    },
    {
+    "type": "cards",
+    "heading": "Pilihan Alat Berat",
+    "intro": "<p>Temukan pilihan alat berat dari PT Petrokopindo Cipta Selaras (PCS) untuk mendukung kebutuhan industri, pergudangan, material handling, dan proyek operasional. Tersedia pilihan forklift, wheel loader, dan excavator yang dapat disesuaikan dengan jenis pekerjaan, kapasitas, serta kondisi lapangan.</p><p>Jelajahi setiap kategori alat berat untuk mengetahui fungsi, spesifikasi, dan kesesuaiannya dengan kebutuhan operasional perusahaan Anda. Untuk informasi ketersediaan unit dan penawaran harga, silakan hubungi tim PCS.</p>",
+    "items": [
+     {
+      "title": "Forklift",
+      "text": "<p><strong>Solusi Material Handling untuk Kebutuhan Industri</strong></p><p>Forklift digunakan untuk membantu proses pemindahan, pengangkatan, dan penataan barang di area pergudangan maupun fasilitas industri. Pemilihan kapasitas forklift yang tepat membantu mendukung kelancaran aktivitas bongkar muat dan penanganan material.</p>         <ul><li><strong>Pilihan kapasitas:</strong> sesuai unit yang tersedia.</li><li><strong>Fungsi:</strong> pemindahan barang, penataan material, dan kegiatan bongkar muat.</li><li><strong>Aplikasi:</strong> pergudangan, kawasan industri, dan operasional logistik.</li></ul>",
+      "image": "sewa-forklift-petrokopindo-gresik.webp"
+     },
+     {
+      "title": "Wheel Loader",
+      "text": "<p><strong>Dukungan Pemindahan dan Pemuatan Material</strong></p><p>Wheel loader merupakan alat berat yang digunakan untuk mendukung pekerjaan pemindahan dan pemuatan material curah. Unit ini dapat membantu kegiatan operasional yang membutuhkan penanganan material di area industri maupun lokasi proyek.</p>   <ul><li><strong>Pilihan kapasitas bucket:</strong> sesuai spesifikasi unit yang tersedia.</li><li><strong>Fungsi:</strong> pemuatan, pemindahan, dan penanganan material.</li><li><strong>Aplikasi:</strong> area material curah, fasilitas industri, dan lokasi proyek.</li></ul>",
+      "image": "sewa-wheel-loader-petrokopindo.webp"
+     },
+     {
+      "title": "Excavator",
+      "text": "<p><strong>Solusi Alat Berat untuk Pekerjaan Proyek</strong></p><p>Excavator mendukung pekerjaan penggalian, penataan lahan, dan pekerjaan tanah sesuai kebutuhan proyek serta karakteristik lokasi. Pemilihan unit perlu mempertimbangkan kondisi lapangan, ruang kerja, dan spesifikasi teknis yang dibutuhkan.</p>   <ul><li><strong>Pilihan unit:</strong> sesuai unit yang tersedia.</li><li><strong>Fungsi:</strong> penggalian, pekerjaan tanah, dan penataan lahan.</li><li><strong>Aplikasi:</strong> proyek konstruksi, pekerjaan infrastruktur, dan operasional industri yang relevan.</li></ul>",
+      "image": "sewa-excavator-petrokopindo-gresik-1.webp"
+     }
+    ]
+   },
+   {
     "type": "text",
     "heading": "Solusi Persewaan Alat Berat untuk Perusahaan",
-    "body": "<p>Pemilihan alat berat yang sesuai membantu perusahaan merencanakan pekerjaan secara lebih terarah. PCS mengutamakan pendekatan profesional dalam memahami kebutuhan pelanggan, mulai dari jenis pekerjaan, kapasitas alat, lokasi operasional, hingga durasi penggunaan.</p><p>Dengan dukungan layanan yang berorientasi pada kebutuhan industri, PCS berupaya menjadi mitra yang andal bagi perusahaan dalam mendukung kelancaran aktivitas operasional dan logistik.</p>"
+    "body": "<p>Pemilihan alat berat yang sesuai membantu perusahaan merencanakan pekerjaan secara lebih terarah. PCS mengutamakan pendekatan profesional dalam memahami kebutuhan pelanggan, mulai dari jenis pekerjaan, kapasitas alat, lokasi operasional, hingga durasi penggunaan.</p><p>Dengan dukungan layanan yang berorientasi pada kebutuhan industri, PCS berupaya menjadi mitra yang andal bagi perusahaan dalam mendukung kelancaran aktivitas operasional dan logistik.</p>",
+    "image": "sewa-excavator-petrokopindo-gresik.webp",
+    "image_alt": "Excavator PCS"
    },
    {
     "type": "faq",
@@ -2491,17 +2559,23 @@
       "q": "Apakah layanan sewa alat berat tersedia di Gresik?",
       "a": "<p>PCS beroperasi di Gresik. Untuk memastikan cakupan lokasi layanan dan ketersediaan unit pada lokasi pekerjaan tertentu, calon pelanggan dapat menghubungi tim PCS secara langsung.</p>"
      }
-    ]
+    ],
+    "image": "background-persewaan-alat-berat-petrokopindo.webp"
    }
   ],
   "template": "catalog",
   "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Bandingkan kapasitas dan pilih unit yang sesuai dengan pekerjaan Anda.",
+  "data": {
+   "picker_title": "Berapa berat muatan Anda?",
+   "picker_text": "Geser untuk melihat forklift yang sanggup mengangkatnya. Ini rekomendasi awal, tim PCS memastikan unit yang tepat setelah tahu dimensi muatan dan kondisi lokasi."
+  },
   "type": "page",
   "sort": 0,
   "cta": {
    "title": "Butuh Alat Berat untuk Operasional Perusahaan Anda?",
-   "text": "Konsultasikan kebutuhan persewaan alat berat bersama PT Petrokopindo Cipta Selaras. Sampaikan jenis pekerjaan, lokasi operasional, kapasitas yang dibutuhkan, dan durasi penggunaan agar tim PCS dapat membantu memberikan informasi mengenai pilihan unit yang sesuai. Hubungi Petrokopindo untuk mengajukan kebutuhan sewa alat berat Anda."
+   "text": "Konsultasikan kebutuhan persewaan alat berat bersama PT Petrokopindo Cipta Selaras. Sampaikan jenis pekerjaan, lokasi operasional, kapasitas yang dibutuhkan, dan durasi penggunaan agar tim PCS dapat membantu memberikan informasi mengenai pilihan unit yang sesuai. Hubungi Petrokopindo untuk mengajukan kebutuhan sewa alat berat Anda.",
+   "image": "sewa-alat-berat-petrokopindo-gresik.webp"
   }
  },
  {
@@ -2523,7 +2597,9 @@
    {
     "type": "text",
     "heading": "Unit Siap Pakai dan Keselamatan Kerja Terjaga",
-    "body": "<p>Alat yang rusak di lapangan menghentikan seluruh pekerjaan Anda. Maka dari itu, PCS memeriksa dan merawat setiap unit secara berkala sebelum unit berangkat ke lokasi Anda. Operator berpengalaman juga mengoperasikan unit sesuai prosedur keselamatan.</p><p>Lebih lanjut, PCS menerapkan standar K3 di setiap layanan. Anda dapat meninjau <a href=\"/sertifikat-iso\">sertifikat ISO PCS</a>, <a href=\"/legalitas-pcs\">legalitas perusahaan</a>, dan <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">penerapan K3</a> sebelum memutuskan. Dengan demikian, tim pengadaan Anda memiliki dasar yang jelas untuk memilih vendor.</p>"
+    "body": "<p>Alat yang rusak di lapangan menghentikan seluruh pekerjaan Anda. Maka dari itu, PCS memeriksa dan merawat setiap unit secara berkala sebelum unit berangkat ke lokasi Anda. Operator berpengalaman juga mengoperasikan unit sesuai prosedur keselamatan.</p><p>Lebih lanjut, PCS menerapkan standar K3 di setiap layanan. Anda dapat meninjau <a href=\"/sertifikat-iso\">sertifikat ISO PCS</a>, <a href=\"/legalitas-pcs\">legalitas perusahaan</a>, dan <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">penerapan K3</a> sebelum memutuskan. Dengan demikian, tim pengadaan Anda memiliki dasar yang jelas untuk memilih vendor.</p>",
+    "image": "alat-berat-petrokopindo-solusi-sarana-logistik.webp",
+    "image_alt": "Wheel loader di depan gedung PCS"
    },
    {
     "type": "steps",
@@ -2562,17 +2638,17 @@
      {
       "title": "Operator berpengalaman",
       "text": "<p>Operator bekerja sesuai prosedur K3.</p>",
-      "icon": "shield-check"
+      "icon": "steering"
      },
      {
       "title": "Harga kompetitif",
       "text": "<p>Anda mendapat penawaran sesuai kebutuhan nyata, tanpa spesifikasi berlebih.</p>",
-      "icon": "scale"
+      "icon": "coins"
      },
      {
       "title": "Layanan terpadu",
       "text": "<p>PCS juga menyediakan <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkutan truk</a> dan <a href=\"/layanan-pcs/pergudangan-dan-mobile-bagging-unit\">pergudangan</a>, jadi Anda cukup berurusan dengan satu vendor.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Lokasi dekat",
@@ -2606,13 +2682,17 @@
   ],
   "type": "service",
   "sort": 1,
-  "icon": "construction",
-  "hero_image": "sewa-excavator-petrokopindo-gresik.webp",
-  "card_image": "persewaan-alat-berat-petrokopindo.webp",
+  "icon": "excavator",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "sewa-alat-berat-wheel-loader-petrokopindo.webp",
   "summary": "Sewa forklift, wheel loader, dan excavator untuk mendukung material handling dan operasional industri.",
+  "data": {
+   "list_image": "persewaan-alat-berat-petrokopindo.webp"
+  },
   "cta": {
    "title": "Minta Penawaran Sewa Alat Berat Sekarang",
-   "text": "Jadwal proyek Anda tidak menunggu. Hubungi tim PCS hari ini, lalu dapatkan rekomendasi unit dan penawaran sesuai kebutuhan Anda."
+   "text": "Jadwal proyek Anda tidak menunggu. Hubungi tim PCS hari ini, lalu dapatkan rekomendasi unit dan penawaran sesuai kebutuhan Anda.",
+   "image": "sewa-alat-berat-wheel-loader-petrokopindo.webp"
   }
  },
  {
@@ -2624,7 +2704,9 @@
    {
     "type": "text",
     "heading": "",
-    "body": "<p><strong>Jasa angkutan limbah B3</strong> dari Petrokopindo Cipta Selaras melayani pengangkutan limbah B3 medis dan industri dari Gresik, Jawa Timur. Layanan ini lahir dari pengalaman kami di bidang angkutan industri dan menjadi bagian dari layanan <a href=\"/layanan-pcs/proyek-dan-angkutan-limbah-b3\">proyek dan angkutan limbah B3</a> kami, sebagai bagian dari <a href=\"/pengelolaan-limbah-b3\">pengelolaan limbah B3</a> yang sesuai ketentuan.</p><p>Dengan berbekal <a href=\"/legalitas-pcs\">legalitas</a>, <a href=\"/sertifikat-iso\">sertifikat ISO</a>, dan SMK3 yang memadai, kami siap melayani kebutuhan angkutan limbah B3 medis dan industri Anda dengan unggul dan terpercaya</p>"
+    "body": "<p><strong>Jasa angkutan limbah B3</strong> dari Petrokopindo Cipta Selaras melayani pengangkutan limbah B3 medis dan industri dari Gresik, Jawa Timur. Layanan ini lahir dari pengalaman kami di bidang angkutan industri dan menjadi bagian dari layanan <a href=\"/layanan-pcs/proyek-dan-angkutan-limbah-b3\">proyek dan angkutan limbah B3</a> kami, sebagai bagian dari <a href=\"/pengelolaan-limbah-b3\">pengelolaan limbah B3</a> yang sesuai ketentuan.</p><p>Dengan berbekal <a href=\"/legalitas-pcs\">legalitas</a>, <a href=\"/sertifikat-iso\">sertifikat ISO</a>, dan SMK3 yang memadai, kami siap melayani kebutuhan angkutan limbah B3 medis dan industri Anda dengan unggul dan terpercaya</p>",
+    "image": "whatsapp-image-2022-01-06-at-13-48-07.webp",
+    "image_alt": "Dump truck PCS"
    },
    {
     "type": "cards",
@@ -2651,7 +2733,7 @@
      {
       "title": "Armada andal",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Personel ahli",
@@ -2666,17 +2748,17 @@
      {
       "title": "Tarif kompetitif",
       "text": "",
-      "icon": "scale"
+      "icon": "coins"
      },
      {
       "title": "Menggunakan GPS",
       "text": "",
-      "icon": "map-pin"
+      "icon": "gps"
      },
      {
       "title": "Layanan pelanggan",
       "text": "",
-      "icon": "message-circle"
+      "icon": "headset"
      }
     ]
    },
@@ -2718,12 +2800,12 @@
      {
       "title": "Dump truck",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-dump"
      },
      {
       "title": "Wingbox Truck",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Engkel Truck",
@@ -2733,7 +2815,7 @@
      {
       "title": "Car Box",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-box"
      }
     ]
    },
@@ -2776,13 +2858,14 @@
     ]
    }
   ],
-  "hero_image": "truk-limbah-b3-petrokopindo-solusi-sarana-logistik.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Pengangkutan limbah B3 medis dan industri dari Gresik, Jawa Timur.",
   "type": "page",
   "sort": 0,
   "cta": {
    "title": "Hubungi Kami",
-   "text": "Konsultasikan kebutuhan angkutan limbah B3 medis maupun industri Anda bersama tim Petrokopindo. Kami siap membantu dengan armada yang andal, personel ahli, dan legalitas lengkap. Hubungi kami untuk informasi layanan dan penawaran tarif."
+   "text": "Konsultasikan kebutuhan angkutan limbah B3 medis maupun industri Anda bersama tim Petrokopindo. Kami siap membantu dengan armada yang andal, personel ahli, dan legalitas lengkap. Hubungi kami untuk informasi layanan dan penawaran tarif.",
+   "image": "truk-limbah-b3-petrokopindo-solusi-sarana-logistik.webp"
   }
  },
  {
@@ -2794,7 +2877,9 @@
    {
     "type": "text",
     "heading": "Efisien, Aman, dan Tepat Waktu",
-    "body": "<p>Anda sedang mencari <strong>jasa angkutan truk di Gresik</strong> yang siap jalan sesuai jadwal? PT Petrokopindo Cipta Selaras (PCS) menyediakan armada truk untuk industri dengan unit yang banyak, usia di bawah 5 tahun, dan perawatan rutin. Oleh karena itu, muatan Anda tiba aman dan operasional Anda tidak terhenti.</p><p>Selain itu, tim kami merencanakan setiap pengiriman berdasarkan jenis muatan, kapasitas armada, dan tujuan. Dengan demikian, Anda mendapat penawaran yang sesuai kebutuhan, bukan paket generik.</p>"
+    "body": "<p>Anda sedang mencari <strong>jasa angkutan truk di Gresik</strong> yang siap jalan sesuai jadwal? PT Petrokopindo Cipta Selaras (PCS) menyediakan armada truk untuk industri dengan unit yang banyak, usia di bawah 5 tahun, dan perawatan rutin. Oleh karena itu, muatan Anda tiba aman dan operasional Anda tidak terhenti.</p><p>Selain itu, tim kami merencanakan setiap pengiriman berdasarkan jenis muatan, kapasitas armada, dan tujuan. Dengan demikian, Anda mendapat penawaran yang sesuai kebutuhan, bukan paket generik.</p>",
+    "image": "transportasi-industri-area-pergudangan-petrokopindo-1.webp",
+    "image_alt": "Armada truk PCS"
    },
    {
     "type": "cards",
@@ -2804,17 +2889,17 @@
      {
       "title": "Tronton",
       "text": "<p>Kapasitas 30 ton</p>",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Trailer",
       "text": "<p>Kapasitas 50 ton</p>",
-      "icon": "truck"
+      "icon": "truck-trailer"
      },
      {
       "title": "Dump truck",
       "text": "<p>Kapasitas 20 ton</p>",
-      "icon": "truck"
+      "icon": "truck-dump"
      },
      {
       "title": "Engkel truck",
@@ -2824,12 +2909,12 @@
      {
       "title": "Flatbed truck",
       "text": "<p>Kapasitas 30 ton</p>",
-      "icon": "truck"
+      "icon": "truck-flatbed"
      },
      {
       "title": "Bucket",
       "text": "<p>Kapasitas 10 ton</p>",
-      "icon": "truck"
+      "icon": "bucket"
      }
     ]
    },
@@ -2841,37 +2926,37 @@
      {
       "title": "Unit banyak dan berusia di bawah 5 tahun",
       "text": "<p>Kami lebih mudah memenuhi permintaan Anda, termasuk saat jadwal padat.</p>",
-      "icon": "circle-check"
+      "icon": "truck-tronton"
      },
      {
       "title": "Perawatan preventif oleh mekanik ahli dan berpengalaman",
       "text": "<p>Armada siap beroperasi.</p>",
-      "icon": "shield-check"
+      "icon": "wrench"
      },
      {
       "title": "Armada dilengkapi sistem GPS",
       "text": "<p>Anda dan tim kami memantau perjalanan.</p>",
-      "icon": "circle-check"
+      "icon": "gps"
      },
      {
       "title": "Keur (Uji Kendaraan Bermotor) yang berlaku",
       "text": "<p>Setiap unit memenuhi syarat jalan.</p>",
-      "icon": "circle-check"
+      "icon": "clipboard-list"
      },
      {
       "title": "Prioritas keselamatan dan kesehatan kerja (K3)",
       "text": "<p>Di setiap kegiatan operasional.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Jangkauan luas",
       "text": "<p>Kami berpengalaman melayani angkutan jalur darat di seluruh Jawa, Sumatra, dan Kalimantan.</p>",
-      "icon": "circle-check"
+      "icon": "globe"
      },
      {
       "title": "Harga kompetitif dan fleksibel",
       "text": "<p>Kami menyesuaikan layanan dengan kebutuhan Anda.</p>",
-      "icon": "scale"
+      "icon": "coins"
      }
     ],
     "outro": ""
@@ -2959,10 +3044,13 @@
   ],
   "type": "service",
   "sort": 2,
-  "icon": "truck",
-  "hero_image": "bisnis-angkutan-truk-petrokopindo.webp",
-  "card_image": "bisnis-angkutan-truk-petrokopindo.webp",
+  "icon": "truck-tronton",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "jasa-angkutan-truk-aman-petrokopindo.webp",
   "summary": "Tronton, trailer, dump truck, dan armada lain untuk pengangkutan dan distribusi barang industri.",
+  "data": {
+   "list_image": "bisnis-angkutan-truk-petrokopindo.webp"
+  },
   "cta": {
    "title": "Minta Penawaran Angkutan Truk Sekarang",
    "text": "Jangan menunda jadwal distribusi Anda. Hubungi tim PCS sekarang, lalu sampaikan kebutuhan angkutan truk perusahaan Anda. Kami membalas dengan rekomendasi armada dan penawaran harga yang sesuai."
@@ -2985,34 +3073,28 @@
     "intro": "<p>Dengan konsep <em>one stop solution</em>, Anda tidak perlu membawa kendaraan ke beberapa bengkel berbeda. Selain itu, satu penyedia layanan memudahkan Anda memantau kondisi armada dan mengatur jadwal perawatan.</p>",
     "items": [
      {
-      "title": "Perawatan mesin",
-      "text": "<p>Tune up standar atau racing, scan ECU, overhaul, ganti oli, dan perawatan permesinan lainnya.</p>",
-      "icon": "wrench"
+      "title": "Auto Service",
+      "text": "<p>Tune up standar atau racing, scan ECU, overhaul, ganti oli, dan perawatan permesinan lainnya.</p><p>Perbaikan kaki-kaki, spooring dan balancing, serta penggantian ban.</p><p>Perawatan dan perbaikan AC kendaraan.</p>",
+      "image": "maintenance-petrokopindo.webp",
+      "icon_image": "logo-auto-service.webp"
      },
      {
-      "title": "Kaki-kaki",
-      "text": "<p>Perbaikan kaki-kaki, spooring dan balancing, serta penggantian ban.</p>",
-      "icon": "car"
-     },
-     {
-      "title": "AC",
-      "text": "<p>Perawatan dan perbaikan AC kendaraan.</p>",
-      "icon": "thermometer"
-     },
-     {
-      "title": "Cuci dan salon",
+      "title": "Auto Splash",
       "text": "<p>Cuci mobil, salon mobil, dan fogging AC.</p>",
-      "icon": "sparkles"
+      "image": "poles-mobil-bengkel-petrokopindo.webp",
+      "icon_image": "logo-auto-splash.webp"
      },
      {
-      "title": "Body repair dan pengecatan",
+      "title": "Auto Paint",
       "text": "<p>Perbaikan bodi dan pengecatan ulang mobil.</p>",
-      "icon": "paintbrush"
+      "image": "pengecatan-mobil-bengkel-petrokopindo.webp",
+      "icon_image": "logo-auto-paint.webp"
      },
      {
-      "title": "Armada berat",
+      "title": "Auto Works",
       "text": "<p>Maintenance dan perbaikan truk, bus, dan alat berat.</p>",
-      "icon": "truck"
+      "image": "perbaikan-alat-berat-bengkel-petrokopindo.webp",
+      "icon_image": "logo-auto-works.webp"
      }
     ]
    },
@@ -3021,41 +3103,22 @@
     "heading": "Layanan darurat 24/7",
     "body": "<p>Kerusakan tidak selalu datang pada jam kerja. Hubungi tim bengkel kami kapan saja melalui WhatsApp ketika armada Anda membutuhkan penanganan segera, lalu teknisi kami membantu Anda menentukan langkah berikutnya.</p>",
     "button_label": "WhatsApp Halo Bengkel PCS",
-    "button_url": "https://wa.me/628113142422"
-   },
-   {
-    "type": "gallery",
-    "heading": "Di bengkel kami",
-    "items": [
-     {
-      "image": "spooring-bengkel-petrokopindo.webp",
-      "alt": "Spooring dan balancing"
-     },
-     {
-      "image": "pengecatan-mobil-bengkel-petrokopindo.webp",
-      "alt": "Pengecatan bodi mobil"
-     },
-     {
-      "image": "poles-mobil-bengkel-petrokopindo.webp",
-      "alt": "Poles bodi mobil"
-     },
-     {
-      "image": "perbaikan-alat-berat-bengkel-petrokopindo.webp",
-      "alt": "Perbaikan alat berat"
-     }
-    ]
+    "button_url": "https://wa.me/628113142422",
+    "image": "logo-auto-works-1.webp"
    },
    {
     "type": "text",
     "heading": "Alasan Perusahaan Memilih PCS",
-    "body": "<p>Pertama, PCS berpengalaman sejak tahun 1990. Kedua, kami memiliki jaringan dan pasokan suku cadang yang lengkap, sehingga proses perbaikan tidak tertunda menunggu komponen. Ketiga, kami menggunakan suku cadang berkualitas supaya hasil perbaikan bertahan lama.</p><p>Selain itu, mekanik profesional kami menjelaskan kondisi kendaraan Anda dengan bahasa yang mudah dipahami. Dengan begitu, Anda dapat mengambil keputusan perawatan berdasarkan informasi yang jelas. Tim layanan pelanggan kami juga merespons dengan cepat setiap pertanyaan Anda.</p><p>Di samping itu, kami menerapkan budaya <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">Keselamatan dan Kesehatan Kerja (K3)</a> dalam setiap pekerjaan, sehingga proses perbaikan berjalan aman dan sesuai prosedur.</p>"
+    "body": "<p>Pertama, PCS berpengalaman sejak tahun 1990. Kedua, kami memiliki jaringan dan pasokan suku cadang yang lengkap, sehingga proses perbaikan tidak tertunda menunggu komponen. Ketiga, kami menggunakan suku cadang berkualitas supaya hasil perbaikan bertahan lama.</p><p>Selain itu, mekanik profesional kami menjelaskan kondisi kendaraan Anda dengan bahasa yang mudah dipahami. Dengan begitu, Anda dapat mengambil keputusan perawatan berdasarkan informasi yang jelas. Tim layanan pelanggan kami juga merespons dengan cepat setiap pertanyaan Anda.</p><p>Di samping itu, kami menerapkan budaya <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">Keselamatan dan Kesehatan Kerja (K3)</a> dalam setiap pekerjaan, sehingga proses perbaikan berjalan aman dan sesuai prosedur.</p>",
+    "image": "spooring-bengkel-petrokopindo.webp",
+    "image_alt": "Spooring dan balancing di bengkel PCS"
    }
   ],
   "type": "service",
   "sort": 6,
   "icon": "wrench",
-  "hero_image": "bisnis-pcs-perbengkelan-otomotif.webp",
-  "card_image": "bisnis-pcs-perbengkelan-otomotif.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "perbengkelan-otomotif-petrokopindo.webp",
   "summary": "Perawatan dan perbaikan kendaraan untuk menjaga keandalan armada, sejak 1990.",
   "cta": {
    "title": "Konsultasikan Kebutuhan Armada Anda Sekarang",
@@ -3081,22 +3144,22 @@
      {
       "title": "Barang elektrikal",
       "text": "<p>Kami menyediakan barang elektrikal untuk menunjang peralatan dan fasilitas operasional Anda.</p>",
-      "icon": "boxes"
+      "icon": "plug"
      },
      {
       "title": "Consumables",
       "text": "<p>Kami menjual minyak, gas, kapur (limestone), pedel, dan consumables lainnya agar kegiatan produksi tidak terhenti.</p>",
-      "icon": "circle-check"
+      "icon": "package"
      },
      {
       "title": "Pupuk Petroganik",
       "text": "<p>Kami memasok pupuk Petroganik untuk kebutuhan budidaya tanaman.</p>",
-      "icon": "circle-check"
+      "icon": "grains"
      },
      {
       "title": "Jasa pendukung",
       "text": "<p>Kami juga mengerjakan reparasi struktur bodi, penggantian wire, rewinding motor, serta perawatan preventive dan corrective.</p>",
-      "icon": "circle-check"
+      "icon": "handshake"
      }
     ],
     "outro": "<p>Barang yang Anda cari tidak ada dalam daftar ini? Tanyakan langsung kepada tim kami. Kami akan memeriksa ketersediaannya melalui jaringan supply kami.</p>"
@@ -3109,7 +3172,7 @@
      {
       "title": "Keselamatan kerja menjadi prioritas",
       "text": "<p>Tim kami menerapkan standar K3 di setiap pekerjaan, sehingga proses berjalan aman di lokasi Anda</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "SDM profesional dan berintegritas",
@@ -3119,7 +3182,7 @@
      {
       "title": "Layanan responsif",
       "text": "<p>Kami merespons permintaan Anda dengan cepat agar kebutuhan operasional tetap terpenuhi.</p>",
-      "icon": "clock"
+      "icon": "zap"
      },
      {
       "title": "Barang berkualitas",
@@ -3129,12 +3192,12 @@
      {
       "title": "Jaringan supply luas",
       "text": "<p>Kami bekerja sama dengan pemasok terpercaya, sehingga kami dapat memenuhi berbagai permintaan barang.</p>",
-      "icon": "boxes"
+      "icon": "globe"
      },
      {
       "title": "Sesuai kebutuhan pelanggan",
       "text": "<p>Kami mampu memenuhi permintaan yang tidak standar.</p>",
-      "icon": "circle-check"
+      "icon": "target"
      }
     ]
    },
@@ -3165,13 +3228,14 @@
   ],
   "type": "service",
   "sort": 5,
-  "icon": "boxes",
-  "hero_image": "bisnis-pcs-perdagangan-umum.webp",
-  "card_image": "bisnis-pcs-perdagangan-umum.webp",
+  "icon": "shopping-cart",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "card_image": "perdagangan-umum-petrokopindo.webp",
   "summary": "Penyediaan barang dan jasa untuk menunjang kegiatan operasional perusahaan.",
   "cta": {
    "title": "Konsultasikan Kebutuhan Anda",
-   "text": "Sedang mencari mitra untuk pengadaan barang industri, material pendukung, atau jasa teknis dan pemeliharaan? Percayakan kebutuhan perdagangan umum perusahaan Anda kepada PT Petrokopindo Cipta Selaras. Sampaikan jenis barang atau jasa yang dibutuhkan, spesifikasi, jumlah, serta lokasi pekerjaan. Tim PCS siap membantu mengidentifikasi kebutuhan dan mengoordinasikan solusi pengadaan yang sesuai."
+   "text": "Sedang mencari mitra untuk pengadaan barang industri, material pendukung, atau jasa teknis dan pemeliharaan? Percayakan kebutuhan perdagangan umum perusahaan Anda kepada PT Petrokopindo Cipta Selaras. Sampaikan jenis barang atau jasa yang dibutuhkan, spesifikasi, jumlah, serta lokasi pekerjaan. Tim PCS siap membantu mengidentifikasi kebutuhan dan mengoordinasikan solusi pengadaan yang sesuai.",
+   "image": "why-mbu-scaled.webp"
   }
  },
  {
@@ -3202,17 +3266,17 @@
      {
       "title": "Angkutan Bahan Berbahaya & Beracun (B3)",
       "text": "<p><strong>Pertama</strong>, kami mengangkut B3 dengan prosedur operasional yang aman dan andal.</p>",
-      "icon": "truck"
+      "icon": "biohazard"
      },
      {
       "title": "Angkutan Barang tambang – galian c",
       "text": "<p><strong>Kedua</strong>, kami mendistribusikan pasir, batu, dan material konstruksi.</p>",
-      "icon": "truck"
+      "icon": "mountains"
      },
      {
       "title": "Jasa kontraktor / konstruksi",
       "text": "<p><strong>Ketiga</strong>, kami mendukung pembangunan, renovasi, dan pengembangan fasilitas industri.</p>",
-      "icon": "truck"
+      "icon": "crane"
      }
     ]
    },
@@ -3224,12 +3288,12 @@
      {
       "title": "Dump Truck",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-dump"
      },
      {
       "title": "Wing Box",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-wingbox"
      },
      {
       "title": "Engkel Box",
@@ -3239,7 +3303,7 @@
      {
       "title": "Mobil Box",
       "text": "",
-      "icon": "truck"
+      "icon": "truck-box"
      }
     ]
    },
@@ -3256,12 +3320,12 @@
      {
       "title": "Perencanaan sebelum pelaksanaan",
       "text": "<p><strong>Sebelum</strong> bekerja, kami mengidentifikasi kebutuhan, menyusun rencana, dan mengoordinasikan pelaksanaan di lapangan.</p>",
-      "icon": "circle-check"
+      "icon": "blueprint"
      },
      {
       "title": "Armada beragam",
       "text": "<p><strong>Selain itu</strong>, kami menyiapkan dump truck, wing box, engkel box, dan mobil box sesuai karakter muatan.</p>",
-      "icon": "circle-check"
+      "icon": "truck-tronton"
      },
      {
       "title": "Tim kompeten",
@@ -3317,11 +3381,13 @@
      },
      {
       "title": "Pengangkutan",
-      "text": "<p>Tim kami melaksanakan pengangkutan dan memantau perjalanan sampai lokasi tujuan.</p>"
+      "text": "<p>Tim kami melaksanakan pengangkutan dan memantau perjalanan sampai lokasi tujuan.</p>",
+      "icon": "truck-tronton"
      },
      {
       "title": "Evaluasi",
-      "text": "<p>Kami memeriksa hasil pekerjaan bersama Anda dan menjaga kualitas layanan berikutnya.</p>"
+      "text": "<p>Kami memeriksa hasil pekerjaan bersama Anda dan menjaga kualitas layanan berikutnya.</p>",
+      "icon": "clipboard-list"
      }
     ],
     "outro": ""
@@ -3334,10 +3400,13 @@
   ],
   "type": "service",
   "sort": 4,
-  "icon": "flask-conical",
-  "hero_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo-1.webp",
+  "icon": "truck-wingbox",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo.webp",
   "summary": "Dukungan pelaksanaan proyek dan layanan angkutan limbah B3 sesuai kebutuhan operasional industri.",
+  "data": {
+   "list_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo.webp"
+  },
   "cta": {
    "title": "Percayakan kepada Kami",
    "text": "Apabila perusahaan Anda membutuhkan Proyek dan Angkutan Limbah B3 atau layanan logistik lainnya, PT Petrokopindo Cipta Selaras siap menjadi mitra yang profesional dan terpercaya. Hubungi tim kami untuk mendapatkan informasi lebih lanjut serta konsultasi mengenai kebutuhan operasional industri Anda."
@@ -3376,14 +3445,14 @@
       "label": "Gudang Makassar"
      }
     ],
-    "outro": "<p>Pilih lokasi yang paling dekat dengan pelabuhan bongkar atau tujuan distribusi Anda agar waktu dan biaya angkut lebih hemat. Jika belum yakin lokasi mana yang paling efisien, <a href=\"/hubungi-pcs\">diskusikan kebutuhan Anda dengan tim PCS</a>.</p>"
+    "outro": "<p>Pilih lokasi yang paling dekat dengan pelabuhan bongkar atau tujuan distribusi Anda agar waktu dan biaya angkut lebih hemat. Jika belum yakin lokasi mana yang paling efisien, <a href=\"/hubungi-pcs\">diskusikan kebutuhan Anda dengan tim PCS</a>.</p>",
+    "image": "lokasi-pergudangan-dan-mobile-bagging-unit-petrokopindo.webp",
+    "image_alt": "Peta gudang PCS di Padang, Lampung, Gresik, dan Makassar"
    },
    {
     "type": "text",
     "heading": "Butuh pengantongan dalam jumlah besar?",
-    "body": "<p>Setiap Mobile Bagging Unit (MBU) mampu mengantongi hingga 500 ton per hari, <strong>sedangkan</strong> PCS memiliki 8 unit. <strong>Oleh sebab itu,</strong> beri tahu kami target volume dan tenggat Anda, <strong>lalu</strong> kami bantu memeriksa ketersediaan unit dan alur kerjanya. <a href=\"/hubungi-pcs\">Tanyakan ketersediaan unit</a></p>",
-    "image": "mobile-bagging-unit-petrokopindo.webp",
-    "image_alt": "Mobile Bagging Unit PCS di dalam gudang"
+    "body": "<p>Setiap Mobile Bagging Unit (MBU) mampu mengantongi hingga 500 ton per hari, <strong>sedangkan</strong> PCS memiliki 8 unit. <strong>Oleh sebab itu,</strong> beri tahu kami target volume dan tenggat Anda, <strong>lalu</strong> kami bantu memeriksa ketersediaan unit dan alur kerjanya. <a href=\"/hubungi-pcs\">Tanyakan ketersediaan unit</a></p>"
    },
    {
     "type": "text",
@@ -3403,7 +3472,7 @@
      {
       "title": "Pengangkutan",
       "text": "<p>Mengangkut barang dari pelabuhan ke gudang</p>",
-      "icon": "truck"
+      "icon": "truck-tronton"
      },
      {
       "title": "Bongkar muat/handling",
@@ -3418,17 +3487,17 @@
      {
       "title": "Pengelolaan gudang",
       "text": "<p>Pengelolaan administrasi stok, penyimpanan dan pengamanan</p>",
-      "icon": "warehouse"
+      "icon": "clipboard-list"
      },
      {
       "title": "Pengantongan",
       "text": "<p>Pengantongan curah</p>",
-      "icon": "package"
+      "icon": "bagging"
      },
      {
       "title": "Bag coding",
       "text": "<p>Pemberian kode / barcode pada kantong</p>",
-      "icon": "package"
+      "icon": "barcode"
      }
     ]
    },
@@ -3440,17 +3509,17 @@
      {
       "title": "Mesin MBU (Mobile Bagging Unit)",
       "text": "<p>8 unit</p>",
-      "icon": "package"
+      "icon": "bagging"
      },
      {
       "title": "Mesin bag coding",
       "text": "<p>4 unit</p>",
-      "icon": "barcode"
+      "icon": "qr"
      },
      {
       "title": "Alat berat",
       "text": "<p>Sarana pendukung</p>",
-      "icon": "construction"
+      "icon": "wheel-loader"
      },
      {
       "title": "Angkutan",
@@ -3467,32 +3536,32 @@
      {
       "title": "Kapasitas pengantongan yang jelas",
       "text": "<p>Setiap unit MBU mampu mengantongi hingga 500 ton per hari, <strong>sehingga</strong> 8 unit mesin siap beroperasi sesuai target volume Anda.</p>",
-      "icon": "package"
+      "icon": "gauge"
      },
      {
       "title": "Satu layanan, tanpa banyak vendor",
       "text": "<p>Bongkar pelabuhan, <a href=\"/layanan-pcs/jasa-angkutan-truk\">angkut</a>, gudang, kantong, bag coding, dan distribusi berada dalam satu koordinasi. <strong>Dengan begitu,</strong> Anda tidak perlu mengatur banyak vendor sekaligus.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      },
      {
       "title": "Pengalaman di lingkungan pelabuhan",
       "text": "<p>PCS telah bekerja sama dengan PT Pelabuhan Indonesia (Group), <strong>sedangkan</strong> anak perusahaan Pelindo menangani pembongkaran.</p>",
-      "icon": "shield-check"
+      "icon": "anchor"
      },
      {
       "title": "Prioritas keselamatan kerja",
       "text": "<p>PCS menjalankan operasional dengan <a href=\"/keselamatan-dan-kesehatan-kerja-k3\">standar K3</a> melalui SDM berpengalaman. <strong>Selain itu,</strong> PCS telah memiliki <a href=\"/sertifikat-iso\">sertifikat ISO</a>.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Peralatan lengkap",
       "text": "<p>PCS memiliki <a href=\"/layanan-pcs/persewaan-alat-berat\">alat berat</a> dan armada angkutan sendiri, <strong>sehingga</strong> kami dapat mendukung operasional Anda secara langsung.</p>",
-      "icon": "circle-check"
+      "icon": "toolbox"
      },
      {
       "title": "Pelacakan stok yang lebih rapi",
       "text": "<p>Bag coding (kode atau barcode pada kantong) memudahkan identifikasi dan administrasi stok. <strong>Dengan demikian,</strong> Anda lebih mudah memantau stok.</p>",
-      "icon": "clipboard-list"
+      "icon": "barcode"
      }
     ]
    },
@@ -3523,12 +3592,16 @@
   "type": "service",
   "sort": 3,
   "icon": "warehouse",
-  "hero_image": "background-pergudangan-dan-mbu-petrokopindo.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "card_image": "mobile-bagging-unit-petrokopindo.webp",
   "summary": "Penyimpanan, penanganan material, dan pengantongan komoditas untuk distribusi industri.",
+  "data": {
+   "list_image": "background-pergudangan-dan-mbu-petrokopindo.webp"
+  },
   "cta": {
    "title": "Siap mengatur penyimpanan dan pengantongan komoditas Anda?",
-   "text": "Singkatnya, satu tim dan satu alur, dari bongkar di pelabuhan hingga distribusi. Oleh karena itu, hubungi PCS untuk membahas jenis komoditas, lokasi, kapasitas, dan kebutuhan operasional Anda."
+   "text": "Singkatnya, satu tim dan satu alur, dari bongkar di pelabuhan hingga distribusi. Oleh karena itu, hubungi PCS untuk membahas jenis komoditas, lokasi, kapasitas, dan kebutuhan operasional Anda.",
+   "image": "mobile-bagging-unit-petrokopindo.webp"
   }
  },
  {
@@ -3540,7 +3613,9 @@
    {
     "type": "text",
     "heading": "Tumbuh Bersama, Berkontribusi untuk Solusi Sarana Logistik",
-    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) membuka ruang bagi individu yang memiliki semangat berkembang, bekerja secara profesional, mengutamakan keselamatan, dan memberikan kontribusi nyata dalam mendukung solusi sarana logistik.</p>"
+    "body": "<p>PT Petrokopindo Cipta Selaras (PCS) membuka ruang bagi individu yang memiliki semangat berkembang, bekerja secara profesional, mengutamakan keselamatan, dan memberikan kontribusi nyata dalam mendukung solusi sarana logistik.</p>",
+    "image": "lowongan-kerja-petrokopindo-bg.webp",
+    "image_alt": "Suasana kantor PCS"
    },
    {
     "type": "cards",
@@ -3550,32 +3625,32 @@
      {
       "title": "Bertumbuh dan Berkembang",
       "text": "<p>Lingkungan kerja yang mendorong peningkatan kompetensi, pengetahuan, dan kemampuan setiap insan perusahaan.</p>",
-      "icon": "package"
+      "icon": "sprout"
      },
      {
       "title": "Mengutamakan Keselamatan",
       "text": "<p>Keselamatan dan kesehatan kerja menjadi bagian penting dalam menjalankan aktivitas operasional PCS.</p>",
-      "icon": "shield-check"
+      "icon": "hard-hat"
      },
      {
       "title": "Kolaborasi",
       "text": "<p>Kami percaya bahwa kerja sama dan komunikasi yang baik menghasilkan solusi yang lebih efektif dan bernilai.</p>",
-      "icon": "users"
+      "icon": "handshake"
      },
      {
       "title": "Profesional dan Berintegritas",
       "text": "<p>Profesionalisme, integritas, tanggung jawab, dan kepatuhan menjadi bagian dari cara kami bekerja.</p>",
-      "icon": "route"
+      "icon": "badge-check"
      },
      {
       "title": "Lingkungan Kerja Dinamis",
       "text": "<p>Aktivitas PCS mencakup berbagai kebutuhan logistik, transportasi, pergudangan, alat berat, maintenance, dan layanan pendukung.</p>",
-      "icon": "leaf"
+      "icon": "zap"
      },
      {
       "title": "Memberikan Kontribusi Nyata",
       "text": "<p>Setiap peran memiliki kontribusi dalam mendukung pelayanan kepada pelanggan dan keberlangsungan operasional perusahaan.</p>",
-      "icon": "circle-check"
+      "icon": "trophy"
      }
     ]
    },
@@ -3592,12 +3667,12 @@
      {
       "title": "Operasional & Logistik",
       "text": "<p>Mendukung aktivitas operasional logistik, material handling, distribusi, dan pelayanan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "route"
      },
      {
       "title": "Alat Berat",
       "text": "<p>Mendukung pengoperasian, pengelolaan, dan pemeliharaan berbagai alat berat.</p>",
-      "icon": "construction"
+      "icon": "excavator"
      },
      {
       "title": "Transportasi",
@@ -3607,7 +3682,7 @@
      {
       "title": "Teknik & Perbengkelan",
       "text": "<p>Menjaga kendaraan, alat, dan fasilitas pendukung agar dapat beroperasi secara aman dan optimal.</p>",
-      "icon": "truck"
+      "icon": "wrench"
      },
      {
       "title": "Pergudangan",
@@ -3627,7 +3702,7 @@
      {
       "title": "Digital & Pengembangan Bisnis",
       "text": "<p>Mendukung transformasi digital, komunikasi, pengembangan bisnis, dan peningkatan kinerja perusahaan.</p>",
-      "icon": "lightbulb"
+      "icon": "chart-up"
      }
     ]
    },
@@ -3638,27 +3713,33 @@
     "items": [
      {
       "title": "Informasi Lowongan",
-      "text": "<p>Posisi yang tersedia diumumkan melalui kanal resmi perusahaan.</p>"
+      "text": "<p>Posisi yang tersedia diumumkan melalui kanal resmi perusahaan.</p>",
+      "icon": "megaphone"
      },
      {
       "title": "Seleksi Administrasi",
-      "text": "<p>Kandidat yang memenuhi persyaratan akan melalui proses seleksi administrasi.</p>"
+      "text": "<p>Kandidat yang memenuhi persyaratan akan melalui proses seleksi administrasi.</p>",
+      "icon": "identification"
      },
      {
       "title": "Tahapan Seleksi",
-      "text": "<p>Kandidat mengikuti tahapan seleksi sesuai kebutuhan posisi.</p>"
+      "text": "<p>Kandidat mengikuti tahapan seleksi sesuai kebutuhan posisi.</p>",
+      "icon": "exam"
      },
      {
       "title": "Wawancara",
-      "text": "<p>Kandidat yang memenuhi kriteria mengikuti proses wawancara.</p>"
+      "text": "<p>Kandidat yang memenuhi kriteria mengikuti proses wawancara.</p>",
+      "icon": "interview"
      },
      {
       "title": "Evaluasi",
-      "text": "<p>Hasil tahapan seleksi menjadi bagian dari proses evaluasi kandidat.</p>"
+      "text": "<p>Hasil tahapan seleksi menjadi bagian dari proses evaluasi kandidat.</p>",
+      "icon": "clipboard-list"
      },
      {
       "title": "Keputusan",
-      "text": "<p>Kandidat yang terpilih akan memperoleh informasi lebih lanjut mengenai proses berikutnya.</p>"
+      "text": "<p>Kandidat yang terpilih akan memperoleh informasi lebih lanjut mengenai proses berikutnya.</p>",
+      "icon": "user-check"
      }
     ],
     "outro": "<p><strong>PT Petrokopindo Cipta Selaras tidak memungut biaya dalam proses rekrutmen.</strong> Waspadai pihak yang mengatasnamakan perusahaan dan meminta pembayaran, biaya perjalanan, atau bentuk pungutan lainnya.</p><p>Tidak semua kebutuhan tenaga kerja dibuka pada waktu yang sama. Kesempatan bergabung bersama PCS dapat tersedia sesuai perkembangan organisasi, proyek, operasional, dan kebutuhan perusahaan.</p><p>Pantau halaman Karier dan kanal resmi PCS untuk mendapatkan informasi rekrutmen terbaru.</p>"
@@ -3695,7 +3776,7 @@
    }
   ],
   "template": "career",
-  "hero_image": "karir-petrokopindo-k3.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Tumbuh bersama dan berkontribusi untuk solusi sarana logistik.",
   "type": "page",
   "sort": 0,
@@ -3735,11 +3816,12 @@
       "q": "Apa informasi yang perlu disiapkan saat mengajukan kebutuhan?",
       "a": "<p>Sebaiknya siapkan informasi mengenai jenis layanan yang dibutuhkan, lokasi pekerjaan, kapasitas atau volume pekerjaan, estimasi durasi, dan kebutuhan khusus lainnya. Informasi tersebut membantu tim kami memahami kebutuhan dan memberikan respons yang lebih tepat.</p>"
      }
-    ]
+    ],
+    "image": "hubungi-kami.webp"
    }
   ],
   "template": "contact",
-  "hero_image": "profil-gedung-petrokopindo-2.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Ceritakan kebutuhan Anda. Tim kami membantu menentukan solusi yang tepat.",
   "type": "page",
   "sort": 0
@@ -3774,17 +3856,17 @@
      {
       "title": "Handal",
       "text": "<p>Layanan dikembangkan untuk mendukung kelancaran aktivitas industri dan logistik.</p>",
-      "icon": "circle-check"
+      "icon": "shield-check"
      },
      {
       "title": "Terpercaya",
       "text": "<p>PCS membangun hubungan bisnis melalui pelayanan yang bertanggung jawab dan berorientasi pada kebutuhan pelanggan.</p>",
-      "icon": "circle-check"
+      "icon": "handshake"
      },
      {
       "title": "Terintegrasi",
       "text": "<p>Berbagai lini bisnis PCS dapat saling melengkapi dalam mendukung rantai pasok pelanggan.</p>",
-      "icon": "route"
+      "icon": "puzzle"
      }
     ]
    },
@@ -3795,7 +3877,7 @@
    }
   ],
   "template": "services",
-  "hero_image": "proyek-operasional-logistik-industri.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "summary": "Enam bidang usaha yang saling terhubung untuk mendukung operasional industri.",
   "type": "page",
   "sort": 0,
@@ -3812,42 +3894,14 @@
   "sections": [],
   "template": "home",
   "data": {
-   "hero_title": "Dari bongkar muat sampai distribusi, dalam satu tim.",
-   "hero_text": "PCS menyediakan alat berat, angkutan truk, pergudangan, Mobile Bagging Unit, dan layanan pendukung industri dari Gresik sejak 1990.",
-   "cta1_label": "Minta penawaran",
-   "cta1_url": "/minta-penawaran",
-   "cta2_label": "Lihat layanan",
-   "cta2_url": "/layanan-pcs",
-   "stages": [
-    {
-     "title": "Pembongkaran",
-     "text": "Membongkar barang dari kapal ke armada, lalu mengangkutnya ke gudang.",
-     "image": "galeri-landscape3-petrokopindo-1.webp"
-    },
-    {
-     "title": "Pengantongan",
-     "text": "Delapan Mobile Bagging Unit, masing-masing hingga 500 ton per hari.",
-     "image": "background-pergudangan-dan-mbu-petrokopindo.webp"
-    },
-    {
-     "title": "Penyimpanan",
-     "text": "Gudang di Gresik, Lampung, Padang, dan Makassar dengan stok yang tercatat.",
-     "image": "material-handling-gudang-industri.webp"
-    },
-    {
-     "title": "Penanganan",
-     "text": "Forklift, wheel loader, dan excavator dengan operator berpengalaman.",
-     "image": "persewaan-alat-berat-petrokopindo.webp"
-    },
-    {
-     "title": "Distribusi",
-     "text": "Armada ber-GPS melayani jalur darat Jawa, Sumatra, dan Kalimantan.",
-     "image": "bisnis-angkutan-truk-petrokopindo.webp"
-    }
-   ],
+   "hero_title": "Solusi Sarana Logistik Terintegrasi untuk Industri",
+   "hero_text": "PT Petrokopindo Cipta Selaras menyediakan persewaan alat berat, angkutan truk, pergudangan, Mobile Bagging Unit, dan layanan pendukung industri untuk memenuhi kebutuhan operasional perusahaan di Indonesia.",
+   "cta1_label": "Jelajahi layanan PCS",
+   "cta1_url": "/layanan-pcs",
+   "cta2_label": "Konsultasikan kebutuhan",
+   "cta2_url": "/hubungi-pcs",
    "intro_title": "Mitra logistik untuk kebutuhan industri",
    "intro_text": "PT Petrokopindo Cipta Selaras menyediakan solusi sarana logistik untuk mendukung operasional industri melalui layanan alat berat, transportasi, pergudangan, dan jasa pendukung lainnya.",
-   "intro_image": "keselamatan-dan-kesehatan-kerja-k3-petrokopindo.webp",
    "stats": [
     {
      "value": "1990",
@@ -3886,8 +3940,35 @@
      "image": "bcs.webp"
     }
    ],
-   "client_title": "Dipercaya oleh mitra industri"
+   "client_title": "Dipercaya oleh mitra industri",
+   "hero_image": "pcs-building-solusi-sarana-logistik-petrokopindo.webp",
+   "intro_image": "petrokopindo-sarana-logistik-kebutuhan-industri.webp",
+   "flow_title": "End-to-End Logistics Services",
+   "flow_text": "PCS menghadirkan solusi logistik terintegrasi dari penanganan komoditas, pengantongan, penyimpanan, hingga distribusi untuk mendukung kelancaran rantai pasok industri.",
+   "stages": [
+    {
+     "title": "Pembongkaran",
+     "icon": "ship"
+    },
+    {
+     "title": "Pengantongan",
+     "icon": "bagging"
+    },
+    {
+     "title": "Penyimpanan",
+     "icon": "warehouse"
+    },
+    {
+     "title": "Penanganan & Mobilisasi",
+     "icon": "forklift"
+    },
+    {
+     "title": "Distribusi",
+     "icon": "truck"
+    }
+   ]
   },
+  "hero_image": null,
   "type": "page",
   "sort": 0,
   "summary": "PT Petrokopindo Cipta Selaras menyediakan sewa alat berat, angkutan truk, pergudangan, Mobile Bagging Unit, layanan logistik untuk industri."
@@ -3899,7 +3980,7 @@
   "summary": "Mulai dari kebutuhan operasional Anda, lalu kami susun layanan yang tepat.",
   "meta_title": "Solusi Industri",
   "meta_description": "Solusi industri PCS: material handling, pergudangan dan distribusi, transportasi, dukungan proyek, dan pengelolaan limbah B3 dari Gresik.",
-  "hero_image": "solusi-proyek-operasional-industri-pcs.webp",
+  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
   "sections": [],
   "type": "page",
   "sort": 0

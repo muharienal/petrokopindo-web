@@ -55,7 +55,12 @@ class SiteController extends Controller
             ],
             'services' => ['items' => Page::published()->ofType('service')->get()],
             'solutions' => ['items' => Page::published()->ofType('solution')->get()],
-            'catalog' => ['products' => Page::published()->ofType('product')->get()],
+            'catalog' => [
+                'products' => Page::published()->ofType('product')->get(),
+                'forklifts' => Page::published()->ofType('product')->get()
+                    ->map(fn ($p) => ['page' => $p, 'load' => (float) str_replace(',', '.', $p->data['max_load'] ?? '')])
+                    ->filter(fn ($f) => $f['load'] > 0)->sortBy('load')->values(),
+            ],
             'documents' => ['documents' => Document::published()->get()->groupBy('category')],
             'career' => ['vacancies' => Vacancy::open()->latest()->get()],
             'news' => $this->news(),

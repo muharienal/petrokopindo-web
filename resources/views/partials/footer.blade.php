@@ -4,9 +4,10 @@
     $waText = 'Halo PCS, saya melihat halaman '.url()->current().' dan ingin bertanya tentang ';
 @endphp
 <footer class="foot">
+  @if (setting('footer_image'))<img {!! pic(setting('footer_image'), '50vw') !!} alt="" loading="lazy">@endif
   <div class="wrap foot-grid">
     <div>
-      <img src="{{ media(setting('logo_light')) }}" alt="{{ setting('site_name') }}" width="220" height="53" loading="lazy">
+      <img class="foot-logo" src="{{ media(setting('logo_light')) }}" alt="{{ setting('site_name') }}" width="220" height="53" loading="lazy">
       <p>{{ setting('footer_text') }}</p>
     </div>
     <div>
@@ -49,4 +50,4 @@
   </div>
 </div>
 @endif
-<dialog class="lightbox" aria-label="Foto"><form method="dialog"><button class="btn btn-ghost btn-sm">Tutup</button></form><img src="data:," alt=""><p></p></dialog>
+<dialog class="lightbox" aria-label="Foto"><form method="dialog"><button class="btn btn-glass btn-sm">Tutup</button></form><img src="data:," alt=""><p></p></dialog>

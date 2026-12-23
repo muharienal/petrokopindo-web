@@ -44,12 +44,12 @@ class DatabaseSeeder extends Seeder
         $this->settings();
     }
 
-    private function json(string $name): array
+    public function json(string $name): array
     {
         return json_decode(file_get_contents(__DIR__."/data/$name.json"), true, flags: JSON_THROW_ON_ERROR);
     }
 
-    private function media(): void
+    public function media(): void
     {
         foreach ([...glob(public_path('media/*.webp')), ...glob(public_path('media/*.jpg'))] as $file) {
             [$width, $height] = getimagesize($file);
@@ -163,6 +163,8 @@ class DatabaseSeeder extends Seeder
             'tagline' => 'Solusi Sarana Logistik',
             'logo' => 'logo-pcs.webp',
             'logo_light' => 'logo-pcs-putih.webp',
+            'header_image' => 'header-page-petrokopindo-solusi-sarana-logistik-1.webp',
+            'footer_image' => 'footer-bg2.webp',
             'og_image' => 'og-petrokopindo.jpg',
             'footer_text' => 'Penyedia solusi sarana logistik industri di Gresik, Jawa Timur, sejak 1990.',
             'address' => 'Jl. Raya Roomo No. 242, Maduran, Roomo, Kec. Manyar, Kabupaten Gresik, Jawa Timur 61151',

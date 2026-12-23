@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Document;
+use App\Models\Media;
+use App\Models\Page;
+use App\Models\Setting;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Console\Command;
+
+class SyncContentCommand extends Command
+{
+    protected $signature = 'app:sync-content {--force : Tanpa konfirmasi}';
+
+    protected $description = 'Menerapkan isi dan gambar halaman terbaru dari kode ke database';
+
+    public function handle(DatabaseSeeder $seeder): int
+    {
+        $this->warn('Isi semua halaman, layanan, solusi, dan katalog akan diganti versi terbaru dari kode.');
+        $this->line('Akun, artikel, pesan masuk, lamaran, laporan WBS, dan pengaturan kontak tidak berubah.');
+        if (! $this->option('force') && ! $this->confirm('Lanjutkan?', true)) {
+            return self::FAILURE;
+        }
+
+        $seeder->media();
+        $pages = $seeder->json('pages');
+        foreach ($pages as $page) {
+            // Kolom yang tidak ada di data baru dikosongkan supaya gambar lama tidak tertinggal.
+            Page::updateOrCreate(['path' => $page['path']], $page + ['template' => null, 'icon' => null, 'hero_image' => null, 'card_image' => null, 'data' => null, 'cta' => null]);
+        }
+
+        $images = [];
+        foreach (['header_image' => 'header-page-petrokopindo-solusi-sarana-logistik-1.webp', 'footer_image' => 'footer-bg2.webp'] as $key => $file) {
+            if (! setting($key)) {
+                $images[$key] = $file;
+            }
+        }
+        Setting::put($images);
+
+        $this->call('app:thumbs');
+        $this->info(count($pages).' halaman diperbarui. '.Media::count().' gambar dan '.Document::count().' dokumen tersedia.');
+
+        return self::SUCCESS;
+    }
+}

@@ -34,6 +34,8 @@ class SetupCommand extends Command
             $this->call('db:seed', ['--force' => true]);
         }
 
+        $this->call('app:thumbs');
+
         $rows = [];
         foreach (['admin' => ['Administrator', 'admin@petrokopindo.com'], 'auditor' => ['Auditor Internal', 'auditor@petrokopindo.com']] as $role => [$name, $email]) {
             if (! User::where('role', $role)->exists()) {

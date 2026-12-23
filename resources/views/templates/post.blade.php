@@ -5,12 +5,12 @@
 @if ($post->image)@section('image', (string) (media($post->image)))@endif
 @unless ($post->isLive())@section('noindex', '1')@endunless
 @push('head')
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post->title, 'image' => $post->image ? url(media($post->image)) : null, 'datePublished' => $post->published_at?->toIso8601String(), 'dateModified' => $post->updated_at?->toIso8601String(), 'author' => ['@type' => 'Organization', 'name' => setting('site_name')], 'publisher' => ['@type' => 'Organization', 'name' => setting('site_name'), 'logo' => ['@type' => 'ImageObject', 'url' => url(media(setting('logo')))]]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post->title, 'image' => $post->image ? url(media($post->image)) : null, 'datePublished' => $post->published_at?->toIso8601String(), 'dateModified' => $post->updated_at?->toIso8601String(), 'author' => ['@type' => 'Organization', 'name' => setting('site_name')], 'publisher' => ['@type' => 'Organization', 'name' => setting('site_name'), 'logo' => ['@type' => 'ImageObject', 'url' => url(media(setting('logo')))]]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
 @include('partials.top', ['title' => $post->title, 'summary' => null, 'image' => null, 'crumbs' => [['Berita', '/berita-petrokopindo']], 'slot' => '<div class="meta" style="margin-top:20px"><time>'.e($post->published_at?->translatedFormat('j F Y')).'</time><span>'.e($post->categories->pluck('name')->join(', ')).'</span><span>'.$post->reading_minutes.' menit baca</span></div>'])
 <div class="wrap section" style="padding-top:44px">
-  @if ($post->image)<img class="article-img" src="{{ media($post->image) }}" alt="" style="margin-bottom:44px">@endif
+  @if ($post->image)<img class="article-img" {!! pic($post->image, '(max-width:1320px) 92vw, 1320px') !!} alt="" style="margin-bottom:44px">@endif
   <article class="article">
     <div class="prose">{!! $post->body !!}</div>
     <div class="share">
@@ -20,6 +20,6 @@
     </div>
   </article>
 </div>
-@if ($related->isNotEmpty())<section class="section mist"><div class="wrap"><div class="head"><h2>Artikel terkait</h2></div><div class="posts">@foreach ($related as $post)@include('partials.post')@endforeach</div></div></section>@endif
+@if ($related->isNotEmpty())<section class="section air"><div class="wrap"><div class="head"><h2>Artikel terkait</h2></div><div class="posts">@foreach ($related as $post)@include('partials.post')@endforeach</div></div></section>@endif
 @include('partials.cta', ['cta' => null])
 @endsection

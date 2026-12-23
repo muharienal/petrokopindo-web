@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Setting;
+use App\Support\Thumbs;
 use Illuminate\Support\HtmlString;
 
 if (! function_exists('setting')) {
@@ -21,6 +22,31 @@ if (! function_exists('media')) {
         }
 
         return preg_match('~^(https?:)?/~', $path) ? $path : '/media/'.ltrim($path, '/');
+    }
+}
+
+if (! function_exists('pic')) {
+    /** Atribut src, srcset, dan sizes untuk <img>, memakai versi kecil kalau sudah dibuat. */
+    function pic(?string $path, string $sizes = '100vw'): HtmlString
+    {
+        $src = media($path);
+        if (! $src) {
+            return new HtmlString('src="data:,"');
+        }
+
+        $set = [];
+        if (! preg_match('~^(https?:)?/~', $path)) {
+            foreach (Thumbs::WIDTHS as $width) {
+                if (is_file(public_path('media/'.$small = Thumbs::path($path, $width)))) {
+                    $set[] = '/media/'.$small." {$width}w";
+                }
+            }
+        }
+        if ($set) {
+            $set[] = $src.' '.(@getimagesize(public_path('media/'.$path))[0] ?: 1800).'w';
+        }
+
+        return new HtmlString('src="'.e($src).'" decoding="async"'.($set ? ' srcset="'.e(implode(', ', $set)).'" sizes="'.e($sizes).'"' : ''));
     }
 }
 

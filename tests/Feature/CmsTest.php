@@ -89,7 +89,7 @@ class CmsTest extends TestCase
         $keys = ['page' => 'halaman', 'service' => 'layanan', 'solution' => 'solusi'];
         foreach (Page::whereIn('type', array_keys($keys))->where('path', '!=', '/')->get() as $page) {
             $before = html_entity_decode(strip_tags($this->get($page->url)->getContent()));
-            $this->put("/admin/{$keys[$page->type]}/$page->id", $this->payload($page, ['hero_image' => $page->hero_image, 'card_image' => $page->card_image, 'icon' => $page->icon, 'meta_title' => $page->meta_title, 'meta_description' => $page->meta_description]))
+            $this->put("/admin/{$keys[$page->type]}/$page->id", $this->payload($page, ['data__picker_title' => $page->data['picker_title'] ?? '', 'data__picker_text' => $page->data['picker_text'] ?? '', 'hero_image' => $page->hero_image, 'card_image' => $page->card_image, 'icon' => $page->icon, 'meta_title' => $page->meta_title, 'meta_description' => $page->meta_description]))
                 ->assertSessionHasNoErrors()->assertRedirect();
             $after = html_entity_decode(strip_tags($this->get($page->url)->getContent()));
             $squash = fn ($t) => preg_replace('/\s+/u', ' ', $t);
@@ -201,5 +201,33 @@ class CmsTest extends TestCase
         $csv = $this->actingAs($this->user('admin'))->get('/admin/pesan/ekspor')->streamedContent();
         $this->assertStringContainsString("'=HYPERLINK", $csv);
         $this->assertStringContainsString("'+62812", $csv);
+    }
+
+    public function test_sinkronisasi_isi_tidak_menghapus_data_lain(): void
+    {
+        $user = $this->user('editor');
+        $posts = \App\Models\Post::count();
+        \App\Models\Setting::put(['phone' => '0800']);
+        $page = Page::where('path', 'profil-pcs')->first();
+        $title = $page->title;
+        $page->update(['title' => 'Lama', 'hero_image' => 'lama.webp']);
+
+        $this->artisan('app:sync-content', ['--force' => true])->assertSuccessful();
+
+        $this->assertSame($title, $page->fresh()->title);
+        $this->assertNotSame('lama.webp', $page->fresh()->hero_image);
+        $this->assertSame('0800', setting('phone'));
+        $this->assertSame($posts, \App\Models\Post::count());
+        $this->assertModelExists($user);
+        $this->assertSame(37, Page::count());
+    }
+
+    public function test_semua_gambar_halaman_tersedia(): void
+    {
+        preg_match_all('/"([\w\-.\/]+\.(?:webp|png|jpe?g))"/i', file_get_contents(database_path('seeders/data/pages.json')), $m);
+        $this->assertNotEmpty($m[1]);
+        foreach (array_unique($m[1]) as $file) {
+            $this->assertFileExists(public_path('media/'.$file));
+        }
     }
 }

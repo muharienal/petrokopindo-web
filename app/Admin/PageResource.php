@@ -71,14 +71,23 @@ class PageResource extends Resource
         if ($this->type === 'product') {
             $fields[] = Field::make('text', 'data.category', 'Jenis alat')->required()->help('Contoh: Forklift, Wheel loader, Excavator. Dipakai sebagai filter katalog.');
             $fields[] = Field::make('text', 'data.capacity', 'Kapasitas atau kelas')->help('Contoh: 5 ton, 1,7 m³, PC-200');
+            $fields[] = Field::make('text', 'data.max_load', 'Beban aman untuk pemilih unit (ton)')->help('Hanya untuk forklift, contoh: 4,5. Unit muncul di pemilih beban di halaman katalog. Isi angka paling aman, kosongkan supaya tidak ditampilkan.')->rules('nullable', 'regex:/^\d+([.,]\d+)?$/');
             $fields[] = Field::make('repeater', 'data.specs', 'Spesifikasi')->children([Field::make('text', 'label', 'Nama'), Field::make('text', 'value', 'Nilai')]);
             $fields[] = Field::make('repeater', 'data.terms', 'Ketentuan sewa')->children([Field::make('text', 'text', 'Ketentuan')]);
             $fields[] = Field::make('repeater', 'data.gallery', 'Foto tambahan')->children([Field::make('image', 'image', 'Foto'), Field::make('text', 'alt', 'Keterangan')]);
         }
 
+        if ($record?->template === 'catalog') {
+            $fields[] = Field::make('text', 'data.picker_title', 'Judul pemilih forklift');
+            $fields[] = Field::make('textarea', 'data.picker_text', 'Teks pemilih forklift');
+        }
+
         $fields[] = Sections::field();
         $fields[] = Field::make('text', 'cta.title', 'Judul ajakan di akhir halaman')->help('Kosongkan untuk memakai ajakan standar dari Pengaturan.');
         $fields[] = Field::make('textarea', 'cta.text', 'Teks ajakan');
+        $fields[] = Field::make('image', 'cta.image', 'Foto ajakan');
+
+        $listImage = $this->type === 'service' ? [Field::make('image', 'data.list_image', 'Gambar kartu di halaman Layanan')->side()->help('Kosongkan untuk memakai gambar kartu yang sama dengan beranda.')] : [];
 
         return array_merge($fields, [
             Field::make('toggle', 'is_published', 'Terbitkan')->side()->default(true),
@@ -87,6 +96,7 @@ class PageResource extends Resource
             Field::make('icon', 'icon', 'Ikon')->side(),
             Field::make('image', 'hero_image', 'Gambar judul')->side(),
             Field::make('image', 'card_image', 'Gambar kartu')->side(),
+            ...$listImage,
             Field::make('text', 'meta_title', 'Judul di Google')->side()->help('Idealnya di bawah 60 karakter.'),
             Field::make('textarea', 'meta_description', 'Deskripsi di Google')->side()->rules('max:320')->help('Idealnya 120–155 karakter.'),
         ]);
@@ -101,9 +111,10 @@ class PageResource extends Resource
             Field::make('url', 'data.cta1_url', 'Tujuan tombol utama'),
             Field::make('text', 'data.cta2_label', 'Tombol kedua'),
             Field::make('url', 'data.cta2_url', 'Tujuan tombol kedua'),
-            Field::make('repeater', 'data.stages', 'Tahapan layanan di bagian pembuka')->help('Foto tahapan pertama menjadi foto pembuka. Paling baik lima tahap dengan foto mendatar.')->children([
-                Field::make('text', 'title', 'Tahap'), Field::make('textarea', 'text', 'Penjelasan'), Field::make('image', 'image', 'Foto'),
-            ]),
+            Field::make('image', 'data.hero_image', 'Foto pembuka'),
+            Field::make('text', 'data.flow_title', 'Judul alur layanan'),
+            Field::make('textarea', 'data.flow_text', 'Teks alur layanan'),
+            Field::make('repeater', 'data.stages', 'Tahap alur layanan')->children([Field::make('text', 'title', 'Tahap'), Field::make('icon', 'icon', 'Ikon'), Field::make('image', 'image', 'Gambar (menggantikan ikon)')]),
             Field::make('text', 'data.intro_title', 'Judul perkenalan'),
             Field::make('textarea', 'data.intro_text', 'Teks perkenalan'),
             Field::make('image', 'data.intro_image', 'Foto perkenalan'),

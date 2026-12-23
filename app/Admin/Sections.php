@@ -9,6 +9,7 @@ class Sections
     {
         $heading = fn () => Field::make('text', 'heading', 'Judul bagian');
         $intro = fn () => Field::make('richtext', 'intro', 'Pengantar');
+        $image = fn () => Field::make('image', 'image', 'Gambar');
         $outro = fn () => Field::make('richtext', 'outro', 'Penutup');
         $items = fn (array $fields, string $label = 'Daftar isi') => Field::make('repeater', 'items', $label)->children($fields);
 
@@ -25,14 +26,15 @@ class Sections
                 $items([
                     Field::make('text', 'title', 'Judul'),
                     Field::make('richtext', 'text', 'Teks'),
-                    Field::make('icon', 'icon', 'Ikon'),
-                    Field::make('image', 'image', 'Gambar (menggantikan ikon)'),
+                    Field::make('image', 'image', 'Foto'),
+                    Field::make('icon', 'icon', 'Ikon garis'),
+                    Field::make('image', 'icon_image', 'Ikon gambar atau logo (menggantikan ikon garis)'),
                 ], 'Kartu'),
                 $outro(),
             ]],
             'steps' => ['label' => 'Langkah berurutan', 'fields' => [
                 $heading(), $intro(),
-                $items([Field::make('text', 'title', 'Langkah'), Field::make('richtext', 'text', 'Penjelasan')], 'Langkah'),
+                $items([Field::make('text', 'title', 'Langkah'), Field::make('richtext', 'text', 'Penjelasan'), Field::make('icon', 'icon', 'Ikon'), Field::make('image', 'icon_image', 'Ikon gambar (menggantikan ikon)')], 'Langkah'),
                 $outro(),
             ]],
             'timeline' => ['label' => 'Linimasa', 'fields' => [
@@ -40,7 +42,7 @@ class Sections
                 $items([Field::make('text', 'year', 'Tahun'), Field::make('text', 'title', 'Judul'), Field::make('richtext', 'text', 'Teks')], 'Peristiwa'),
             ]],
             'stats' => ['label' => 'Angka', 'fields' => [
-                $heading(), $intro(),
+                $heading(), $intro(), $image(), Field::make('text', 'image_alt', 'Keterangan gambar'),
                 $items([Field::make('text', 'value', 'Angka'), Field::make('text', 'label', 'Keterangan')], 'Angka'),
                 $outro(),
             ]],
@@ -53,7 +55,7 @@ class Sections
                 $outro(),
             ]],
             'list' => ['label' => 'Daftar ringkas', 'fields' => [
-                $heading(), $intro(),
+                $heading(), $intro(), $image(),
                 $items([Field::make('text', 'title', 'Butir'), Field::make('text', 'note', 'Catatan')], 'Butir'),
             ]],
             'accordion' => ['label' => 'Isi buka-tutup', 'fields' => [
@@ -62,7 +64,7 @@ class Sections
                 $outro(),
             ]],
             'faq' => ['label' => 'Tanya jawab', 'fields' => [
-                $heading(),
+                $heading(), $image(),
                 $items([Field::make('text', 'q', 'Pertanyaan'), Field::make('richtext', 'a', 'Jawaban')], 'Pertanyaan'),
             ]],
             'gallery' => ['label' => 'Galeri foto', 'fields' => [
@@ -73,9 +75,9 @@ class Sections
                 $heading(),
                 $items([Field::make('text', 'name', 'Nama'), Field::make('text', 'role', 'Jabatan'), Field::make('image', 'image', 'Foto')], 'Orang'),
             ]],
-            'quote' => ['label' => 'Pernyataan', 'fields' => [$heading(), Field::make('richtext', 'body', 'Isi')]],
+            'quote' => ['label' => 'Pernyataan', 'fields' => [$heading(), Field::make('richtext', 'body', 'Isi'), $image()]],
             'callout' => ['label' => 'Sorotan dengan tombol', 'fields' => [
-                $heading(),
+                $heading(), Field::make('image', 'image', 'Logo'),
                 Field::make('richtext', 'body', 'Isi'),
                 Field::make('text', 'button_label', 'Teks tombol'),
                 Field::make('url', 'button_url', 'Tujuan tombol'),

@@ -18,3 +18,4 @@ wp-config.php
 Thumbs.db
 /.idea
 /.vscode
+/public/media/_w

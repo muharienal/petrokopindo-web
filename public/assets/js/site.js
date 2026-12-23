@@ -28,24 +28,16 @@
     if (wa) $('.wa>button').click();
   });
 
-  // Tahapan layanan di beranda
-  const tabs = $$('.belt-tab');
-  const select = (i, focus) => {
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
-    $$('.hero-photos img').forEach((img, j) => {
-      if (i === j && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-      img.classList.toggle('on', i === j);
-    });
-    $$('.belt-panel').forEach((p, j) => { p.hidden = i !== j; });
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i));
-    t.addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
-    });
-  });
+  // Gambar di menu berganti mengikuti pilihan
+  $$('[data-preview]').forEach((a) => ['mouseenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => {
+    const box = $('.preview', a.closest('.sub')), last = box?.lastElementChild;
+    if (!box || last.getAttribute('src') === a.dataset.preview) return;
+    const img = new Image();
+    img.alt = '';
+    img.src = a.dataset.preview;
+    box.append(img);
+    if (box.children.length > 3) box.firstElementChild.remove();
+  })));
 
   // Filter katalog
   const chips = $$('[data-filter]');
@@ -114,4 +106,207 @@
     domains.forEach((d) => { document.cookie = isEn ? `googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${d}` : `${cookie};path=/${d}`; });
     location.reload();
   });
+
+  // ---------------------------------------------------------------- Gerak
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // Warna tombol tumbuh dari titik kursor
+  $$('.btn').forEach((b) => ['pointerenter', 'pointerleave'].forEach((ev) => b.addEventListener(ev, (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--x', e.clientX - r.left + 'px');
+    b.style.setProperty('--y', e.clientY - r.top + 'px');
+  })));
+
+  // Bisnis kami: usaha yang disorot menentukan foto di panggung
+  $$('.stage').forEach((box) => {
+    const items = $$('li', box);
+    const open = (li) => items.forEach((x) => x.classList.toggle('on', x === li));
+    items.forEach((li) => {
+      const a = $('a', li);
+      let tap = false;
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(li); });
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) open(li); });
+      // Layar sentuh lebar: ketukan pertama menampilkan foto, ketukan kedua membuka halaman.
+      a.addEventListener('pointerdown', (e) => { tap = e.pointerType !== 'mouse' && innerWidth > 900 && !li.classList.contains('on'); });
+      a.addEventListener('click', (e) => { if (tap) { e.preventDefault(); tap = false; open(li); } });
+    });
+  });
+
+  // Pemilih forklift: unit terkecil yang beban amannya mencukupi
+  $$('[data-picker]').forEach((box) => {
+    const range = $('input', box), out = $('[data-load]', box), picks = $$('.pick', box);
+    const update = () => {
+      const v = +range.value;
+      out.textContent = v.toFixed(1).replace('.', ',');
+      range.style.setProperty('--v', (v - range.min) / (range.max - range.min) * 100 + '%');
+      range.setAttribute('aria-valuetext', out.textContent + ' ton');
+      const pick = picks.find((p) => +p.dataset.max >= v) || picks[picks.length - 1];
+      picks.forEach((p) => { p.hidden = p !== pick; });
+    };
+    range.addEventListener('input', update);
+    update();
+  });
+
+  $$('[data-pause]').forEach((b) => b.addEventListener('click', () => {
+    const paused = b.closest('section').classList.toggle('paused');
+    b.setAttribute('aria-pressed', paused);
+    b.textContent = paused ? 'Jalankan' : 'Jeda';
+  }));
+
+  // Header mengecil, lalu menyingkir saat menggulir ke bawah. Kelas hanya diubah saat keadaannya berganti.
+  const head = $('.site-head');
+  let lastY = scrollY, stuck = null, away = null;
+  const header = (y) => {
+    if (stuck !== y > 40) head?.classList.toggle('stuck', stuck = y > 40);
+    if (Math.abs(y - lastY) < 6) return;
+    const hide = y > lastY && y > 500 && !nav?.classList.contains('open');
+    if (away !== hide) head?.classList.toggle('away', away = hide);
+    lastY = y;
+  };
+
+  // Ukuran dibaca sekali saat tata letak berubah. Saat menggulir, tidak ada yang diukur, hanya transform yang ditulis.
+  const layouts = [], scrubs = [];
+  const hero = $('.hero-photo');
+  layouts.push(() => {
+    const vw = root.clientWidth;
+    root.style.setProperty('--vw', vw + 'px');
+    if (hero) hero.style.setProperty('--grow', ((vw - 24) / hero.offsetWidth).toFixed(4));
+  });
+
+  if (motion) {
+    const split = (el, wrap) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.replaceChildren(...words.flatMap((w, i) => {
+        const o = document.createElement('span');
+        o.style.setProperty('--i', i);
+        if (wrap) { const n = document.createElement('span'); n.textContent = w; o.className = 'w'; o.append(n); } else o.textContent = w;
+        return [o, ' '];
+      }));
+    };
+    $$('[data-lines]').forEach((el) => split(el, true));
+    $$('[data-fill]').forEach((el) => split(el, false));
+
+    $$('[data-route]').forEach((box) => {
+      const path = $('.route-base', box), truck = $('.truck', box), map = $('.route-map', box), clip = $('.route-clip', box), inner = clip.firstElementChild, ol = $('ol', box);
+      const stops = $$('li', box), lit = stops.map(() => null);
+      // Tabel ketinggian rute per 10 satuan X, dihitung sekali
+      const X0 = -500, STEP = 10, table = [], len = path.getTotalLength();
+      for (let l = 0, x = X0; x <= 1700; x += STEP) {
+        let pt = path.getPointAtLength(l);
+        while (pt.x < x && l < len) pt = path.getPointAtLength(l += 5);
+        table.push(pt.y);
+      }
+      const yAt = (x) => { const f = clamp((x - X0) / STEP, 0, table.length - 1.001), i = Math.floor(f); return table[i] + (table[i + 1] - table[i]) * (f - i); };
+      let top = 0, span = 1, k = 1, side = 0, narrow = false, olTop = 0, olH = 1, tops = [];
+      layouts.push(() => {
+        narrow = innerWidth <= 860;
+        const y = scrollY;
+        if (narrow) {
+          const r = ol.getBoundingClientRect();
+          olTop = r.top + y; olH = r.height; tops = stops.map((s) => s.offsetTop);
+        } else {
+          const r = box.getBoundingClientRect();
+          top = r.top + y; span = r.height - innerHeight; k = map.clientWidth / 1200;
+          side = Math.ceil((root.clientWidth - map.clientWidth) / 2);
+          map.style.setProperty('--side', side + 'px');
+        }
+      });
+      const light = (i, on) => { if (lit[i] !== on) stops[i].classList.toggle('on', lit[i] = on); };
+      let cur = null;
+      scrubs.push((y) => {
+        const goal = narrow ? clamp((y + innerHeight * .62 - olTop) / olH) : clamp((y - top + innerHeight * .25) / (span + innerHeight * .2));
+        if (cur === null) cur = goal;
+        if (Math.abs(goal - cur) < .0004) { if (cur === goal) return false; cur = goal; } else cur += (goal - cur) * .16;
+        if (narrow) {
+          map.style.setProperty('--p', cur.toFixed(4));
+          truck.style.transform = `translate3d(0,${(cur * (olH - 80)).toFixed(1)}px,0)`;
+          stops.forEach((_, i) => light(i, tops[i] < cur * olH - 6));
+        } else {
+          const w = 1200 * k, px = -side - 40 + (w + 2 * side + 80) * cur, x = px / k;
+          const yy = yAt(x), dy = yAt(x + 12) - yy, off = px - (w + side);
+          clip.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
+          inner.style.transform = `translate3d(${(-off).toFixed(1)}px,0,0)`;
+          truck.style.transform = `translate3d(${px.toFixed(1)}px,${(yy * k).toFixed(1)}px,0) rotate(${(dy * 1.4).toFixed(1)}deg)`;
+          stops.forEach((s, i) => light(i, x > s.dataset.x - 30));
+        }
+        return cur !== goal;
+      });
+    });
+  } else {
+    $$('.route-map li').forEach((s) => s.classList.add('on'));
+  }
+
+  let ticking = false;
+  const frame = () => {
+    const y = scrollY;
+    header(y);
+    let more = false;
+    scrubs.forEach((f) => { more = f(y) || more; });
+    if (more) requestAnimationFrame(frame); else ticking = false;
+  };
+  const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  const measure = () => { layouts.forEach((f) => f()); tick(); };
+  measure();
+  addEventListener('scroll', tick, { passive: true });
+  let wait;
+  new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(measure, 120); }).observe(document.body);
+
+  // Animasi latar dan logo hanya berjalan saat bagiannya terlihat
+  const live = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+  $$('.clients').forEach((el) => live.observe(el));
+  $$('.mesh').forEach((m) => {
+    const box = m.parentElement;
+    live.observe(box);
+    if (!motion || !matchMedia('(hover:hover)').matches) return;
+    let queued = false;
+    box.addEventListener('pointermove', (e) => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        m.firstElementChild.style.translate = `${(x * 220).toFixed()}px ${(y * 160).toFixed()}px`;
+        m.lastElementChild.style.translate = `${(x * -170).toFixed()}px ${(y * -130).toFixed()}px`;
+      });
+    }, { passive: true });
+  });
+
+  if (motion && 'IntersectionObserver' in window) {
+    // Kartu dan foto muncul bergantian
+    const show = new IntersectionObserver((list) => {
+      let i = 0;
+      list.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.style.setProperty('--d', Math.min(i++, 5) * 80 + 'ms');
+        e.target.classList.add('in');
+        show.unobserve(e.target);
+        if (!e.target.matches('[data-fill]')) setTimeout(() => e.target.classList.remove('rise', 'unveil', 'in'), 2000);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const later = (sel, cls) => $$(sel).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add(cls);
+      show.observe(el);
+    });
+    later('.head:not(.center),.tile,.post,.points>li,.unit,.doc,.steps>li,.timeline>li,.people li,.numbers div,.figures div,.group>div,.fold,.cta-text,.gallery button,.callout,.big-quote', 'rise');
+    later('.photo img,.cta-photo img,.about-photo', 'unveil');
+    $$('[data-fill]').forEach((el) => show.observe(el));
+
+    // Angka menghitung naik; teks aslinya selalu dikembalikan di akhir
+    const count = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      const el = e.target, text = el.textContent, m = text.match(/^\D*(\d[\d.]*)/);
+      if (!m) return;
+      const dots = m[1].includes('.'), end = +m[1].replace(/\./g, ''), start = !dots && end > 1900 && end < 2100 ? end - 60 : 0, t0 = performance.now();
+      const step = (t) => {
+        const p = clamp((t - t0) / 1500), v = Math.round(start + (end - start) * (1 - (1 - p) ** 4));
+        el.textContent = p < 1 ? text.replace(m[1], dots ? v.toLocaleString('id-ID') : v) : text;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .5 });
+    $$('[data-count],.numbers dd').forEach((el) => count.observe(el));
+  }
 })();

@@ -34,7 +34,7 @@
   </aside>
 </div>
 @if (!empty($products) && $products->isNotEmpty())
-<section class="section mist"><div class="wrap"><div class="head"><h2>Unit yang tersedia</h2><a class="more" href="/katalog-sewa-alat-berat">Buka katalog</a></div><div class="units" style="background:none;margin-top:0">@foreach ($products as $unit)@include('partials.unit')@endforeach</div></div></section>
+<section class="section air"><div class="wrap"><div class="head"><h2>Unit yang tersedia</h2><a class="more" href="/katalog-sewa-alat-berat">Buka katalog</a></div><div class="units" style="margin-top:0">@foreach ($products as $unit)@include('partials.unit')@endforeach</div></div></section>
 @endif
 @include('partials.cta', ['cta' => $page->cta, 'service' => $isService ? $page->title : null])
 @endsection
