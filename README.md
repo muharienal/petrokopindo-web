@@ -1,0 +1,93 @@
+# Website & CMS PT Petrokopindo Cipta Selaras
+
+Laravel 12, PHP 8.2 ke atas. Tidak perlu Node.js atau proses build: CSS dan JavaScript sudah siap pakai di `public/assets`.
+
+## Menjalankan di komputer sendiri (Git Bash)
+
+Yang dibutuhkan: PHP 8.2+, Composer, dan ekstensi PHP `gd`, `fileinfo`, `mbstring`, `pdo_sqlite` (atau `pdo_mysql`).
+
+```bash
+cd /d/petrokopindo-web
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan app:setup
+php artisan serve
+```
+
+- Situs: http://localhost:8000
+- CMS: http://localhost:8000/admin
+
+`app:setup` membuat tabel, mengisi seluruh konten, dan menampilkan **email dan password** dua akun awal satu kali saja. Catat saat muncul.
+
+### Kalau ada kendala
+
+| Pesan | Solusi |
+|---|---|
+| `php: command not found` | Tambahkan PHP ke PATH. Laragon: buka lewat tombol Terminal. XAMPP: `export PATH="/c/xampp/php:$PATH"` |
+| `ext-gd * is missing` atau `could not find driver` | Jalankan `php --ini`, buka php.ini itu, hapus `;` di depan `extension=gd`, `extension=fileinfo`, `extension=pdo_sqlite`, simpan, ulangi |
+| `requires php ^8.2` | Versi PHP terlalu lama, cek dengan `php -v` |
+| Port 8000 terpakai | `php artisan serve --port=8001` |
+| Lupa password | `php artisan app:password admin@petrokopindo.com` |
+| Mulai dari awal | `php artisan app:setup --fresh` (menghapus semua data) |
+| Unggahan besar gagal | Naikkan `upload_max_filesize` dan `post_max_size` di php.ini |
+
+### Memakai MySQL
+
+Buat database `petrokopindo`, lalu di `.env` hapus baris `DB_CONNECTION=sqlite` dan aktifkan blok MySQL di bawahnya. Setelah itu:
+
+```bash
+php artisan config:clear
+php artisan app:setup
+```
+
+## Peran pengguna
+
+| Peran | Bisa |
+|---|---|
+| Administrator | Semua konten, menu, pengguna, pengaturan, lamaran |
+| Editor konten | Halaman, artikel, layanan, katalog, dokumen, gambar, pesan masuk |
+| Auditor internal | Hanya laporan pelanggaran (WBS) |
+
+Administrator sengaja tidak bisa membuka laporan WBS. Isi laporan dienkripsi dengan `APP_KEY`: **kalau `APP_KEY` hilang atau diganti, laporan lama tidak bisa dibaca lagi**, jadi cadangkan kuncinya.
+
+## Struktur
+
+| Lokasi | Isi |
+|---|---|
+| `app/Admin` | Definisi tiap menu CMS: isian, kolom, aturan |
+| `app/Admin/Sections.php` | Jenis bagian halaman yang bisa disusun |
+| `app/Http/Controllers` | Situs publik (`SiteController`), formulir (`FormController`), CMS (`Admin/`) |
+| `resources/views` | Tampilan: `templates`, `sections`, `partials`, `admin` |
+| `public/assets/css/site.css` | Gaya situs, warna merek di bagian `:root` |
+| `public/media`, `public/documents` | Gambar dan dokumen |
+| `database/seeders/data` | Konten awal hasil pindahan dari WordPress |
+| `referensi/` | Arsip gambar WordPress, tidak dipakai aplikasi |
+
+Menambah jenis bagian baru: tambahkan definisinya di `Sections.php`, lalu buat `resources/views/sections/<nama>.blade.php`.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+## Memasang di server
+
+1. Arahkan document root ke folder `public`, jangan ke folder proyek.
+2. `composer install --no-dev --optimize-autoloader`
+3. Di `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://petrokopindo.com`, `SESSION_SECURE_COOKIE=true`, data MySQL, dan SMTP.
+4. `php artisan key:generate && php artisan app:setup`
+5. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
+6. Pastikan `storage`, `bootstrap/cache`, `public/media`, dan `public/documents` bisa ditulis.
+7. Cadangkan rutin: database, `.env`, `storage/app/private`, `public/media`, `public/documents`.
+
+Untuk Nginx, tolak eksekusi PHP di folder unggahan:
+
+```nginx
+location ~ ^/(media|documents)/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
+```
+
+## Versi Laravel
+
+`composer.lock` mengunci Laravel 12 agar jalan di PHP 8.2. Kode ini juga mendukung Laravel 13 (PHP 8.3+): hapus `config.platform` di `composer.json`, lalu jalankan `composer update -W` dan `php artisan test`. Lakukan sebelum Februari 2027, saat dukungan keamanan Laravel 12 berakhir.

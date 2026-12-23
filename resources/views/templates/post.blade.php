@@ -1,0 +1,25 @@
+@extends('layout')
+@section('title', (string) ($post->meta_title ?: $post->title))
+@section('description', (string) ($post->meta_description ?: $post->excerpt))
+@section('og_type', 'article')
+@if ($post->image)@section('image', (string) (media($post->image)))@endif
+@unless ($post->isLive())@section('noindex', '1')@endunless
+@push('head')
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post->title, 'image' => $post->image ? url(media($post->image)) : null, 'datePublished' => $post->published_at?->toIso8601String(), 'dateModified' => $post->updated_at?->toIso8601String(), 'author' => ['@type' => 'Organization', 'name' => setting('site_name')], 'publisher' => ['@type' => 'Organization', 'name' => setting('site_name'), 'logo' => ['@type' => 'ImageObject', 'url' => url(media(setting('logo')))]]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
+@section('content')
+@include('partials.top', ['title' => $post->title, 'summary' => null, 'image' => null, 'crumbs' => [['Berita', '/berita-petrokopindo']], 'slot' => '<div class="meta" style="margin-top:20px"><time>'.e($post->published_at?->translatedFormat('j F Y')).'</time><span>'.e($post->categories->pluck('name')->join(', ')).'</span><span>'.$post->reading_minutes.' menit baca</span></div>'])
+<div class="wrap section" style="padding-top:44px">
+  @if ($post->image)<img class="article-img" src="{{ media($post->image) }}" alt="" style="margin-bottom:44px">@endif
+  <article class="article">
+    <div class="prose">{!! $post->body !!}</div>
+    <div class="share">
+      <a class="btn btn-line btn-sm" href="https://wa.me/?text={{ rawurlencode($post->title.' '.url($post->url)) }}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+      <a class="btn btn-line btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url={{ rawurlencode(url($post->url)) }}" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="btn btn-line btn-sm" type="button" data-copy="{{ url($post->url) }}">{{ icon('link', 18) }}<span>Salin tautan</span></button>
+    </div>
+  </article>
+</div>
+@if ($related->isNotEmpty())<section class="section mist"><div class="wrap"><div class="head"><h2>Artikel terkait</h2></div><div class="posts">@foreach ($related as $post)@include('partials.post')@endforeach</div></div></section>@endif
+@include('partials.cta', ['cta' => null])
+@endsection
