@@ -421,7 +421,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     const later = (sel, cls) => $$(sel).forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
-      if (cls === 'curtain' && el.closest('.air,.news')) el.style.setProperty('--cover', '#f3f6f2');
+      if (cls === 'curtain' && el.closest('.air,.news')) el.style.setProperty('--cover', '#f2f7f0');
       el.classList.add(cls);
       show.observe(el);
     });

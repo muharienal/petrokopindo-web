@@ -22,12 +22,12 @@
 <meta property="og:url" content="{{ url()->current() }}">
 <meta property="og:image" content="{{ url($ogImage) }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05261a">
+<meta name="theme-color" content="#062b2a">
 @if (setting('google_verification'))<meta name="google-site-verification" content="{{ setting('google_verification') }}">@endif
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset_v('assets/css/site.css') }}">
 @stack('head')

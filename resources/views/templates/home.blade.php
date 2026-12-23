@@ -8,12 +8,12 @@
 @section('content')
 @php
     // Foto usaha baru diunduh saat dibutuhkan, supaya halaman cepat terbuka
-    $later = fn ($img) => str_replace(['srcset="', 'src="'], ['data-set="', 'data-src="'], (string) pic($img, '100vw'));
+    $later = fn ($img) => str_replace(['srcset="', 'src="'], ['data-set="', 'data-src="'], (string) pic($img, '(max-width:900px) 240vw, 100vw'));
     $slides = $services->take(6)->values();
 @endphp
 <section class="hero" data-hero aria-label="Usaha PCS">
   <div class="slides">
-    <div class="slide on"><div>@if (!empty($d['hero_image']))<img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high">@endif</div></div>
+    <div class="slide on"><div>@if (!empty($d['hero_image']))<img {!! pic($d['hero_image'], '(max-width:900px) 240vw, 100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high">@endif</div></div>
     @foreach ($slides as $item)<div class="slide"><div><img {!! $later($item->hero_image ?: $item->image) !!} alt=""></div></div>@endforeach
   </div>
   <div class="wrap hero-text">
@@ -81,7 +81,7 @@
     <div class="wrap route-map">
       <svg viewBox="0 0 1200 340" aria-hidden="true"><path class="route-base" d="{{ $line }}"/></svg>
       <div class="route-clip" aria-hidden="true"><div><svg viewBox="0 0 1200 340">
-        <defs><linearGradient id="rute" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#077039"/><stop offset="1" stop-color="#ce9a2f"/></linearGradient></defs>
+        <defs><linearGradient id="rute" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#1a5355"/><stop offset=".5" stop-color="#429174"/><stop offset="1" stop-color="#9fd02b"/></linearGradient></defs>
         <path class="route-done" d="{{ $line }}"/>
       </svg></div></div>
       <span class="truck" aria-hidden="true">{{ icon('truck', 34) }}</span>
@@ -132,6 +132,23 @@
   <div class="wrap">
     <div class="head"><h2>Berita terbaru</h2><a class="more" href="/berita-petrokopindo">Semua artikel</a></div>
     <div class="posts lead-first">@foreach ($posts as $post)@include('partials.post')@endforeach</div>
+  </div>
+</section>
+@endif
+@if (!empty($d['social']))
+@php $handle = '@'.trim((string) parse_url((string) setting('instagram'), PHP_URL_PATH), '/'); @endphp
+<section class="social">
+  <div class="wrap">
+    <div>
+      <h2>{{ ($d['social_title'] ?? '') ?: 'Ikuti kegiatan kami' }}</h2>
+      <p>{{ $d['social_text'] ?? '' }}</p>
+      @if (setting('instagram'))<a class="btn" href="{{ setting('instagram') }}" target="_blank" rel="noopener">{{ $handle }}</a>@endif
+    </div>
+    <ul class="grams">
+      @foreach (array_slice($d['social'], 0, 4) as $g)
+        @if (!empty($g['image']))<li><a href="{{ ($g['url'] ?? '') ?: setting('instagram') }}" target="_blank" rel="noopener" data-peek><img {!! pic($g['image'], '(max-width:700px) 64vw, 220px') !!} alt="{{ $g['alt'] ?? 'Unggahan Instagram PCS' }}" loading="lazy"></a></li>@endif
+      @endforeach
+    </ul>
   </div>
 </section>
 @endif

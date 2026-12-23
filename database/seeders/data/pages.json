@@ -3555,6 +3555,30 @@
      "title": "Distribusi",
      "icon": "truck"
     }
+   ],
+   "social_title": "Ikuti kegiatan kami",
+   "social_text": "Kabar lapangan, tips alat berat, dan informasi resmi PCS di Instagram.",
+   "social": [
+    {
+     "image": "instagram-gedung-petrokopindo.webp",
+     "url": "",
+     "alt": "Unggahan tentang gedung PCS"
+    },
+    {
+     "image": "instagram-forklift-petrokopindo.webp",
+     "url": "",
+     "alt": "Fun Fact Forklift bagian 1: beban ringan belum tentu aman"
+    },
+    {
+     "image": "instagram-kunjungan-petrokopindo.webp",
+     "url": "",
+     "alt": "Kunjungan Direktur Utama Petrokimia Gresik ke gudang PCS di Lampung"
+    },
+    {
+     "image": "instagram-waspada-petrokopindo.webp",
+     "url": "",
+     "alt": "Imbauan waspada penipuan yang mengatasnamakan PCS"
+    }
    ]
   },
   "hero_image": null,

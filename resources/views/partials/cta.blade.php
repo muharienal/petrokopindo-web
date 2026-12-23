@@ -12,7 +12,7 @@
     }
 @endphp
 <section class="cta">
-  @if ($bg)<img {!! pic($bg, '100vw') !!} alt="" loading="lazy">@endif
+  @if ($bg)<img {!! pic($bg, '(max-width:900px) 200vw, 100vw') !!} alt="" loading="lazy">@endif
   <div class="wrap cta-text">
     <h2>{{ $ctaTitle }}</h2>
     <p>{{ $ctaText }}</p>
