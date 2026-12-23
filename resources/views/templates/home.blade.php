@@ -3,7 +3,7 @@
 @section('description', (string) ($page->meta_description))
 @php $d = $page->data ?? []; $stages = $d['stages'] ?? []; @endphp
 @push('head')
-<script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Organization', 'name' => setting('site_name'), 'alternateName' => 'PCS', 'url' => url('/'), 'logo' => url(media(setting('logo'))), 'foundingDate' => '1990-04-18', 'telephone' => setting('phone'), 'email' => setting('email'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Raya Roomo No. 242', 'addressLocality' => 'Gresik', 'addressRegion' => 'Jawa Timur', 'postalCode' => '61151', 'addressCountry' => 'ID'], 'sameAs' => array_values(array_filter([setting('instagram'), setting('youtube'), setting('facebook'), setting('linkedin')]))], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Organization', 'name' => setting('site_name'), 'alternateName' => 'PCS', 'url' => url('/'), 'logo' => url(media(setting('logo'))), 'foundingDate' => '1990-04-18', 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Raya Roomo No. 242', 'addressLocality' => 'Gresik', 'addressRegion' => 'Jawa Timur', 'postalCode' => '61151', 'addressCountry' => 'ID'], 'sameAs' => array_values(array_filter([setting('instagram'), setting('youtube'), setting('facebook'), setting('linkedin')]))], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
 @php
@@ -26,7 +26,7 @@
       </div>
     </div>
     @foreach ($slides as $item)
-      <div><h2 data-words>{{ $item->title }}</h2><p>{{ $item->summary }}</p><div class="btns"><a class="btn btn-white" href="{{ $item->url }}">Lihat layanan</a><a class="btn btn-glass" href="/minta-penawaran?layanan={{ rawurlencode($item->title) }}">Minta penawaran</a></div></div>
+      <div><h2 data-words>{{ $item->title }}</h2><p>{{ $item->summary }}</p><div class="btns"><a class="btn btn-white" href="{{ $item->url }}">Lihat layanan</a><a class="btn btn-glass" href="{{ ask_url('Minta penawaran '.$item->title) }}">Minta penawaran</a></div></div>
     @endforeach
   </div>
   <span class="tick" aria-hidden="true"></span>

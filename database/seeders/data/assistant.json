@@ -1,0 +1,282 @@
+[
+ {
+  "title": "Salam",
+  "keywords": "halo, hai, hallo, assalamualaikum, selamat pagi, selamat siang, selamat sore, selamat malam, permisi, hello, hi, tes, test",
+  "answer": "Halo. Saya Asisten PCS. Silakan tanyakan layanan, unit, lokasi, atau hal lain tentang PCS.",
+  "link_label": null,
+  "link_url": null,
+  "action": "jawab",
+  "suggestions": "Layanan apa saja yang tersedia?\nMinta penawaran\nBicara dengan tim PCS",
+  "sort": 1
+ },
+ {
+  "title": "Terima kasih",
+  "keywords": "terima kasih, terimakasih, makasih, thanks, trims, suwun, oke, ok, sip, siap",
+  "answer": "Sama-sama. Kalau ada yang ingin ditanyakan lagi, tulis saja di sini.",
+  "link_label": null,
+  "link_url": null,
+  "action": "jawab",
+  "suggestions": null,
+  "sort": 2
+ },
+ {
+  "title": "Tentang asisten",
+  "keywords": "kamu siapa, siapa kamu, ini bot, robot, chatbot, apakah manusia, siapa anda",
+  "answer": "Saya Asisten PCS, asisten otomatis. Jawaban saya diambil dari isi website PCS. Kalau perlu bicara dengan orang, saya sambungkan ke tim yang tepat.",
+  "link_label": null,
+  "link_url": null,
+  "action": "jawab",
+  "suggestions": "Bicara dengan tim PCS",
+  "sort": 3
+ },
+ {
+  "title": "Minta penawaran",
+  "keywords": "minta penawaran, penawaran, quotation, minta quote, mau sewa, mau menyewa, ingin menyewa, booking, pesan unit, order, rfq",
+  "answer": "Saya bantu siapkan permintaannya. Jawab beberapa pertanyaan singkat, lalu saya hubungkan dengan tim yang menangani.",
+  "link_label": null,
+  "link_url": null,
+  "action": "penawaran",
+  "suggestions": null,
+  "sort": 4
+ },
+ {
+  "title": "Harga dan tarif",
+  "keywords": "harga, tarif, biaya, berapa harga, ongkos, harga sewa, harga angkut, price list, daftar harga, murah, diskon",
+  "answer": "Harga bergantung pada jenis layanan, lokasi, dan lama pekerjaan, jadi kami hitung sesuai kebutuhan Anda. Jawab beberapa pertanyaan singkat untuk mendapat penawaran.",
+  "link_label": null,
+  "link_url": null,
+  "action": "penawaran",
+  "suggestions": null,
+  "sort": 5
+ },
+ {
+  "title": "Kontak umum",
+  "keywords": "bicara dengan tim, bicara dengan admin, bicara dengan orang, hubungi, kontak, nomor, nomor whatsapp, nomor wa, whatsapp, wa admin, nomor telepon, telepon, telepon kantor, customer service, marketing, sales, admin, cs, reza, firman",
+  "answer": "Berikut kontak yang bisa membantu Anda.",
+  "link_label": null,
+  "link_url": null,
+  "action": "kontak",
+  "suggestions": "Di mana lokasi kantor dan gudang?",
+  "sort": 6
+ },
+ {
+  "title": "Email dan telepon kantor",
+  "keywords": "email, alamat email, email perusahaan, telepon kantor, faks, fax",
+  "answer": "Kantor PCS bisa dihubungi di {telepon} atau {email}.",
+  "link_label": null,
+  "link_url": null,
+  "action": "kontak",
+  "suggestions": null,
+  "sort": 7
+ },
+ {
+  "title": "Lokasi kantor dan gudang",
+  "keywords": "alamat, alamat kantor, lokasi, lokasi kantor, kantor pusat, kantor di mana, maps, peta, google maps, cabang, lokasi gudang, gudang di mana saja, lokasi kantor pusat, gudang lokasi",
+  "answer": "Kantor pusat: {alamat}.\nGudang dan layanan pengantongan ada di Gresik, Lampung, Padang, dan Makassar.",
+  "link_label": "Petunjuk arah dan peta",
+  "link_url": "/hubungi-pcs",
+  "action": "jawab",
+  "suggestions": "Bicara dengan tim PCS\nApakah melayani di luar Gresik?",
+  "sort": 8
+ },
+ {
+  "title": "Jam operasional",
+  "keywords": "jam buka, jam kerja, jam operasional, jam kantor, buka jam berapa, tutup jam berapa, buka hari sabtu, buka hari minggu, hari libur",
+  "answer": "{jam}",
+  "link_label": null,
+  "link_url": null,
+  "action": "kontak",
+  "suggestions": null,
+  "sort": 9
+ },
+ {
+  "title": "Daftar layanan",
+  "keywords": "layanan apa saja, layanan tersedia, bidang usaha, jenis usaha, bisnis apa, jasa apa saja, usaha apa, bergerak di bidang apa",
+  "answer": "PCS punya enam bidang usaha:\n• Persewaan alat berat\n• Jasa angkutan truk\n• Pergudangan dan Mobile Bagging Unit\n• Proyek dan angkutan limbah B3\n• Perdagangan umum\n• Perbengkelan otomotif",
+  "link_label": "Lihat semua layanan",
+  "link_url": "/layanan-pcs",
+  "action": "jawab",
+  "suggestions": "Unit alat berat apa saja yang disewakan?\nJenis truk apa saja yang tersedia?\nMinta penawaran",
+  "sort": 10
+ },
+ {
+  "title": "Unit alat berat",
+  "keywords": "unit apa saja, alat berat apa saja, alat berat tersedia, daftar unit, daftar alat berat, katalog, jenis alat berat, unit alat berat, alat berat disewakan, sewa alat berat",
+  "answer": "Unit yang kami sewakan:\n• Forklift 3, 5, 7, 10, dan 15 ton\n• Wheel loader 1,7 m³ dan 3,0 m³\n• Excavator PC-75 dan PC-200",
+  "link_label": "Buka katalog",
+  "link_url": "/katalog-sewa-alat-berat",
+  "action": "jawab",
+  "suggestions": "Pilih forklift untuk muatan 4 ton\nApa saja ketentuan sewanya?\nMinta penawaran",
+  "sort": 11
+ },
+ {
+  "title": "Jenis truk",
+  "keywords": "jenis truk, truk apa saja, armada truk, daftar truk, kapasitas truk, sewa truk, ukuran truk",
+  "answer": "Armada angkutan kami:\n• Trailer 50 ton\n• Tronton dan flatbed 30 ton\n• Dump truck 20 ton\n• Engkel 16,8 ton dan 8,4 ton\n• Bucket 10 ton",
+  "link_label": "Jasa angkutan truk",
+  "link_url": "/layanan-pcs/jasa-angkutan-truk",
+  "action": "jawab",
+  "suggestions": "Minta penawaran\nApakah melayani di luar Gresik?",
+  "sort": 12
+ },
+ {
+  "title": "Wilayah layanan",
+  "keywords": "luar gresik, melayani luar kota, luar kota, luar pulau, luar jawa, jangkauan, wilayah layanan, area layanan, surabaya, jakarta, sidoarjo, jawa, sumatra, sumatera, kalimantan, sulawesi, bali, lintas pulau",
+  "answer": "Angkutan truk menjangkau Jawa, Sumatra, dan Kalimantan. Gudang tersedia di Gresik, Lampung, Padang, dan Makassar.\nUntuk layanan dan lokasi lain, sebutkan lokasinya supaya tim kami memeriksa ketersediaannya.",
+  "link_label": null,
+  "link_url": null,
+  "action": "jawab",
+  "suggestions": "Minta penawaran\nBicara dengan tim PCS",
+  "sort": 13
+ },
+ {
+  "title": "Kapasitas pengantongan",
+  "keywords": "kapasitas pengantongan, kapasitas mbu, kapasitas bagging, jumlah mbu, kecepatan pengantongan",
+  "answer": "PCS memiliki 8 unit Mobile Bagging Unit dan 4 mesin bag coding. Jumlah unit disesuaikan dengan target volume dan tenggat Anda.",
+  "link_label": "Pergudangan dan MBU",
+  "link_url": "/layanan-pcs/pergudangan-dan-mobile-bagging-unit",
+  "action": "jawab",
+  "suggestions": "Minta penawaran\nDi mana lokasi kantor dan gudang?",
+  "sort": 14
+ },
+ {
+  "title": "Ketentuan sewa",
+  "keywords": "ketentuan sewa, syarat sewa, aturan sewa, termasuk operator, dapat operator, operator disediakan, minimal sewa, minimum sewa, bbm ditanggung, termasuk bbm, harga termasuk bbm, termasuk ppn, biaya mobilisasi, minimal sewa berapa jam",
+  "answer": "Untuk forklift dan excavator PC-200:\n• Harga sudah termasuk operator\n• Belum termasuk BBM, biaya mobilisasi dan demobilisasi, serta PPN 11%\n• Minimal sewa 8 jam per hari\n• Keamanan alat dan perizinan pekerjaan ditanggung penyewa\nKetentuan wheel loader dan excavator PC-75 disampaikan bersama penawaran.",
+  "link_label": "Persewaan alat berat",
+  "link_url": "/layanan-pcs/persewaan-alat-berat",
+  "action": "jawab",
+  "suggestions": "Minta penawaran\nUnit alat berat apa saja yang disewakan?",
+  "sort": 15
+ },
+ {
+  "title": "Lowongan kerja",
+  "keywords": "lowongan, lowongan kerja, loker, karier, rekrutmen, kerja di pcs, magang, pkl, internship",
+  "answer": "Saat ini belum ada lowongan yang dibuka. Posisi baru selalu diumumkan di halaman Karier dan kanal resmi PCS.\nRekrutmen PCS tidak dipungut biaya.",
+  "link_label": "Halaman Karier",
+  "link_url": "/karir",
+  "action": "lowongan",
+  "suggestions": "Bagaimana tahapan rekrutmennya?\nBagaimana memastikan lowongan itu asli?",
+  "sort": 16
+ },
+ {
+  "title": "Tahapan rekrutmen",
+  "keywords": "tahapan rekrutmen, tahap rekrutmen, proses rekrutmen, tahap seleksi, proses seleksi, tes masuk",
+  "answer": "Tahapan rekrutmen PCS:\n1. Lowongan diumumkan\n2. Seleksi berkas\n3. Tes\n4. Wawancara\n5. Penilaian akhir\n6. Pemberitahuan\nRekrutmen PCS tidak dipungut biaya.",
+  "link_label": "Halaman Karier",
+  "link_url": "/karir",
+  "action": "jawab",
+  "suggestions": null,
+  "sort": 17
+ },
+ {
+  "title": "Cara melamar",
+  "keywords": "cara melamar, melamar, melamar posisi, kirim lamaran, kirim cv, surat lamaran",
+  "answer": "Kirim CV dan surat lamaran ke {email} dengan judul nama posisi yang dilamar. Pastikan posisinya memang sedang dibuka di halaman Karier.\nRekrutmen PCS tidak dipungut biaya.",
+  "link_label": "Halaman Karier",
+  "link_url": "/karir",
+  "action": "jawab",
+  "suggestions": "Bagaimana tahapan rekrutmennya?",
+  "sort": 18
+ },
+ {
+  "title": "Waspada penipuan",
+  "keywords": "penipuan, penipu, ditipu, asli atau palsu, lowongan asli, minta uang, minta transfer, mengatasnamakan, hoaks",
+  "answer": "PCS tidak pernah memungut biaya dalam rekrutmen. Abaikan pihak yang meminta uang atas nama perusahaan.\nInformasi resmi hanya ada di website ini, Instagram @petrokopindo_official, dan kontak yang saya berikan di sini.",
+  "link_label": "Halaman Karier",
+  "link_url": "/karir",
+  "action": "kontak",
+  "suggestions": null,
+  "sort": 19
+ },
+ {
+  "title": "Laporan pelanggaran",
+  "keywords": "lapor, melaporkan, lapor pelanggaran, laporan pelanggaran, pengaduan, whistleblowing, buat laporan, lapor korupsi, lapor pelecehan",
+  "answer": "Laporan Anda dienkripsi dan hanya bisa dibuka auditor internal. Nama Anda boleh dikosongkan.\nPercakapan ini tidak disimpan di perangkat Anda.",
+  "link_label": null,
+  "link_url": null,
+  "action": "lapor",
+  "suggestions": null,
+  "sort": 20
+ },
+ {
+  "title": "Lacak laporan",
+  "keywords": "lacak laporan, status laporan, cek laporan, kode lacak, kode laporan",
+  "answer": "Tulis 16 karakter kode laporan Anda.",
+  "link_label": null,
+  "link_url": null,
+  "action": "lacak",
+  "suggestions": null,
+  "sort": 21
+ },
+ {
+  "title": "Company profile dan logo",
+  "keywords": "company profile, compro, profil perusahaan pdf, download, unduh, unduh dokumen, logo, logo pcs, brosur",
+  "answer": "Company profile, panduan logo, dan sertifikat ISO bisa diunduh di Pusat Dokumen tanpa mengajukan permintaan.",
+  "link_label": "Pusat Dokumen",
+  "link_url": "/pusat-dokumen-digital",
+  "action": "jawab",
+  "suggestions": null,
+  "sort": 22
+ },
+ {
+  "title": "Sertifikat ISO",
+  "keywords": "iso, sertifikat iso, sertifikasi, iso 9001, iso 14001, iso 45001, masa berlaku iso",
+  "answer": "PCS memegang sertifikat:\n• ISO 9001:2015 untuk mutu\n• ISO 14001:2015 untuk lingkungan\n• ISO 45001:2018 untuk keselamatan dan kesehatan kerja\nKetiganya berlaku sampai 14 November 2027.",
+  "link_label": "Lihat sertifikat",
+  "link_url": "/sertifikat-iso",
+  "action": "jawab",
+  "suggestions": "Unduh company profile\nApa saja legalitas PCS?",
+  "sort": 23
+ },
+ {
+  "title": "Legalitas",
+  "keywords": "legalitas, izin usaha, dokumen legal, dokumen legalitas, badan usaha, legal",
+  "answer": "PCS adalah badan usaha resmi. Beberapa nomornya:\n• NIB 8120010060792\n• NPWP 01.439.987.7-641.000\nDaftar lengkap izin dan keanggotaan ada di halaman Legalitas.",
+  "link_label": "Legalitas perusahaan",
+  "link_url": "/legalitas-pcs",
+  "action": "jawab",
+  "suggestions": "Apa saja sertifikat ISO PCS?",
+  "sort": 24
+ },
+ {
+  "title": "Sejarah berdiri",
+  "keywords": "berdiri, didirikan, tahun berdiri, kapan berdiri, sejarah pcs, usia perusahaan",
+  "answer": "PCS berdiri pada 18 April 1990. Usahanya berawal dari bengkel kendaraan, lalu berkembang menjadi enam bidang usaha sarana logistik.",
+  "link_label": "Sejarah perusahaan",
+  "link_url": "/sejarah-pcs",
+  "action": "jawab",
+  "suggestions": "Layanan apa saja yang tersedia?\nSiapa direksi PCS?",
+  "sort": 25
+ },
+ {
+  "title": "Hubungan dengan Petrokimia Gresik",
+  "keywords": "anak perusahaan, anak perusahaan petrokimia, petrokimia gresik, hubungan dengan petrokimia, pemilik perusahaan, induk perusahaan",
+  "answer": "PCS berdiri pada 18 April 1990 sebagai bagian dari ekosistem PT Petrokimia Gresik. Kini PCS juga melayani perusahaan di berbagai sektor lain.",
+  "link_label": "Profil perusahaan",
+  "link_url": "/profil-pcs",
+  "action": "jawab",
+  "suggestions": "Siapa saja klien PCS?\nSiapa direksi PCS?",
+  "sort": 26
+ },
+ {
+  "title": "Bengkel darurat",
+  "keywords": "bengkel darurat, mogok, truk mogok, mobil mogok, servis darurat, bengkel 24 jam, nomor bengkel, halo bengkel, kontak bengkel",
+  "answer": "Tim bengkel bisa dihubungi kapan saja lewat WhatsApp. Sebutkan jenis kendaraan, lokasi, dan masalahnya.",
+  "link_label": "Perbengkelan otomotif",
+  "link_url": "/layanan-pcs/perbengkelan-otomotif",
+  "action": "kontak",
+  "suggestions": null,
+  "sort": 27
+ },
+ {
+  "title": "Media sosial",
+  "keywords": "instagram, ig, youtube, media sosial, medsos, sosmed, facebook, tiktok, linkedin",
+  "answer": "Ikuti kegiatan kami di Instagram @petrokopindo_official dan YouTube @petrokopindo.",
+  "link_label": "Buka Instagram",
+  "link_url": "https://www.instagram.com/petrokopindo_official",
+  "action": "jawab",
+  "suggestions": null,
+  "sort": 28
+ }
+]

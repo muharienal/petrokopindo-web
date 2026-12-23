@@ -6,7 +6,6 @@
     $d = $page->data ?? [];
     $isCut = fn ($img) => (bool) preg_match('/forklift-\d+-ton-petrokopindo\.webp$/', (string) $img);
     $photos = collect([['image' => $page->image, 'alt' => $page->title]])->concat($d['gallery'] ?? [])->filter(fn ($p) => !empty($p['image']))->unique('image')->take(4)->values();
-    $first = setting('whatsapp', [])[0] ?? null;
 @endphp
 @section('content')
 <div class="product-top"><div class="wrap product">
@@ -19,7 +18,7 @@
     <h1>{{ $page->title }}</h1>
     <p class="lead">{{ $page->summary }}</p>
     @if (!empty($d['specs']))<dl class="specs">@foreach ($d['specs'] as $s)<div><dt>{{ $s['label'] }}</dt><dd>{{ $s['value'] }}</dd></div>@endforeach</dl>@endif
-    <div class="btns"><a class="btn" href="/minta-penawaran?layanan={{ rawurlencode($page->title) }}">Minta penawaran</a>@if ($first)<a class="btn btn-line" href="{{ wa_link($first['number'], 'Halo '.$first['name'].', saya ingin menanyakan '.$page->title.'.') }}" target="_blank" rel="noopener">{{ icon('message-circle', 20) }}WhatsApp</a>@endif</div>
+    <div class="btns"><a class="btn" href="{{ ask_url('Minta penawaran '.$page->title) }}">Minta penawaran</a><a class="btn btn-line" href="{{ ask_url($page->title) }}">{{ icon('message-circle', 20) }}Tanya unit ini</a></div>
     @if (!empty($d['terms']))<div class="terms"><h2>Ketentuan sewa</h2><div class="prose"><ul>@foreach ($d['terms'] as $t)<li>{{ $t['text'] }}</li>@endforeach</ul></div></div>@endif
   </div>
 </div></div>

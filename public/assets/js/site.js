@@ -25,8 +25,6 @@
     if (e.key !== 'Escape') return;
     closeSubs();
     if (nav?.classList.contains('open')) burger.click();
-    const wa = $('.wa-list:not([hidden])');
-    if (wa) $('.wa>button').click();
   });
 
   // Gambar di menu berganti mengikuti pilihan
@@ -49,10 +47,6 @@
     t.finished.catch(() => {}).then(() => mark.remove('flowing'));
     [t.ready, t.finished].forEach((x) => x.catch(() => {}));
   };
-
-  // Formulir yang ditolak: langsung antar ke pesan kesalahannya
-  const fault = $('.bad');
-  if (fault) { fault.tabIndex = -1; requestAnimationFrame(() => { fault.scrollIntoView({ block: 'center', behavior: 'instant' }); fault.focus({ preventScroll: true }); }); }
 
   // Filter katalog
   const chips = $$('[data-filter]');
@@ -95,15 +89,7 @@
     $('img', box).alt = $('p', box).textContent = b.dataset.alt;
     box.showModal();
   }));
-  box?.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-
-  // WhatsApp
-  const wa = $('.wa>button');
-  wa?.addEventListener('click', () => {
-    const list = $('.wa-list');
-    list.hidden = !list.hidden;
-    wa.setAttribute('aria-expanded', !list.hidden);
-  });
+  box?.addEventListener('click', (e) => { if (e.target === box || e.target.closest('button')) box.close(); });
 
   // Salin tautan / kode
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
@@ -111,17 +97,8 @@
     catch { window.prompt('Salin teks ini:', b.dataset.copy); }
   }));
 
-  // Cegah kirim ganda
-  $$('form[data-once]').forEach((f) => f.addEventListener('submit', () => {
-    const b = $('[type=submit]', f);
-    b.dataset.text = b.textContent;
-    b.disabled = true;
-    b.textContent = 'Mengirim...';
-  }));
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
-    // Kembali lewat tombol Back: pulihkan tombol kirim tanpa memuat ulang halaman
-    $$('form[data-once] [type=submit][data-text]').forEach((b) => { b.disabled = false; b.textContent = b.dataset.text; });
     $$('.unit img,.post img').forEach((i) => { i.style.viewTransitionName = ''; });
     $$('.main-img').forEach((m) => { m.style.viewTransitionName = ''; });
   });

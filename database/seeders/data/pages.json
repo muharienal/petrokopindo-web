@@ -707,7 +707,7 @@
     "items": [
      {
       "q": "Bagaimana cara meminta salinan dokumen?",
-      "a": "<p>Dokumen umum dapat diunduh di Pusat Dokumen. Untuk dokumen lain, hubungi kami melalui telepon (031) 3984194 atau email info@petrokopindo.com.</p>"
+      "a": "<p>Dokumen umum dapat diunduh di Pusat Dokumen. Untuk dokumen lain, tanyakan lewat Asisten PCS.</p>"
      },
      {
       "q": "Apakah PCS berizin mengangkut bahan berbahaya?",
@@ -1967,7 +1967,7 @@
   "sort": 0,
   "cta": {
    "title": "Dokumen yang Anda cari belum ada?",
-   "text": "Hubungi kami di (031) 3984194 dan sebutkan dokumen yang dibutuhkan."
+   "text": "Tanyakan lewat Asisten PCS dan sebutkan dokumen yang dibutuhkan."
   }
  },
  {
@@ -2353,7 +2353,7 @@
     "items": [
      {
       "title": "Hubungi kami",
-      "text": "<p>Lewat WhatsApp, telepon, atau formulir penawaran.</p>"
+      "text": "<p>Lewat Asisten PCS di website ini.</p>"
      },
      {
       "title": "Jelaskan pekerjaannya",
@@ -2701,7 +2701,7 @@
     "items": [
      {
       "title": "Hubungi kami",
-      "text": "<p>Lewat WhatsApp, telepon, atau formulir penawaran.</p>"
+      "text": "<p>Lewat Asisten PCS di website ini.</p>"
      },
      {
       "title": "Kirim data muatan",
@@ -2795,9 +2795,9 @@
    {
     "type": "callout",
     "heading": "Darurat 24 jam",
-    "body": "<p>Kendaraan bermasalah di luar jam kerja? Hubungi tim bengkel melalui WhatsApp kapan saja. Teknisi kami bantu menentukan langkah berikutnya.</p>",
-    "button_label": "WhatsApp Halo Bengkel PCS",
-    "button_url": "https://wa.me/628113142422",
+    "body": "<p>Kendaraan bermasalah di luar jam kerja? Asisten PCS menghubungkan Anda dengan tim bengkel kapan saja. Teknisi kami bantu menentukan langkah berikutnya.</p>",
+    "button_label": "Hubungi tim bengkel",
+    "button_url": "/hubungi-pcs?tanya=Bengkel%20darurat",
     "image": "logo-auto-works-1.webp"
    },
    {
@@ -2894,7 +2894,7 @@
     "items": [
      {
       "title": "Hubungi kami",
-      "text": "<p>Lewat WhatsApp, telepon, atau formulir penawaran.</p>"
+      "text": "<p>Lewat Asisten PCS di website ini.</p>"
      },
      {
       "title": "Kirim daftar kebutuhan",
@@ -3345,7 +3345,7 @@
      },
      {
       "q": "Bagaimana memastikan informasi lowongan itu asli?",
-      "a": "<p>Cocokkan dengan halaman ini. Jika tidak tercantum di sini, tanyakan dulu kepada kami di (031) 3984194.</p>"
+      "a": "<p>Cocokkan dengan halaman ini. Jika tidak tercantum di sini, tanyakan dulu lewat Asisten PCS.</p>"
      }
     ]
    }
@@ -3383,8 +3383,8 @@
       "a": "<p>Persewaan alat berat, angkutan truk, pergudangan dan pengantongan, proyek dan angkutan limbah B3, perdagangan umum, serta perbengkelan otomotif.</p>"
      },
      {
-      "q": "Bolehkah meminta penawaran lewat WhatsApp?",
-      "a": "<p>Boleh. Kirim pesan ke salah satu nomor di halaman ini, atau isi formulir Minta Penawaran.</p>"
+      "q": "Bagaimana cara meminta penawaran?",
+      "a": "<p>Tulis kebutuhan Anda di Asisten PCS. Asisten merangkumnya, lalu menghubungkan Anda dengan tim yang menangani.</p>"
      }
     ],
     "image": "hubungi-kami.webp"

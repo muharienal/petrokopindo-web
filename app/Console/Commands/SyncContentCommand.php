@@ -2,9 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Models\AssistantTopic;
 use App\Models\Document;
 use App\Models\Media;
 use App\Models\Page;
+use App\Models\Post;
 use App\Models\Setting;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Console\Command;
@@ -37,6 +39,22 @@ class SyncContentCommand extends Command
             }
         }
         Setting::put($images);
+
+        // Jawaban yang sudah ditulis di CMS tidak ditimpa
+        if (AssistantTopic::doesntExist()) {
+            $seeder->assistant();
+        }
+        $contacts = setting('whatsapp') ?: [];
+        if (! collect($contacts)->contains(fn ($c) => filled($c['topics'] ?? null))) {
+            Setting::put(['whatsapp' => [...$contacts, DatabaseSeeder::WORKSHOP]]);
+        }
+        // Nomor pribadi di artikel lama dikeluarkan
+        $posts = collect($seeder->json('posts'))->keyBy('slug');
+        foreach (Post::where('body', 'like', '%wa.me%')->get() as $post) {
+            if ($posts->has($post->slug)) {
+                $post->update(['body' => $posts[$post->slug]['body']]);
+            }
+        }
 
         $this->call('app:thumbs');
         $this->info(count($pages).' halaman diperbarui. '.Media::count().' gambar dan '.Document::count().' dokumen tersedia.');

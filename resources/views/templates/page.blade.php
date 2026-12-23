@@ -13,7 +13,6 @@
     } else {
         $links = $siblings->map(fn ($s) => [$s->title, $s->url]);
     }
-    $contacts = setting('whatsapp', []);
 @endphp
 @section('content')
 @include('partials.top', ['title' => $page->title, 'summary' => $page->summary, 'image' => $page->hero_image, 'crumbs' => $crumbs])
@@ -27,9 +26,9 @@
       <nav class="aside-nav" aria-label="Halaman terkait"><h2>{{ $isService ? 'Layanan lain' : ($isSolution ? 'Solusi lain' : ($parent->label ?? 'Terkait')) }}</h2><ul>@foreach ($links as [$label, $url])<li><a href="{{ $url }}" @if ($url === $page->url) aria-current="page" @endif>{{ $label }}</a></li>@endforeach</ul></nav>
     @endif
     <div class="contact-box">
-      <h2>Bicara dengan tim PCS</h2>
-      <p>Telepon {{ setting('phone') }} atau kirim pesan WhatsApp.</p>
-      @foreach (array_slice($contacts, 0, 2) as $c)<a class="btn {{ $loop->first ? '' : 'btn-line' }} btn-sm" href="{{ wa_link($c['number'], 'Halo '.$c['name'].', saya ingin bertanya tentang '.$page->title.'.') }}" target="_blank" rel="noopener">{{ icon('message-circle', 19) }}{{ $c['name'] }}</a>@endforeach
+      <h2>Ada pertanyaan?</h2>
+      <p>Asisten PCS menjawab langsung dan menghubungkan Anda dengan tim yang tepat.</p>
+      <a class="btn btn-sm" href="{{ ask_url() }}" data-ask>{{ icon('message-circle', 19) }}Tanya PCS</a>
     </div>
   </aside>
 </div>

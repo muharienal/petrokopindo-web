@@ -57,7 +57,7 @@ class CmsTest extends TestCase
         }
         foreach (Registry::all() as $key => $resource) {
             $this->get("/admin/$key")->assertOk();
-            $this->get("/admin/$key/buat")->assertOk();
+            $this->get("/admin/$key/buat")->assertStatus($resource->canCreate ? 200 : 404);
             if ($first = $resource->query()->first()) {
                 $this->get("/admin/$key/{$first->getKey()}")->assertOk();
             }
@@ -180,7 +180,8 @@ class CmsTest extends TestCase
         $this->actingAs($this->user('admin'));
         $data = collect(Setting::cached())->map(fn ($v) => is_array($v) ? json_encode($v) : $v)->all();
         $this->put('/admin/pengaturan', ['phone' => '(031) 1111111', 'announcement_on' => 1, 'announcement_text' => 'Libur nasional'] + $data)->assertSessionHasNoErrors();
-        $this->get('/')->assertSee('(031) 1111111')->assertSee('Libur nasional');
+        $this->get('/')->assertSee('Libur nasional');
+        $this->assertSame('(031) 1111111', $this->postJson('/asisten', ['question' => 'telepon kantor'])->json('contacts.0.label'));
         $this->put('/admin/pengaturan', ['ga_id' => '"><script>'] + $data)->assertSessionHasErrors('ga_id');
     }
 
@@ -207,7 +208,10 @@ class CmsTest extends TestCase
     {
         $user = $this->user('editor');
         $posts = \App\Models\Post::count();
-        \App\Models\Setting::put(['phone' => '0800']);
+        \App\Models\Setting::put(['phone' => '0800', 'whatsapp' => [['name' => 'Reza', 'number' => '0812', 'role' => 'x']]]);
+        \App\Models\AssistantTopic::query()->delete();
+        $old = \App\Models\Post::where('slug', 'like', '%outsourcing-alat-berat')->first();
+        $old->update(['body' => '<p><a href="https://wa.me/62812">Reza</a></p>']);
         $page = Page::where('path', 'profil-pcs')->first();
         $title = $page->title;
         $page->update(['title' => 'Lama', 'hero_image' => 'lama.webp']);
@@ -219,6 +223,9 @@ class CmsTest extends TestCase
         $this->assertSame('0800', setting('phone'));
         $this->assertSame($posts, \App\Models\Post::count());
         $this->assertModelExists($user);
+        $this->assertStringNotContainsString('wa.me', $old->fresh()->body);
+        $this->assertSame('Halo Bengkel PCS', last(setting('whatsapp'))['name']);
+        $this->assertGreaterThan(20, \App\Models\AssistantTopic::count());
         $this->assertSame(37, Page::count());
     }
 

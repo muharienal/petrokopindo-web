@@ -48,5 +48,6 @@
 @include('partials.footer')
 <div id="gt" hidden></div>
 <script src="{{ asset_v('assets/js/site.js') }}" defer></script>
+<script src="{{ asset_v('assets/js/assistant.js') }}" defer></script>
 </body>
 </html>

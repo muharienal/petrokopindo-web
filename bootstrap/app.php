@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [\App\Http\Middleware\SecurityHeaders::class]);
+        // Percakapan publik tanpa akun. Tanpa ini, tab yang lama terbuka akan ditolak.
+        $middleware->validateCsrfTokens(except: ['asisten', 'asisten/*']);
         $middleware->redirectGuestsTo('/admin/login');
         $middleware->redirectUsersTo('/admin');
     })

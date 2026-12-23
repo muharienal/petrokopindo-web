@@ -75,6 +75,14 @@ if (! function_exists('icon')) {
     }
 }
 
+if (! function_exists('ask_url')) {
+    /** Tautan yang membuka Asisten PCS dengan pertanyaan yang sudah terisi. */
+    function ask_url(?string $question = null): string
+    {
+        return '/hubungi-pcs'.(trim((string) $question) !== '' ? '?tanya='.rawurlencode(mb_substr(trim($question), 0, 200)) : '');
+    }
+}
+
 if (! function_exists('wa_link')) {
     function wa_link(?string $number, ?string $text = null): string
     {

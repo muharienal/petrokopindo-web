@@ -9,7 +9,6 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Redirect;
 use App\Models\Vacancy;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -121,19 +120,6 @@ class SiteController extends Controller
         return view('templates.vacancy', ['vacancy' => Vacancy::open()->where('slug', $slug)->firstOrFail()]);
     }
 
-    public function search(Request $request)
-    {
-        $q = trim(mb_substr((string) $request->query('q'), 0, 80));
-        $pages = $posts = collect();
-
-        if (mb_strlen($q) >= 2) {
-            $pages = $this->like(Page::published()->where('path', '!=', '/'), ['title', 'summary', 'meta_description'], $q)->limit(20)->get();
-            $posts = $this->like(Post::published(), ['title', 'excerpt', 'body'], $q)->latest('published_at')->limit(20)->get();
-        }
-
-        return view('templates.search', compact('q', 'pages', 'posts'));
-    }
-
     private function like($query, array $columns, string $q)
     {
         foreach (array_slice(preg_split('/\s+/', $q), 0, 6) as $word) {
@@ -159,8 +145,7 @@ class SiteController extends Controller
     {
         $urls = Page::published()->get()->map(fn ($p) => [url($p->url), $p->updated_at])
             ->concat(Post::published()->get()->map(fn ($p) => [url($p->url), $p->updated_at]))
-            ->concat(Vacancy::open()->get()->map(fn ($v) => [url($v->url), $v->updated_at]))
-            ->push([url('/minta-penawaran'), null]);
+            ->concat(Vacancy::open()->get()->map(fn ($v) => [url($v->url), $v->updated_at]));
 
         return response()->view('sitemap', compact('urls'))->header('Content-Type', 'application/xml');
     }
