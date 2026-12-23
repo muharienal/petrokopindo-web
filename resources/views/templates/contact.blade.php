@@ -23,6 +23,6 @@
     @if (setting('hours'))<div>{{ icon('clock', 26) }}<p><strong>Jam operasional</strong>@foreach (setting('hours') as $h){{ $h['day'] }}, {{ $h['time'] }}<br>@endforeach</p></div>@endif
   </div>
 </div></div>
-@if (setting('map_embed'))<iframe class="map" style="margin-top:12px" src="{{ setting('map_embed') }}" title="Peta lokasi PCS Building" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
+@if (setting('map_embed'))<iframe class="map" src="{{ setting('map_embed') }}" title="Peta lokasi PCS Building" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
 <div class="wrap section">@include('partials.sections', ['sections' => $page->sections])</div>
 @endsection

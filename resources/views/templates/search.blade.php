@@ -2,7 +2,7 @@
 @section('title', 'Cari')
 @section('noindex', '1')
 @section('content')
-@include('partials.top', ['title' => 'Cari di situs PCS', 'summary' => null, 'image' => null, 'slot' => '<form class="search-form" action="/cari" style="margin-top:24px"><label class="sr" for="q">Kata kunci</label><input id="q" type="search" name="q" value="'.e($q).'" placeholder="Contoh: forklift, gudang Lampung" autofocus><button class="btn btn-white">Cari</button></form>'])
+@include('partials.top', ['title' => 'Cari di situs PCS', 'summary' => null, 'image' => null, 'plain' => true, 'slot' => '<form class="search-form" action="/cari" style="margin-top:24px"><label class="sr" for="q">Kata kunci</label><input id="q" type="search" name="q" value="'.e($q).'" placeholder="Contoh: forklift, gudang Lampung" autofocus><button class="btn btn-white">Cari</button></form>'])
 <div class="wrap section" style="max-width:940px">
   @if (mb_strlen($q) >= 2)
     @if ($pages->isEmpty() && $posts->isEmpty())<p class="lead">Tidak ada hasil untuk “{{ $q }}”. Coba kata yang lebih umum, atau <a href="/hubungi-pcs">tanyakan ke tim PCS</a>.</p>@endif

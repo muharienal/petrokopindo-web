@@ -73,7 +73,7 @@ Semua gerak ada di `public/assets/js/site.js` (bagian "Gerak") tanpa pustaka lua
 
 ### Gambar dan ikon
 
-Font: Manrope (lisensi OFL) di `public/assets/fonts`. Setiap gambar punya versi kecil (480 dan 960 px) di `public/media/_w` yang dibuat otomatis saat diunggah, saat `app:setup`, dan saat `app:sync-content`. Buat ulang kapan saja dengan `php artisan app:thumbs`. Ikon memakai Phosphor dua nada (lisensi MIT) ditambah ikon kendaraan buatan sendiri, semuanya di `resources/icons`.
+Font: Red Hat Display untuk judul dan Manrope untuk teks (lisensi OFL) di `public/assets/fonts`. Setiap gambar punya versi kecil (480 dan 960 px) di `public/media/_w` yang dibuat otomatis saat diunggah, saat `app:setup`, dan saat `app:sync-content`. Buat ulang kapan saja dengan `php artisan app:thumbs`. Ikon memakai Phosphor dua nada (lisensi MIT) ditambah ikon kendaraan buatan sendiri, semuanya di `resources/icons`.
 
 ## Pengujian
 

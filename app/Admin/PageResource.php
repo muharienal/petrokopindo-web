@@ -114,6 +114,7 @@ class PageResource extends Resource
             Field::make('image', 'data.hero_image', 'Foto pembuka'),
             Field::make('text', 'data.flow_title', 'Judul alur layanan'),
             Field::make('textarea', 'data.flow_text', 'Teks alur layanan'),
+            Field::make('text', 'data.solution_title', 'Judul bagian solusi industri'),
             Field::make('repeater', 'data.stages', 'Tahap alur layanan')->children([Field::make('text', 'title', 'Tahap'), Field::make('icon', 'icon', 'Ikon'), Field::make('image', 'image', 'Gambar (menggantikan ikon)')]),
             Field::make('text', 'data.intro_title', 'Judul perkenalan'),
             Field::make('textarea', 'data.intro_text', 'Teks perkenalan'),

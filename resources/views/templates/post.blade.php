@@ -7,10 +7,11 @@
 @push('head')
 <script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post->title, 'image' => $post->image ? url(media($post->image)) : null, 'datePublished' => $post->published_at?->toIso8601String(), 'dateModified' => $post->updated_at?->toIso8601String(), 'author' => ['@type' => 'Organization', 'name' => setting('site_name')], 'publisher' => ['@type' => 'Organization', 'name' => setting('site_name'), 'logo' => ['@type' => 'ImageObject', 'url' => url(media(setting('logo')))]]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
+@php $wide = $post->image && (@getimagesize(public_path('media/'.$post->image))[0] ?? 0) >= 1400; @endphp
 @section('content')
-@include('partials.top', ['title' => $post->title, 'summary' => null, 'image' => null, 'crumbs' => [['Berita', '/berita-petrokopindo']], 'slot' => '<div class="meta" style="margin-top:20px"><time>'.e($post->published_at?->translatedFormat('j F Y')).'</time><span>'.e($post->categories->pluck('name')->join(', ')).'</span><span>'.$post->reading_minutes.' menit baca</span></div>'])
-<div class="wrap section" style="padding-top:44px">
-  @if ($post->image)<img class="article-img" {!! pic($post->image, '(max-width:1320px) 92vw, 1320px') !!} alt="" style="margin-bottom:36px;view-transition-name:utama">@endif
+@include('partials.top', ['title' => $post->title, 'summary' => null, 'image' => $wide ? $post->image : null, 'plain' => true, 'crumbs' => [['Berita', '/berita-petrokopindo']], 'slot' => '<div class="meta" style="margin-top:20px"><time>'.e($post->published_at?->translatedFormat('j F Y')).'</time><span>'.e($post->categories->pluck('name')->join(', ')).'</span><span>'.$post->reading_minutes.' menit baca</span></div>'])
+<div class="wrap section" style="padding-top:clamp(44px,5vw,72px)">
+  @if ($post->image && ! $wide)<img class="article-img" {!! pic($post->image, '(max-width:1320px) 92vw, 1320px') !!} alt="" style="margin-bottom:36px;view-transition-name:utama">@endif
   <article class="article">
     <div class="prose">{!! $post->body !!}</div>
     <div class="share">

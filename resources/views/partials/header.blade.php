@@ -4,7 +4,7 @@
 @endphp
 <header class="site-head">
   <div class="wrap bar">
-    <a class="logo" href="/"><img src="{{ media(setting('logo')) }}" alt="{{ setting('site_name') }}, ke beranda" width="196" height="47"></a>
+    <a class="logo" href="/"><img src="{{ media(setting('logo_light')) }}" alt="{{ setting('site_name') }}, ke beranda" width="196" height="47"></a>
     <nav class="nav" id="nav" aria-label="Menu utama">
       <ul>
         @foreach ($menu as $item)
@@ -27,12 +27,12 @@
           </li>
         @endforeach
       </ul>
-      <div class="nav-cta"><a class="btn" href="/minta-penawaran">Minta penawaran</a></div>
+      <div class="nav-cta"><a class="btn btn-white" href="/minta-penawaran">Minta penawaran</a></div>
     </nav>
     <div class="tools">
       <button class="tool notranslate" type="button" id="lang" aria-label="Read in English">EN</button>
       <a class="tool" href="/cari" aria-label="Cari">{{ icon('search', 21) }}</a>
-      <a class="btn btn-sm" href="/minta-penawaran">Minta penawaran</a>
+      <a class="btn btn-white btn-sm" href="/minta-penawaran">Minta penawaran</a>
       <button class="tool burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">{{ icon('menu', 26) }}</button>
     </div>
   </div>

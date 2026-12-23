@@ -49,6 +49,7 @@ class SiteController extends Controller
         $data = match ($page->template) {
             'home' => [
                 'services' => Page::published()->ofType('service')->get(),
+                'solutions' => Page::published()->ofType('solution')->get(),
                 'posts' => Post::published()->with('categories')->latest('published_at')->limit(3)->get(),
                 'clients' => Client::published()->get(),
                 'certificates' => Document::published()->where('category', 'Sertifikat')->get(),

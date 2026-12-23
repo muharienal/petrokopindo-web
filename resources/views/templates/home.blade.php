@@ -6,15 +6,33 @@
 <script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'Organization', 'name' => setting('site_name'), 'alternateName' => 'PCS', 'url' => url('/'), 'logo' => url(media(setting('logo'))), 'foundingDate' => '1990-04-18', 'telephone' => setting('phone'), 'email' => setting('email'), 'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Raya Roomo No. 242', 'addressLocality' => 'Gresik', 'addressRegion' => 'Jawa Timur', 'postalCode' => '61151', 'addressCountry' => 'ID'], 'sameAs' => array_values(array_filter([setting('instagram'), setting('youtube'), setting('facebook'), setting('linkedin')]))], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('content')
-<section class="hero">
-  @if (!empty($d['hero_image']))<img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high">@endif
-  <div class="hero-card">
-    <h1>{{ $d['hero_title'] ?? $page->title }}</h1>
-    <p>{{ $d['hero_text'] ?? '' }}</p>
-    <div class="btns">
-      @if (!empty($d['cta1_label']))<a class="btn" href="{{ $d['cta1_url'] ?: '/layanan-pcs' }}">{{ $d['cta1_label'] }}</a>@endif
-      @if (!empty($d['cta2_label']))<a class="btn btn-line" href="{{ $d['cta2_url'] ?: '/hubungi-pcs' }}">{{ $d['cta2_label'] }}</a>@endif
+@php
+    // Foto usaha baru diunduh saat dibutuhkan, supaya halaman cepat terbuka
+    $later = fn ($img) => str_replace(['srcset="', 'src="'], ['data-set="', 'data-src="'], (string) pic($img, '100vw'));
+    $slides = $services->take(6)->values();
+@endphp
+<section class="hero" data-hero aria-label="Usaha PCS">
+  <div class="slides">
+    <div class="slide on"><div>@if (!empty($d['hero_image']))<img {!! pic($d['hero_image'], '100vw') !!} alt="Gedung PCS di Roomo, Gresik, dilihat dari udara" fetchpriority="high">@endif</div></div>
+    @foreach ($slides as $item)<div class="slide"><div><img {!! $later($item->hero_image ?: $item->image) !!} alt=""></div></div>@endforeach
+  </div>
+  <div class="wrap hero-text">
+    <div class="on">
+      <h1 data-words>{{ $d['hero_title'] ?? $page->title }}</h1>
+      <p>{{ $d['hero_text'] ?? '' }}</p>
+      <div class="btns">
+        @if (!empty($d['cta1_label']))<a class="btn btn-white" href="{{ $d['cta1_url'] ?: '/layanan-pcs' }}">{{ $d['cta1_label'] }}</a>@endif
+        @if (!empty($d['cta2_label']))<a class="btn btn-glass" href="{{ $d['cta2_url'] ?: '/hubungi-pcs' }}">{{ $d['cta2_label'] }}</a>@endif
+      </div>
     </div>
+    @foreach ($slides as $item)
+      <div><h2 data-words>{{ $item->title }}</h2><p>{{ $item->summary }}</p><div class="btns"><a class="btn btn-white" href="{{ $item->url }}">Lihat layanan</a><a class="btn btn-glass" href="/minta-penawaran?layanan={{ rawurlencode($item->title) }}">Minta penawaran</a></div></div>
+    @endforeach
+  </div>
+  <span class="tick" aria-hidden="true"></span>
+  <div class="wrap rail" role="group" aria-label="Pilih usaha">
+    @foreach ($slides as $item)<button type="button">{{ icon($item->icon, 32) }}{{ $item->title }}<i></i></button>@endforeach
+    <button class="hold-btn" type="button" aria-pressed="false" aria-label="Hentikan pergantian foto"></button>
   </div>
 </section>
 
@@ -30,17 +48,20 @@
   @if (!empty($d['stats']))<dl class="wrap figures">@foreach ($d['stats'] as $st)<div><dt>{{ $st['label'] }}</dt><dd data-count>{{ $st['value'] }}</dd></div>@endforeach</dl>@endif
 </section>
 
-<section class="services section" data-stage>
-  <div class="wrap head"><h2>Bisnis kami</h2><a class="more" href="/layanan-pcs">Semua layanan</a></div>
-  <ul class="wrap stage">
-    @foreach ($services as $item)
-      <li class="{{ $loop->first ? 'on' : '' }}">
-        <a href="{{ $item->url }}">{{ icon($item->icon, 40) }}<strong>{{ $item->title }}</strong><span class="go">{{ icon('arrow-up-right', 22) }}</span></a>
-        <div class="shot">@if ($item->image)<img {!! pic($item->image, '(max-width:900px) 84vw, 640px') !!} alt="" loading="lazy">@endif<p>{{ $item->summary }}</p></div>
+@if ($solutions->isNotEmpty())
+<section class="solutions section">
+  <div class="wrap head"><h2>{{ ($d['solution_title'] ?? '') ?: 'Solusi untuk pekerjaan Anda' }}</h2><a class="more" href="/solusi-industri">Semua solusi</a></div>
+  <ul class="wrap panels" data-panels style="--n:{{ $solutions->count() }}">
+    @foreach ($solutions as $item)
+      <li class="panel {{ $loop->first ? 'on' : 'next' }}" style="--i:{{ $loop->index }}">
+        <img {!! pic($item->hero_image ?: $item->image, '(max-width:900px) 80vw, 800px') !!} alt="" loading="lazy">
+        <button type="button" aria-expanded="{{ $loop->first ? 'true' : 'false' }}"><span>{{ $item->title }}</span></button>
+        <div class="panel-text"><h3>{{ $item->title }}</h3><p>{{ $item->summary }}</p><a class="btn btn-white" href="{{ $item->url }}">Pelajari</a></div>
       </li>
     @endforeach
   </ul>
 </section>
+@endif
 
 @if ($stages)
 @php
@@ -60,7 +81,7 @@
     <div class="wrap route-map">
       <svg viewBox="0 0 1200 340" aria-hidden="true"><path class="route-base" d="{{ $line }}"/></svg>
       <div class="route-clip" aria-hidden="true"><div><svg viewBox="0 0 1200 340">
-        <defs><linearGradient id="rute" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#077039"/><stop offset=".6" stop-color="#5ebb47"/><stop offset="1" stop-color="#ce9a2f"/></linearGradient></defs>
+        <defs><linearGradient id="rute" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#077039"/><stop offset="1" stop-color="#ce9a2f"/></linearGradient></defs>
         <path class="route-done" d="{{ $line }}"/>
       </svg></div></div>
       <span class="truck" aria-hidden="true">{{ icon('truck', 34) }}</span>
@@ -79,7 +100,7 @@
 
 @if ($certificates->isNotEmpty())
 <section class="band">
-  <div class="mesh dark" aria-hidden="true"><i></i><i></i></div>
+  <div class="mesh" aria-hidden="true"></div>
   <div class="wrap band-grid">
     <div><h2>{{ $d['cert_title'] ?? '' }}</h2><p>{{ $d['cert_text'] ?? '' }}</p><div class="btns"><a class="btn btn-white" href="/sertifikat-iso">Lihat sertifikasi</a><a class="btn btn-glass" href="/legalitas-pcs">Legalitas</a></div></div>
     <div class="fan">@foreach ($certificates->take(3) as $c)<a href="{{ route('download', $c) }}" target="_blank"><img {!! pic($c->image, '280px') !!} alt="Buka sertifikat" loading="lazy"><span>{{ $c->title }}</span></a>@endforeach</div>

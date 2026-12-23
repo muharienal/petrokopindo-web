@@ -2,7 +2,7 @@
 @section('title', 'Minta Penawaran')
 @section('description', 'Minta penawaran sewa alat berat, angkutan truk, pergudangan, MBU, dan layanan logistik industri dari PCS Gresik.')
 @section('content')
-@include('partials.top', ['title' => 'Minta penawaran', 'summary' => 'Makin lengkap informasinya, makin cepat dan akurat penawaran dari kami.', 'image' => null])
+@include('partials.top', ['title' => 'Minta penawaran', 'summary' => 'Makin lengkap informasinya, makin cepat dan akurat penawaran dari kami.', 'image' => null, 'plain' => true])
 <div class="air"><div class="wrap section two-col">
   <div id="formulir" class="form-card">
     @if (session('sent'))<div class="ok" role="status">{{ session('sent') }}</div><a href="/">Kembali ke beranda</a>@else

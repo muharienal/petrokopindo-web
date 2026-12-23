@@ -151,7 +151,7 @@
   "type": "solution",
   "sort": 5,
   "icon": "biohazard",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "angkutan-limbah-b3-kategori-medis-pcs.webp",
   "card_image": "angkutan-limbah-b3-medis-petrokopindo.webp",
   "summary": "Penanganan dan pengangkutan limbah B3 yang aman dan terencana.",
   "cta": {
@@ -248,7 +248,7 @@
   "type": "solution",
   "sort": 4,
   "icon": "crane",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "proyek-operasional-logistik-industri.webp",
   "card_image": "proyek-operasional-logistik-industri.webp",
   "summary": "Alat, truk, gudang, dan tenaga lapangan untuk pekerjaan proyek.",
   "cta": {
@@ -360,7 +360,7 @@
   "type": "solution",
   "sort": 3,
   "icon": "truck-trailer",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "transportasi-industri-area-pergudangan-petrokopindo.webp",
   "card_image": "transportasi-industri-area-pergudangan-petrokopindo.webp",
   "summary": "Truk yang tepat untuk muatan, rute, dan jadwal Anda.",
   "cta": {
@@ -501,7 +501,7 @@
   "type": "solution",
   "sort": 2,
   "icon": "warehouse",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "slide-gudang-kig-beton-petrokopindo.webp",
   "card_image": "jasa-pergudangan-distribusi-industri-pcs.webp",
   "summary": "Menyimpan, mencatat, dan mengirim barang melalui satu alur.",
   "cta": {
@@ -613,7 +613,7 @@
   "type": "solution",
   "sort": 1,
   "icon": "forklift",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "alat-berat-material-handling-pcs.webp",
   "card_image": "material-handling-industri-gresik.webp",
   "summary": "Memindahkan, mengangkat, dan menata barang dengan alat yang tepat.",
   "cta": {
@@ -716,7 +716,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "kantor-pt-petrokopindo-cipta-selaras.webp",
   "summary": "Izin dan keanggotaan resmi yang dapat Anda periksa sebelum bekerja sama.",
   "type": "page",
   "sort": 0,
@@ -794,7 +794,7 @@
     "image_alt": "Gedung Petrokopindo Cipta Selaras"
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "gedung-petrokopindo-cipta-selaras.webp",
   "summary": "Arah perusahaan dan nilai yang kami pegang dalam bekerja.",
   "type": "page",
   "sort": 0,
@@ -912,7 +912,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "profil-gedung-petrokopindo-1.webp",
   "summary": "Dari sebuah bengkel kendaraan pada 1990 menjadi perusahaan sarana logistik dengan enam bidang usaha.",
   "type": "page",
   "sort": 0,
@@ -1539,7 +1539,7 @@
    }
   ],
   "template": "news",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "insan-petrokopindo.webp",
   "summary": "Kabar perusahaan, wawasan logistik, dan panduan alat berat.",
   "type": "page",
   "sort": 0,
@@ -1615,7 +1615,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "smk3-profil-petrokopindo.webp",
   "summary": "Setiap orang harus pulang dengan selamat. Prinsip ini berlaku di semua pekerjaan kami.",
   "type": "page",
   "sort": 0,
@@ -1757,7 +1757,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "pcs-building-solusi-sarana-logistik-petrokopindo.webp",
   "summary": "Sejak 1990, kami menyediakan alat, armada, gudang, dan tenaga untuk kebutuhan logistik industri.",
   "type": "page",
   "sort": 0,
@@ -1807,7 +1807,7 @@
    }
   ],
   "template": "wbs",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "profil-gedung-petrokopindo-2.webp",
   "summary": "Laporkan dugaan pelanggaran dengan aman. Anda boleh tidak menyebutkan nama.",
   "type": "page",
   "sort": 0,
@@ -1942,7 +1942,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "refreshment-k3-petrokopindo.webp",
   "summary": "Bukti penerapan standar mutu, lingkungan, dan keselamatan kerja di PCS.",
   "type": "page",
   "sort": 0,
@@ -1961,7 +1961,7 @@
    }
   ],
   "template": "documents",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "gedung-petrokopindo-cipta-selaras.webp",
   "summary": "Dokumen resmi PCS versi terbaru. Buka atau unduh kapan saja.",
   "type": "page",
   "sort": 0,
@@ -2049,7 +2049,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "alat-berat-material-handling-pcs.webp",
   "summary": "Lima pilihan kapasitas, dari 3 sampai 15 ton.",
   "type": "page",
   "sort": 0,
@@ -2419,7 +2419,7 @@
   "type": "service",
   "sort": 1,
   "icon": "excavator",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "persewaan-alat-berat-petrokopindo.webp",
   "card_image": "sewa-alat-berat-wheel-loader-petrokopindo.webp",
   "summary": "Sewa forklift, wheel loader, dan excavator di Gresik dengan operator berpengalaman.",
   "data": {
@@ -2597,7 +2597,7 @@
     ]
    }
   ],
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "truk-limbah-b3-petrokopindo-solusi-sarana-logistik.webp",
   "summary": "Pengangkutan limbah B3 medis dan industri dari Gresik, Jawa Timur.",
   "type": "page",
   "sort": 0,
@@ -2739,7 +2739,7 @@
   "type": "service",
   "sort": 2,
   "icon": "truck-tronton",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "bisnis-angkutan-truk-petrokopindo.webp",
   "card_image": "jasa-angkutan-truk-aman-petrokopindo.webp",
   "summary": "Enam jenis armada, dari engkel 8,4 ton sampai trailer 50 ton.",
   "data": {
@@ -2811,7 +2811,7 @@
   "type": "service",
   "sort": 6,
   "icon": "wrench",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "bisnis-pcs-perbengkelan-otomotif.webp",
   "card_image": "perbengkelan-otomotif-petrokopindo.webp",
   "summary": "Servis mobil, truk, bus, dan alat berat di Gresik sejak 1990.",
   "cta": {
@@ -2914,7 +2914,7 @@
   "type": "service",
   "sort": 5,
   "icon": "shopping-cart",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "bisnis-pcs-perdagangan-umum.webp",
   "card_image": "perdagangan-umum-petrokopindo.webp",
   "summary": "Pengadaan barang industri dan jasa pemeliharaan dari satu pemasok.",
   "cta": {
@@ -3063,7 +3063,7 @@
   "type": "service",
   "sort": 4,
   "icon": "truck-wingbox",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo-1.webp",
   "card_image": "proyek-dan-wingbox-angkutan-limbah-b3-petrokopindo.webp",
   "summary": "Pengangkutan B3, material galian, dan dukungan pekerjaan konstruksi.",
   "data": {
@@ -3192,7 +3192,7 @@
   "type": "service",
   "sort": 3,
   "icon": "warehouse",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "background-pergudangan-dan-mbu-petrokopindo.webp",
   "card_image": "mobile-bagging-unit-petrokopindo.webp",
   "summary": "Bongkar, simpan, kantongi, dan kirim komoditas curah melalui satu tim.",
   "data": {
@@ -3351,7 +3351,7 @@
    }
   ],
   "template": "career",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "karir-petrokopindo-k3.webp",
   "summary": "Bergabunglah dengan tim yang menjaga kelancaran logistik industri.",
   "type": "page",
   "sort": 0,
@@ -3391,7 +3391,7 @@
    }
   ],
   "template": "contact",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "kantor-pt-petrokopindo-cipta-selaras.webp",
   "summary": "Ceritakan kebutuhan Anda. Kami bantu mencarikan solusinya.",
   "type": "page",
   "sort": 0,
@@ -3466,7 +3466,7 @@
    }
   ],
   "template": "services",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "jasa-logistik-terintegrasi-petrokopindo-1.webp",
   "summary": "Enam bidang usaha dalam satu perusahaan.",
   "type": "page",
   "sort": 0,
@@ -3570,7 +3570,7 @@
   "summary": "Pilih kebutuhan Anda. Kami tunjukkan layanan yang sesuai.",
   "meta_title": "Solusi Industri",
   "meta_description": "Pilih kebutuhan Anda. Kami tunjukkan layanan yang sesuai. PT Petrokopindo Cipta Selaras (PCS), Gresik, Jawa Timur.",
-  "hero_image": "header-page-petrokopindo-solusi-sarana-logistik-1.webp",
+  "hero_image": "solusi-proyek-operasional-industri-pcs.webp",
   "sections": [],
   "type": "page",
   "sort": 0,

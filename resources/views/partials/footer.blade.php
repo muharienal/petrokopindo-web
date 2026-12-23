@@ -4,7 +4,6 @@
     $waText = 'Halo PCS, saya melihat halaman '.url()->current().' dan ingin bertanya tentang ';
 @endphp
 <footer class="foot">
-  @if (setting('footer_image'))<img {!! pic(setting('footer_image'), '50vw') !!} alt="" loading="lazy">@endif
   <div class="wrap foot-grid">
     <div>
       <img class="foot-logo" src="{{ media(setting('logo_light')) }}" alt="{{ setting('site_name') }}" width="220" height="53" loading="lazy">
